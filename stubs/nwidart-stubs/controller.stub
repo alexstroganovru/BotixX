@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $CLASS_NAMESPACE$;
+
+use Illuminate\Routing\Controller;
+
+class $CLASS$ extends Controller
+{
+    public function index(): void
+    {
+    }
+
+    public function store(): void
+    {
+    }
+
+    public function show(): void
+    {
+    }
+}

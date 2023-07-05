@@ -1,0 +1,8 @@
+<?php
+
+// TODO: Change to plural
+Route::prefix('v1/$LOWER_NAME$')->group(function () {
+    Route::get('/', function () {
+        return '$LOWER_NAME$';
+    });
+});

@@ -1,0 +1,23 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::dropIfExists('$TABLE$');
+    }
+
+    public function down(): void
+    {
+        Schema::create('$TABLE$', static function (Blueprint $table) {
+            $table->uuid();
+$FIELDS$
+            $table->timestamp('created_at')->useCurrent();
+            $table->timestamp('updated_at')->useCurrentOnUpdate();
+        });
+    }
+};
