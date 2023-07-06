@@ -1,5 +1,6 @@
 <?php
 
+use Modules\Bot\Repositories\BotRepository;
 use Telegram\Bot\Commands\HelpCommand;
 
 return [
@@ -30,31 +31,9 @@ return [
     |                       Acme\Project\Commands\BotFather\ByeCommand::class,
     |             ]
     */
-    'bots' => [
-        'mybot' => [
-            'token' => env('TELEGRAM_BOT_TOKEN', 'YOUR-BOT-TOKEN'),
-            'certificate_path' => env('TELEGRAM_CERTIFICATE_PATH', 'YOUR-CERTIFICATE-PATH'),
-            'webhook_url' => env('TELEGRAM_WEBHOOK_URL', 'YOUR-BOT-WEBHOOK-URL'),
-            'commands' => [
-                //Acme\Project\Commands\MyTelegramBot\BotCommand::class
-            ],
-        ],
+    'bots' => BotRepository::getAllBotConfigByArray(),
 
-        //        'mySecondBot' => [
-        //            'token' => '123456:abc',
-        //        ],
-    ],
-
-    /*
-    |--------------------------------------------------------------------------
-    | Default Bot Name
-    |--------------------------------------------------------------------------
-    |
-    | Here you may specify which of the bots you wish to use as
-    | your default bot for regular use.
-    |
-    */
-    'default' => 'mybot',
+    'default' => BotRepository::getDefaultBot()->getSlug(),
 
     /*
     |--------------------------------------------------------------------------
