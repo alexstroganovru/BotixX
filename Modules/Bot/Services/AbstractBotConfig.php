@@ -25,7 +25,7 @@ abstract class AbstractBotConfig implements BotConfigContract
 
     public function generateWebhookUrl(): string
     {
-        return '/api/v1/bot/'.$this->token.'/webhook/';
+        return config('app.url').'/api/v1/bot/'.$this->token.'/webhook/';
     }
 
     public function commands(): array
