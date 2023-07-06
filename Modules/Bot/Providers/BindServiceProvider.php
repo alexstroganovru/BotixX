@@ -5,10 +5,11 @@ declare(strict_types=1);
 namespace Modules\Bot\Providers;
 
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
+use Modules\ArtBot\Services\ArtBot;
+use Modules\Bot\Contracts\BotContract;
 use Modules\Bot\Contracts\BotRepositoryContract;
-use Modules\Bot\Contracts\BotServiceContract;
 use Modules\Bot\Repositories\BotRepository;
-use Modules\Bot\Services\BotService;
+use Modules\Bot\Services\BotHub;
 
 final class BindServiceProvider extends ServiceProvider
 {
@@ -19,6 +20,15 @@ final class BindServiceProvider extends ServiceProvider
         $this->services();
     }
 
+    public function provides(): array
+    {
+        return [
+            ArtBot::class,
+            BotContract::class,
+            BotRepository::getDefaultBot()->getSlug(),
+        ];
+    }
+
     private function repositories(): void
     {
         $this->app->bind(BotRepositoryContract::class, BotRepository::class);
@@ -26,8 +36,11 @@ final class BindServiceProvider extends ServiceProvider
 
     private function services(): void
     {
-        $service = new BotService(bot: BotRepository::getDefaultBot());
+        $bot = BotRepository::getDefaultBot();
 
-        $this->app->bind(BotServiceContract::class, static fn () => $service);
+        $this->app->singleton(BotContract::class, static fn (): ArtBot => BotHub::bot($bot));
+
+        $this->app->alias(BotContract::class, $bot->getSlug());
+        $this->app->alias(BotContract::class, ArtBot::class);
     }
 }

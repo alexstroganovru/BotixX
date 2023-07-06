@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Contracts;
 
-use Modules\Bot\Enums\BotsEnum;
+use Modules\Bot\Enums\BotEnum;
 
 interface BotConfigContract
 {
-    public function getBot(): BotsEnum;
+    public function getBot(): BotEnum;
 
     public function getSlug(): string;
 

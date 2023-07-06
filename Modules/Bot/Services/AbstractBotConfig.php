@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Bot\Services;
 
 use Modules\Bot\Contracts\BotConfigContract;
-use Modules\Bot\Enums\BotsEnum;
+use Modules\Bot\Enums\BotEnum;
 
 abstract class AbstractBotConfig implements BotConfigContract
 {
@@ -16,7 +16,7 @@ abstract class AbstractBotConfig implements BotConfigContract
         empty($this->webhook_url) && $this->webhook_url = $this->generateWebhookUrl();
     }
 
-    abstract public function getBot(): BotsEnum;
+    abstract public function getBot(): BotEnum;
 
     public function getSlug(): string
     {

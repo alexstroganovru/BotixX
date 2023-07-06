@@ -6,7 +6,7 @@ namespace Modules\Bot\Enums;
 
 use InvalidArgumentException;
 
-enum BotsEnum: int
+enum BotEnum: int
 {
     case ART_BOT = 0;
 

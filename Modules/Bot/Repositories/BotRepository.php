@@ -8,12 +8,12 @@ use App\Repositories\BaseRepository;
 use Modules\ArtBot\Repositories\ArtBotRepository;
 use Modules\Bot\Contracts\BotConfigContract;
 use Modules\Bot\Contracts\BotRepositoryContract;
-use Modules\Bot\Enums\BotsEnum;
+use Modules\Bot\Enums\BotEnum;
 use Modules\Bot\Exceptions\BotNotFoundException;
 
 final readonly class BotRepository extends BaseRepository implements BotRepositoryContract
 {
-    public static function getDefaultBot(): BotsEnum
+    public static function getDefaultBot(): BotEnum
     {
         return config('bot.default');
     }
@@ -36,17 +36,17 @@ final readonly class BotRepository extends BaseRepository implements BotReposito
 
     // ---
 
-    public function getById(int $id): BotsEnum
+    public function getById(int $id): BotEnum
     {
-        return BotsEnum::from($id);
+        return BotEnum::from($id);
     }
 
-    public function getBySlug(string $slug): BotsEnum
+    public function getBySlug(string $slug): BotEnum
     {
-        return BotsEnum::fromSlug($slug);
+        return BotEnum::fromSlug($slug);
     }
 
-    public function getByToken(string $token): BotsEnum
+    public function getByToken(string $token): BotEnum
     {
         /** @var BotConfigContract $botConfig */
         $botConfig = collect(self::getAllBotConfig())
