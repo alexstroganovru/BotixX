@@ -1,5 +1,5 @@
 <?php
 
-test('that true is true', static function () {
+test('that true is true', function (): void {
     expect(true)->toBeTrue();
 });
