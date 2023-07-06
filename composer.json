@@ -37,10 +37,10 @@
         "propaganistas/laravel-phone": "^5.0",
         "spatie/laravel-data": "^3.6",
         "spatie/laravel-typescript-transformer": "^2.3",
-        "spatie/typescript-transformer": "^2.2"
+        "spatie/typescript-transformer": "^2.2",
+        "symfony/http-client": "^6.3"
     },
     "require-dev": {
-        "roave/security-advisories": "dev-latest",
         "barryvdh/laravel-ide-helper": "^2.13",
         "fakerphp/faker": "^1.9.1",
         "laravel/pint": "^1.0",
@@ -48,9 +48,11 @@
         "laravel/telescope": "^4.14",
         "mockery/mockery": "^1.4.4",
         "nunomaduro/collision": "^7.0",
+        "nunomaduro/phpinsights": "^2.8",
         "pestphp/pest": "^2.6",
         "pestphp/pest-plugin-laravel": "^2.0",
         "phpunit/phpunit": "^10.1",
+        "roave/security-advisories": "dev-latest",
         "spatie/laravel-ignition": "^2.0"
     },
     "repositories": [
@@ -115,7 +117,8 @@
         "sort-packages": true,
         "allow-plugins": {
             "pestphp/pest-plugin": true,
-            "php-http/discovery": true
+            "php-http/discovery": true,
+            "dealerdirect/phpcodesniffer-composer-installer": true
         }
     },
     "minimum-stability": "dev",
