@@ -7,7 +7,7 @@ services:
             args:
                 WWWGROUP: '${WWWGROUP}'
         image: sail-8.2/app
-        container_name: ai_app
+        container_name: botixx_app
         extra_hosts:
             - 'host.docker.internal:host-gateway'
         ports:
@@ -22,12 +22,12 @@ services:
         volumes:
             - '.:/var/www'
         networks:
-            - aibot_network
+            - botixx_network
         depends_on:
             - db
     db:
         image: postgis/postgis:15-3.3-alpine
-        container_name: ai_db
+        container_name: botixx_db
         ports:
             - "${DB_PORT:-5432}:5432"
         environment:
@@ -37,7 +37,7 @@ services:
         volumes:
             - ./storage/docker/db:/var/lib/postgresql/data
         networks:
-            - aibot_network
+            - botixx_network
         healthcheck:
             test:
                 - CMD
@@ -51,4 +51,4 @@ services:
             timeout: 5s
 
 networks:
-    aibot_network:
+    botixx_network:

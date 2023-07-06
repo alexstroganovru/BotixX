@@ -1,7 +1,7 @@
 {
     "name": "laravel/laravel",
     "type": "project",
-    "description": "AiBot",
+    "description": "BotixX",
     "authors": [
         {
             "name": "Alexandr Stroganov",
@@ -9,7 +9,18 @@
             "homepage": "https://gitlab.com/alexstroganovru"
         }
     ],
-    "keywords": ["laravel"],
+    "keywords": [
+        "laravel",
+        "php",
+        "botixx",
+        "telegram",
+        "midjourney",
+        "openai",
+        "gpt",
+        "gpt-3",
+        "gpt-4",
+        "dall-e"
+    ],
     "license": "MIT",
     "require": {
         "php": "^8.2",
