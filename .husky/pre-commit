@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+#npx --no -- commitlint --edit $1
+#docker exec -t botixx-app php artisan insights --fix --no-interaction

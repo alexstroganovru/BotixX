@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0b2e3530d6f4b59f4ee761eda0502041",
+    "content-hash": "1d4f4d6fd266712b83ea78e0da97bb72",
     "packages": [
         {
             "name": "alexstroganovru/client-mid-journey",

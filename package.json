@@ -3,11 +3,57 @@
     "type": "module",
     "scripts": {
         "dev": "vite",
-        "build": "vite build"
+        "build": "vite build",
+        "prepare": "husky install",
+        "cm": "git-cz",
+        "cm:retry": "git-cz --retry"
     },
     "devDependencies": {
+        "@commitlint/cli": "^17.6.6",
+        "@commitlint/config-conventional": "^17.6.6",
+        "@semantic-release/changelog": "^6.0.3",
+        "@semantic-release/commit-analyzer": "^10.0.1",
+        "@semantic-release/git": "^10.0.1",
+        "@semantic-release/github": "^9.0.3",
+        "@semantic-release/npm": "^10.0.4",
+        "@semantic-release/release-notes-generator": "^11.0.4",
         "axios": "^1.1.2",
+        "branch-name-lint": "^2.1.1",
+        "commitizen": "^4.3.0",
+        "conventional-changelog-conventionalcommits": "^6.1.0",
+        "cs-conventional-changelog": "^1.0.8",
+        "cz-conventional-changelog": "^3.3.0",
+        "husky": "^8.0.3",
         "laravel-vite-plugin": "^0.7.5",
+        "lint-staged": "^13.2.3",
+        "semantic-release": "^21.0.7",
         "vite": "^4.0.0"
+    },
+    "release": {
+        "tagFormat": "${version}",
+        "plugins": [
+            "@semantic-release/commit-analyzer",
+            "@semantic-release/release-notes-generator",
+            "@semantic-release/changelog",
+            "@semantic-release/npm",
+            [
+                "@semantic-release/git",
+                {
+                    "assets": [
+                        "CHANGELOG.md",
+                        "package.json",
+                        "yarn.lock",
+                        "composer.json",
+                        "composer.lock"
+                    ]
+                }
+            ],
+            "@semantic-release/github"
+        ]
+    },
+    "config": {
+        "commitizen": {
+            "path": "./node_modules/cs-conventional-changelog"
+        }
     }
 }
