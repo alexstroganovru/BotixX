@@ -1,7 +1,7 @@
 <?php
 
-use Modules\Bot\Enums\BotsEnum;
+use Modules\Bot\Enums\BotEnum;
 
 return [
-    'default' => BotsEnum::ART_BOT,
+    'default' => BotEnum::ART_BOT,
 ];

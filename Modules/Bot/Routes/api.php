@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
 use Modules\Bot\Http\Controllers\BotWebhookController;
 
 Route::prefix('v1/bot')->group(static function (): void {
