@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Services;
 
-use Modules\ArtBot\Repositories\ArtBotRepository;
 use Modules\ArtBot\Services\ArtBot;
 use Modules\Bot\Contracts\BotContract;
 use Modules\Bot\Enums\BotEnum;
@@ -24,9 +23,7 @@ final class BotFactory
     public function make(): BotContract
     {
         return match ($this->bot) {
-            BotEnum::ART_BOT => new ArtBot(
-                config: ArtBotRepository::getConfig()
-            ),
+            BotEnum::ART_BOT => ArtBot::default(),
             default => throw new BotNotInitException(),
         };
     }
