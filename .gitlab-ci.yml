@@ -1,16 +1,26 @@
 stages:
-  - deploy_master
+  - deploy
 
-deploy_master:
-  stage: deploy_master
-  tags:
-    - botixx
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - vendor/
+    - node_modules/
+
+.init_ssh: &init_ssh |
+  eval $(ssh-agent -s)
+  echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add - > /dev/null
+  mkdir -p ~/.ssh
+  chmod 700 ~/.ssh
+  [[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
+
+deploy:
+  stage: deploy
+  before_script:
+    - *init_ssh
+  script:
+    - ssh $SSH_USER@$SSH_HOST "mkdir -p $DEPLOY_PATH && cd $DEPLOY_PATH && [[ -d .git ]] || git clone git@gitlab.com:$CI_PROJECT_PATH.git ./ && git checkout master && git pull origin master && composer install --no-dev --optimize-autoloader && php artisan migrate --force"
+  environment:
+    name: production
   only:
     - master
-  variables:
-    DEPLOYER_USER: root
-    DEPLOYMENT_SERVER_IP: 213.189.217.248
-    DEPLOYMENT_SERVER_PORT: 22
-    PROJECT_PATH: /var/admin/botixx
-  script:
-    - ssh -p $DEPLOYMENT_SERVER_PORT $DEPLOYER_USER@$DEPLOYMENT_SERVER_IP "cd $PROJECT_PATH && git pull --rebase --autostash"
