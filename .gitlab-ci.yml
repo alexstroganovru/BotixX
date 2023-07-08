@@ -1,0 +1,16 @@
+stages:
+  - deploy_master
+
+deploy_master:
+  stage: deploy_master
+  tags:
+    - botixx
+  only:
+    - master
+  variables:
+    DEPLOYER_USER: root
+    DEPLOYMENT_SERVER_IP: 213.189.217.248
+    DEPLOYMENT_SERVER_PORT: 22
+    PROJECT_PATH: /var/admin/botixx
+  script:
+    - ssh -p $DEPLOYMENT_SERVER_PORT $DEPLOYER_USER@$DEPLOYMENT_SERVER_IP "cd $PROJECT_PATH && git pull --rebase --autostash"
