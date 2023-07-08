@@ -6,6 +6,7 @@ namespace Modules\Bot\Services;
 
 use Modules\Bot\Contracts\BotConfigContract;
 use Modules\Bot\Enums\BotEnum;
+use Modules\Bot\Enums\BotProviderEnum;
 
 abstract class AbstractBotConfig implements BotConfigContract
 {
@@ -17,6 +18,8 @@ abstract class AbstractBotConfig implements BotConfigContract
     }
 
     abstract public function getBot(): BotEnum;
+
+    abstract public function getProvider(): BotProviderEnum;
 
     public function getSlug(): string
     {
