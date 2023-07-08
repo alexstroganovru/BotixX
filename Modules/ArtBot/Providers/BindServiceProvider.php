@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\ArtBot\Providers;
 
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
+use Modules\ArtBot\Contracts\ArtBotRepositoryContract;
 use Modules\ArtBot\Repositories\ArtBotRepository;
 use Modules\ArtBot\Services\ArtBot;
 use Modules\ArtBot\Services\ArtBotConfig;
@@ -20,9 +21,7 @@ final class BindServiceProvider extends ServiceProvider
 
     private function repositories(): void
     {
-        $repository = new ArtBotRepository();
-
-        $this->app->bind(ArtBotRepository::class, static fn () => $repository);
+        $this->app->bind(ArtBotRepositoryContract::class, ArtBotRepository::class);
     }
 
     private function services(): void

@@ -5,9 +5,10 @@ declare(strict_types=1);
 namespace Modules\ArtBot\Repositories;
 
 use App\Repositories\BaseRepository;
+use Modules\ArtBot\Contracts\ArtBotRepositoryContract;
 use Modules\ArtBot\Services\ArtBotConfig;
 
-final readonly class ArtBotRepository extends BaseRepository
+final readonly class ArtBotRepository extends BaseRepository implements ArtBotRepositoryContract
 {
     public static function getToken(): string
     {
