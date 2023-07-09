@@ -7,6 +7,7 @@ namespace Modules\Bot\Http\Controllers;
 use Illuminate\Routing\Controller;
 use Modules\Bot\Contracts\BotRepositoryContract;
 use Modules\Bot\Services\BotHub;
+use Throwable;
 
 class BotWebhookController extends Controller
 {
@@ -14,10 +15,15 @@ class BotWebhookController extends Controller
         BotRepositoryContract $repository,
         string $token
     ): string {
-        $bot = $repository->getByToken($token);
+        try {
+            $bot = $repository->getByToken($token);
+            
+            BotHub::bot($bot)->webhook();
 
-        BotHub::bot($bot)->webhook();
-
-        return 'ok';
+            return 'ok';
+        } catch (Throwable $e) {
+            report($e);
+            abort(404);
+        }
     }
 }
