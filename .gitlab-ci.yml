@@ -1,15 +1,12 @@
 stages:
   - deploy
 
-cache:
-  key: ${CI_COMMIT_REF_SLUG}
-  paths:
-    - vendor/
-    - node_modules/
-
 deploy:
   stage: deploy
   script:
-    - ssh $SSH_USER@$SSH_HOST "mkdir -p $DEPLOY_PATH && cd $DEPLOY_PATH && [[ -d .git ]] || git clone git@gitlab.com:$CI_PROJECT_PATH.git ./ && git checkout master && git pull origin master && composer install --no-dev --optimize-autoloader && php artisan migrate --force"
+    - docker-compose exec botixx_app git checkout master
+    - docker-compose exec botixx_app git pull origin master
+    - docker-compose exec botixx_app composer install --no-dev --optimize-autoloader
+    - docker-compose exec botixx_app php artisan migrate --force
   only:
     - master
