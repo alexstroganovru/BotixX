@@ -70,4 +70,5 @@ RUN composer dump-autoload  --no-scripts && \
     chmod 755 -R /var/www && \
     chmod -R 775 /var/www/storage && \
     chmod -R 775 /var/www/bootstrap/cache && \
+    chmod -R 777 /var/www/storage/logs && \
     chmod -R 777 /var/www/storage/framework
