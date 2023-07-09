@@ -2,7 +2,6 @@
 
 namespace App\Providers;
 
-use App\ServiceExternals\MidJourney\MidJourneyProvider;
 use Carbon\CarbonInterval;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Database\Connection;
@@ -44,7 +43,5 @@ class AppServiceProvider extends ServiceProvider
                 }
             );
         }
-
-        $this->app->register(MidJourneyProvider::class);
     }
 }
