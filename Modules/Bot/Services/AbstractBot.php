@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Bot\Services;
 
 use Modules\Bot\Contracts\BotConfigContract;
+use Modules\Bot\Contracts\BotWebhookContract;
 use Telegram\Bot\Api as TelegramClient;
 use Telegram\Bot\Laravel\Facades\Telegram;
 
@@ -27,8 +28,8 @@ abstract class AbstractBot
         return $this->config;
     }
 
-    public function webhook(): void
+    public function webhook(): BotWebhookContract
     {
-        $this->client->getWebhookUpdate();
+        return new BotWebhook($this->client);
     }
 }

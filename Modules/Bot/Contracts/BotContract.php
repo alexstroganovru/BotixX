@@ -10,5 +10,5 @@ interface BotContract
 
     public function config(): BotConfigContract;
 
-    public function webhook(): void;
+    public function webhook(): BotWebhookContract;
 }
