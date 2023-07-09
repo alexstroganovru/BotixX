@@ -1,54 +1,84 @@
 version: '3'
 services:
-    app:
-        build:
-            context: docker/sail/8.2
-            dockerfile: Dockerfile
-            args:
-                WWWGROUP: '${WWWGROUP}'
-        image: sail-8.2/app
-        container_name: botixx_app
-        extra_hosts:
-            - 'host.docker.internal:host-gateway'
-        ports:
-            - '${APP_PORT:-80}:80'
-            - '${VITE_PORT:-5173}:${VITE_PORT:-5173}'
-        environment:
-            WWWUSER: '${WWWUSER}'
-            LARAVEL_SAIL: 1
-            XDEBUG_MODE: '${SAIL_XDEBUG_MODE:-off}'
-            XDEBUG_CONFIG: '${SAIL_XDEBUG_CONFIG:-client_host=host.docker.internal}'
-            IGNITION_LOCAL_SITES_PATH: '${PWD}'
-        volumes:
-            - '.:/var/www'
-        networks:
-            - botixx_network
-        depends_on:
-            - db
-    db:
-        image: postgis/postgis:15-3.3-alpine
-        container_name: botixx_db
-        ports:
-            - "${DB_PORT:-5432}:5432"
-        environment:
-            POSTGRES_DB: ${DB_DATABASE}
-            POSTGRES_USER: ${DB_USERNAME}
-            POSTGRES_PASSWORD: ${DB_PASSWORD:-secret}
-        volumes:
-            - ./storage/docker/db:/var/lib/postgresql/data
-        networks:
-            - botixx_network
-        healthcheck:
-            test:
-                - CMD
-                - pg_isready
-                - '-q'
-                - '-d'
-                - '${DB_DATABASE}'
-                - '-U'
-                - '${DB_USERNAME}'
-            retries: 3
-            timeout: 5s
-
+  app:
+    build:
+      context: ./
+      dockerfile: docker/php/Dev.DockerFile
+    container_name: botixx_app
+    volumes:
+      - ./:/var/www
+      - ./docker/php/conf.d/xdebug.ini:/usr/local/etc/php/conf.d/xdebug.ini
+      - ./docker/php/conf.d/extend-php.ini:/usr/local/etc/php/conf.d/extend-php.ini
+      - ./storage/logs/xdebug/:/var/log/xdebug/
+    working_dir: /var/www
+    depends_on:
+      - db
+    networks:
+      - db-network
+      - webserver-network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+  db:
+    image: postgis/postgis:15-3.3-alpine
+    container_name: botixx_db
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    environment:
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ./storage/docker/db:/var/lib/postgresql/data
+    networks:
+      - db-network
+  webserver:
+    image: nginx:1.25.1-alpine
+    container_name: botixx_webserver
+    volumes:
+      - ./:/var/www
+      - ./docker/nginx/local/:/etc/nginx/conf.d/
+      - ./docker/certbot/www/:/var/www/docker/certbot/
+      - ./docker/certbot/conf/:/etc/letsencrypt/
+      - ./docker/certbot/ssl/:/etc/letsencrypt/live/
+      - ./storage/logs/nginx/:/var/log/nginx/
+    ports:
+      - "${APP_PORT:-80}:80"
+    depends_on:
+      - app
+    networks:
+      - webserver-network
+  supervisor:
+    build:
+      dockerfile: docker/supervisor/DockerFile
+    container_name: botixx_supervisor
+    volumes:
+      - ./:/var/www
+      - ./docker/supervisor/supervisord.conf:/etc/supervisor/supervisord.conf
+      - ./storage/logs/supervisor:/etc/supervisor/logs
+    depends_on:
+      - db
+      - app
+    networks:
+      - db-network
+      - webserver-network
+  certbot:
+    image: certbot/certbot:latest
+    container_name: botixx_certbot
+    volumes:
+      - ./docker/certbot/www/:/var/www/docker/certbot/
+      - ./docker/certbot/conf/:/etc/letsencrypt/
+      - ./storage/logs/letsencrypt/:/var/log/letsencrypt/
+    depends_on:
+      - webserver
+    networks:
+      - webserver-network
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: botixx_mailhog
+    ports:
+      - ${FORWARD_MAILHOG_PORT:-1025}:1025
+      - ${FORWARD_MAILHOG_DASHBOARD_PORT:-8025}:8025
 networks:
-    botixx_network:
+  db-network:
+  webserver-network:
