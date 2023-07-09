@@ -10,8 +10,8 @@ rsa_key_size=4096
 data_path="./docker/certbot/"
 email="me@alestroganov.ru" # Adding a valid address is strongly recommended
 staging=0 # Set to 1 if you're testing your setup to avoid hitting request limits
-container_certbot=botixx_certbot
-container_nginx=botixx_webserver
+container_certbot=certbot
+container_nginx=webserver
 
 if [ -d "$data_path" ]; then
   read -p "Existing data found for $domains. Continue and replace existing certificate? (y/N) " decision
