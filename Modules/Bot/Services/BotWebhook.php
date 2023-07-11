@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Bot\Services;
 
 use Modules\Bot\Contracts\BotWebhookContract;
+use Modules\Bot\Data\WebhookInfoData;
 use Telegram\Bot\Api as TelegramClient;
 
 final class BotWebhook implements BotWebhookContract
@@ -17,6 +18,13 @@ final class BotWebhook implements BotWebhookContract
     public function handle(): void
     {
         $this->client->getWebhookUpdate();
+    }
+
+    public function info(): WebhookInfoData
+    {
+        $response = $this->client->getWebhookInfo();
+
+        return WebhookInfoData::from($response->toArray());
     }
 
     public function set(string $url): void
