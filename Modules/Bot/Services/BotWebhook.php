@@ -16,7 +16,7 @@ final class BotWebhook implements BotWebhookContract
 
     public function handle(): void
     {
-        $this->client->commandsHandler();
+        $this->client->getWebhookUpdate();
     }
 
     public function set(string $url): void
