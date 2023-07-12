@@ -7,8 +7,6 @@ namespace $NAMESPACE$;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use \$MODULE_NAMESPACE$\$MODULE$\Database\factories\$NAME$Factory;
-
 use $MODULE_NAMESPACE$\$MODULE$\Database\factories\$NAME$Factory;
 
 use App\Models\Traits\Uuid;
@@ -30,7 +28,7 @@ class $CLASS$ extends Model
         'updated_at' => 'datetime:d.m.Y H:i',
     ];
 
-    protected static function newFactory()
+    protected static function newFactory(): $NAME$Factory
     {
         return $NAME$Factory::new();
     }
