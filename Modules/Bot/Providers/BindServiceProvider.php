@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Bot\Providers;
 
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
+use Modules\Bot\Contracts\BotConfigContract;
 use Modules\Bot\Contracts\BotContract;
 use Modules\Bot\Contracts\BotRepositoryContract;
 use Modules\Bot\Contracts\BotWebhookContract;
@@ -33,6 +34,7 @@ final class BindServiceProvider extends ServiceProvider
 
         $this->app->singleton(BotContract::class, static fn (): BotContract => $botService);
 
+        $this->app->bind(BotConfigContract::class, static fn (): BotConfigContract => $botService->config());
         $this->app->bind(BotWebhookContract::class, static fn (): BotWebhookContract => $botService->webhook());
     }
 }
