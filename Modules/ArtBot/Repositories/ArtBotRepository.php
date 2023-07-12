@@ -12,7 +12,7 @@ final readonly class ArtBotRepository extends BaseRepository implements ArtBotRe
 {
     public static function getToken(): string
     {
-        return config('artbot.token', 'token');
+        return config('art_bot.token', 'token');
     }
 
     public static function getConfig(): ArtBotConfig
