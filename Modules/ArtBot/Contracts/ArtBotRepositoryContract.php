@@ -9,6 +9,6 @@ use Modules\ArtBot\Services\ArtBotConfig;
 interface ArtBotRepositoryContract
 {
     public static function getToken(): string;
-    
+
     public static function getConfig(): ArtBotConfig;
 }

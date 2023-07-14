@@ -25,6 +25,7 @@ final class ArtBotConfig extends AbstractBotConfig
     {
         return [
             StartCommand::class,
+            'midJourney',
         ];
     }
 }

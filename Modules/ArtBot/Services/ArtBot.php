@@ -16,6 +16,4 @@ final class ArtBot extends AbstractBot implements BotContract
 
         return new self(config: $config);
     }
-
-    //
 }

@@ -20,21 +20,21 @@ class StartCommand extends Command
 
     public function handle(): void
     {
-        # username from Update object to be used as fallback.
+        // username from Update object to be used as fallback.
         $fallbackUsername = $this->getUpdate()->getMessage()->from->username;
 
-        # Get the username argument if the user provides,
-        # (optional) fallback to username from Update object as the default.
+        // Get the username argument if the user provides,
+        // (optional) fallback to username from Update object as the default.
         $username = $this->argument('username', $fallbackUsername);
 
         $this->replyWithMessage([
             'text' => "Hello {$username}! Welcome to our bot, Here are our available commands:",
         ]);
 
-        # This will update the chat status to "typing..."
+        // This will update the chat status to "typing..."
         $this->replyWithChatAction(['action' => Actions::TYPING]);
 
-        # Get all the registered commands.
+        // Get all the registered commands.
         $commands = $this->getTelegram()->getCommands();
 
         $response = '';

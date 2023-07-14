@@ -1,11 +1,11 @@
 {
-    "name": "ArtBot",
-    "alias": "artbot",
-    "description": "",
-    "keywords": [],
-    "priority": 0,
-    "providers": [
-        "Modules\\ArtBot\\Providers\\ArtBotServiceProvider"
-    ],
-    "files": []
+  "name": "ArtBot",
+  "alias": "artbot",
+  "description": "",
+  "keywords": [],
+  "priority": 0,
+  "providers": [
+    "Modules\\ArtBot\\Providers\\ArtBotServiceProvider"
+  ],
+  "files": []
 }
