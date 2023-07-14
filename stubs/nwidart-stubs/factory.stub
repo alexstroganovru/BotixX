@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace $NAMESPACE$;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
+use $MODEL_NAMESPACE$\$NAME$;
 
 class $NAME$Factory extends Factory
 {
-    protected $model = \$MODEL_NAMESPACE$\$NAME$::class;
+    protected $model = $NAME$::class;
 
-    public function definition()
+    public function definition(): array
     {
         return [
             //
