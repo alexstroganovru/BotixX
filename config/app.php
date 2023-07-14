@@ -47,8 +47,7 @@ return [
         App\Providers\RouteServiceProvider::class,
         App\Providers\TelescopeServiceProvider::class,
 
-
-//        App\Providers\MigrationServiceProvider::class,
+        // App\Providers\MigrationServiceProvider::class,
     ])->toArray(),
 
     'aliases' => Facade::defaultAliases()->merge([

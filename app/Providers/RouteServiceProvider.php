@@ -33,12 +33,10 @@ class RouteServiceProvider extends ServiceProvider
     {
         RateLimiter::for('global', static function (Request $request) {
             return Limit::perMinute(500)/* TODO: Перенести переменные в config */
-            ->by(optional($request->user())->id ?: $request->ip())
+                ->by(optional($request->user())->id ?: $request->ip())
                 ->response(static fn (Request $request, array $headers) => response('Take it easy', Response::HTTP_TOO_MANY_REQUESTS, $headers));
         });
 
-        RateLimiter::for('api', static function (Request $request) {
-            return Limit::perMinute(60)->by(optional($request->user())->id ?: $request->ip());
-        });
+        RateLimiter::for('api', static fn (Request $request) => Limit::perMinute(60)->by(optional($request->user())->id ?: $request->ip()));
     }
 }

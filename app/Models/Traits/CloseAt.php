@@ -22,7 +22,7 @@ trait CloseAt
 
     public function closed(): bool
     {
-        return $this->forceFill(['close_at' =>  Carbon::now()])->save();
+        return $this->forceFill(['close_at' => Carbon::now()])->save();
     }
 
     public function scopeNotClose(Builder $query): Builder

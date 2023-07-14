@@ -141,7 +141,7 @@ return [
         'author' => [
             'name' => 'Alexandr Stroganov',
             'email' => 'to@alexstroganov.ru',
-            "homepage" => "https://gitlab.com/alexstroganovru",
+            'homepage' => 'https://gitlab.com/alexstroganovru',
         ],
         'composer-output' => false,
     ],
