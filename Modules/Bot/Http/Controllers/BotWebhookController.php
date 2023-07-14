@@ -41,7 +41,6 @@ class BotWebhookController extends Controller
         }
     }
 
-
     private function getBotByToken(string $token): BotWebhookContract
     {
         $bot = $this->repository->getByToken($token);

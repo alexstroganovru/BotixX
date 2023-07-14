@@ -6,6 +6,7 @@ namespace Modules\Bot\Repositories;
 
 use App\Repositories\BaseRepository;
 use Modules\ArtBot\Repositories\ArtBotRepository;
+use Modules\Bot\Commands\AI\MidJourney\InitCommand as MidJourneyInitCommand;
 use Modules\Bot\Contracts\BotConfigContract;
 use Modules\Bot\Contracts\BotRepositoryContract;
 use Modules\Bot\Enums\BotEnum;
@@ -37,6 +38,49 @@ final readonly class BotRepository extends BaseRepository implements BotReposito
     public static function getCommandGroups(): array
     {
         return [
+            'midJourney' => [
+                MidJourneyInitCommand::class,
+            ],
+            /* // Group Type: 1
+               'commmon' => [
+                    Acme\Project\Commands\TodoCommand::class,
+                    Acme\Project\Commands\TaskCommand::class,
+               ],
+            */
+
+            /* // Group Type: 2
+               'subscription' => [
+                    'start', // Shared Command Name.
+                    'stop', // Shared Command Name.
+               ],
+            */
+
+            /* // Group Type: 3
+                'auth' => [
+                    Acme\Project\Commands\LoginCommand::class,
+                    Acme\Project\Commands\SomeCommand::class,
+                ],
+
+                'stats' => [
+                    Acme\Project\Commands\UserStatsCommand::class,
+                    Acme\Project\Commands\SubscriberStatsCommand::class,
+                    Acme\Project\Commands\ReportsCommand::class,
+                ],
+
+                'admin' => [
+                    'auth', // Command Group Name.
+                    'stats' // Command Group Name.
+                ],
+            */
+
+            /* // Group Type: 4
+               'myBot' => [
+                    'admin', // Command Group Name.
+                    'subscription', // Command Group Name.
+                    'status', // Shared Command Name.
+                    'Acme\Project\Commands\BotCommand' // Full Path to Command Class.
+               ],
+            */
         ];
     }
 
