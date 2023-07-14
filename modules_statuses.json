@@ -2,5 +2,6 @@
     "User": true,
     "Bot": true,
     "ArtBot": true,
-    "Services": true
+    "Services": true,
+    "UserTeam": true
 }

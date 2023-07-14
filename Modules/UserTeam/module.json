@@ -1,0 +1,11 @@
+{
+    "name": "UserTeam",
+    "alias": "userteam",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\UserTeam\\Providers\\UserTeamServiceProvider"
+    ],
+    "files": []
+}
