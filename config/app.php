@@ -48,6 +48,8 @@ return [
         App\Providers\TelescopeServiceProvider::class,
 
         // App\Providers\MigrationServiceProvider::class,
+
+        App\Providers\HelperServiceProvider::class,
     ])->toArray(),
 
     'aliases' => Facade::defaultAliases()->merge([
