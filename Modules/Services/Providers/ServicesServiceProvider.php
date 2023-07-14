@@ -2,14 +2,13 @@
 
 namespace Modules\Services\Providers;
 
-use Illuminate\Database\Eloquent\Factory;
 use Illuminate\Support\ServiceProvider;
 
 class ServicesServiceProvider extends ServiceProvider
 {
     protected string $moduleName = 'Services';
 
-    protected string $moduleNameLower = 'services';
+    protected string $moduleNameLower = 'service';
 
     public function boot(): void
     {
