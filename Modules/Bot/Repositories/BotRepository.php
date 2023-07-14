@@ -34,6 +34,12 @@ final readonly class BotRepository extends BaseRepository implements BotReposito
             ->toArray();
     }
 
+    public static function getCommandGroups(): array
+    {
+        return [
+        ];
+    }
+
     // ---
 
     public function getById(int $id): BotEnum
