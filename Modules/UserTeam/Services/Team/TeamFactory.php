@@ -12,7 +12,7 @@ final class TeamFactory
 {
     private Team $team;
 
-    public function withTeam(Team $team): self
+    public function withModel(Team $team): self
     {
         $this->team = $team;
 

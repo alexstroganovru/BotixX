@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Modules\UserTeam\Entities;
 
+use App\Models\Traits\BlockedAt;
 use App\Models\Traits\Uuid;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\User\Entities\User;
-use Modules\UserTeam\Entities\Traits\BlockedAt;
 use Modules\UserTeam\Entities\Traits\Roles;
 use Modules\UserTeam\Enums\TeamRoleEnum;
 

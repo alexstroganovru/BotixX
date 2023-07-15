@@ -25,6 +25,7 @@ return new class() extends Migration
 
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrentOnUpdate();
+            $table->timestamp('close_at')->nullable();
             $table->timestamp('blocked_at')->nullable();
             $table->softDeletes();
         });

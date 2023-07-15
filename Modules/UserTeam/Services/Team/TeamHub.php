@@ -13,7 +13,7 @@ final class TeamHub implements TeamHubContract
     public static function team(Team $team): TeamServiceContract
     {
         return self::factory()
-            ->withTeam($team)
+            ->withModel($team)
             ->make();
     }
 

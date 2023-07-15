@@ -14,7 +14,7 @@ final class CreateTeamRequestByTelegram extends Data implements CreateTeamReques
     public function __construct(
         public string $provider_id,
 
-        public TeamProviderEnum $provider = TeamProviderEnum::BOT,
+        public TeamProviderEnum $provider = TeamProviderEnum::TELEGRAM_BOT,
 
         public TeamTypeEnum $type = TeamTypeEnum::P2P,
 

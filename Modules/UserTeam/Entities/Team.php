@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\UserTeam\Entities;
 
+use App\Models\Traits\BlockedAt;
+use App\Models\Traits\CloseAt;
 use App\Models\Traits\Uuid;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -12,7 +14,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\UserTeam\Database\factories\TeamFactory;
-use Modules\UserTeam\Entities\Traits\BlockedAt;
 use Modules\UserTeam\Entities\Traits\Roles;
 use Modules\UserTeam\Enums\TeamProviderEnum;
 use Modules\UserTeam\Enums\TeamRoleEnum;
@@ -20,6 +21,7 @@ use Modules\UserTeam\Enums\TeamRoleEnum;
 class Team extends Model
 {
     use BlockedAt;
+    use CloseAt;
     use HasFactory;
     use Roles;
     use SoftDeletes;
