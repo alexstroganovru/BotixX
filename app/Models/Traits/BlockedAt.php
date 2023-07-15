@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\UserTeam\Entities\Traits;
+namespace App\Models\Traits;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
