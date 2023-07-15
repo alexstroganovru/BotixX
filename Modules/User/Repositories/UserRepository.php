@@ -78,7 +78,7 @@ final readonly class UserRepository extends BaseRepository implements UserReposi
             ->firstOr(static fn () => throw new UserNotFound());
     }
 
-    public function createByDefault(array|CreateUserRequest $data): User
+    public function createByDefault(array|CreateUserRequestContract $data): User
     {
         is_array($data) && $data = CreateUserRequest::from($data);
 
