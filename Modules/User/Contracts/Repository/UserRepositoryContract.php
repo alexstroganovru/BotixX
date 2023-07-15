@@ -12,7 +12,7 @@ use Modules\User\Entities\User;
 
 interface UserRepositoryContract
 {
-    public function findBy(int|string $login): User;
+    public function findBy(int|string|User $login): User;
 
     public function findById(string $userId): User;
 

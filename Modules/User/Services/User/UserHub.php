@@ -13,7 +13,7 @@ final class UserHub implements UserHubContract
     public static function user(User $user): UserServiceContract
     {
         return self::factory()
-            ->withUser($user)
+            ->withModel($user)
             ->make();
     }
 

@@ -12,7 +12,7 @@ final class UserFactory
 {
     private User $user;
 
-    public function withUser(User $user): self
+    public function withModel(User $user): self
     {
         $this->user = $user;
 
