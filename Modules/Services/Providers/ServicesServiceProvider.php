@@ -19,6 +19,7 @@ class ServicesServiceProvider extends ServiceProvider
 
     public function register(): void
     {
+        $this->app->register(BindServiceProvider::class);
     }
 
     public function registerTranslations(): void
