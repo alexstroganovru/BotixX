@@ -13,7 +13,7 @@ final class BotHub implements BotHubContract
     public static function bot(BotEnum $bot): BotContract
     {
         return self::factory()
-            ->withBot($bot)
+            ->withModel($bot)
             ->make();
     }
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\Bot\Contracts;
+namespace Modules\Bot\Contracts\Repository;
 
 use Modules\Bot\Enums\BotEnum;
 
@@ -14,9 +14,11 @@ interface BotRepositoryContract
 
     public static function getAllBotConfigByArray(): array;
 
-    public function getById(int $id): BotEnum;
+    public static function getCommandGroups(): array;
 
-    public function getBySlug(string $slug): BotEnum;
+    public function findById(int $id): BotEnum;
 
-    public function getByToken(string $token): BotEnum;
+    public function findBySlug(string $slug): BotEnum;
+
+    public function findByToken(string $token): BotEnum;
 }

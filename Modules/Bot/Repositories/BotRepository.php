@@ -8,7 +8,7 @@ use App\Repositories\BaseRepository;
 use Modules\ArtBot\Repositories\ArtBotRepository;
 use Modules\Bot\Commands\AI\MidJourney\InitCommand as MidJourneyInitCommand;
 use Modules\Bot\Contracts\BotConfigContract;
-use Modules\Bot\Contracts\BotRepositoryContract;
+use Modules\Bot\Contracts\Repository\BotRepositoryContract;
 use Modules\Bot\Enums\BotEnum;
 use Modules\Bot\Exceptions\BotNotFoundException;
 
@@ -86,17 +86,17 @@ final readonly class BotRepository extends BaseRepository implements BotReposito
 
     // ---
 
-    public function getById(int $id): BotEnum
+    public function findById(int $id): BotEnum
     {
         return BotEnum::from($id);
     }
 
-    public function getBySlug(string $slug): BotEnum
+    public function findBySlug(string $slug): BotEnum
     {
         return BotEnum::fromSlug($slug);
     }
 
-    public function getByToken(string $token): BotEnum
+    public function findByToken(string $token): BotEnum
     {
         /** @var BotConfigContract $botConfig */
         $botConfig = collect(self::getAllBotConfig())

@@ -13,7 +13,7 @@ final class BotFactory
 {
     private BotEnum $bot;
 
-    public function withBot(BotEnum $bot): self
+    public function withModel(BotEnum $bot): self
     {
         $this->bot = $bot;
 

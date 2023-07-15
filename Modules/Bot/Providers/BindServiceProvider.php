@@ -7,8 +7,8 @@ namespace Modules\Bot\Providers;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
 use Modules\Bot\Contracts\BotConfigContract;
 use Modules\Bot\Contracts\BotContract;
-use Modules\Bot\Contracts\BotRepositoryContract;
 use Modules\Bot\Contracts\BotWebhookContract;
+use Modules\Bot\Contracts\Repository\BotRepositoryContract;
 use Modules\Bot\Repositories\BotRepository;
 use Modules\Bot\Services\BotHub;
 
