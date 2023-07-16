@@ -2,7 +2,9 @@
 
 namespace Modules\User\Providers;
 
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\ServiceProvider;
+use Modules\User\Entities\User;
 
 class UserServiceProvider extends ServiceProvider
 {
@@ -13,6 +15,11 @@ class UserServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->registerConfig();
+
+        Relation::enforceMorphMap([
+            User::MORPH_ALIAS => User::class,
+        ]);
+
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/Migrations'));
     }
 
