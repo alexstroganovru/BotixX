@@ -2,7 +2,9 @@
 
 namespace Modules\Services\Providers;
 
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\ServiceProvider;
+use Modules\Services\Entities\Service;
 
 class ServicesServiceProvider extends ServiceProvider
 {
@@ -14,6 +16,11 @@ class ServicesServiceProvider extends ServiceProvider
     {
         $this->registerTranslations();
         $this->registerConfig();
+
+        Relation::enforceMorphMap([
+            Service::MORPH_ALIAS => Service::class,
+        ]);
+
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/Migrations'));
     }
 

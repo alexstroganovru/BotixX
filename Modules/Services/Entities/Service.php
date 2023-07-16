@@ -4,29 +4,28 @@ declare(strict_types=1);
 
 namespace Modules\Services\Entities;
 
+use App\Models\BaseModel;
 use App\Models\Traits\BlockedAt;
 use App\Models\Traits\CloseAt;
-use App\Models\Traits\Uuid;
+use App\Models\Traits\HasAlias;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Services\Database\factories\ServiceFactory;
 use Modules\Services\Enums\ServiceProviderEnum;
+use Modules\Task\Entities\Task;
 
-class Service extends Model
+class Service extends BaseModel
 {
     use BlockedAt;
     use CloseAt;
+    use HasAlias;
     use HasFactory;
     use SoftDeletes;
-    use Uuid;
+
+    public const MORPH_ALIAS = 'service';
 
     protected $fillable = ['provider', 'token'];
-
-    protected $guarded = ['uuid'];
-
-    protected $hidden = ['uuid', 'pivot'];
 
     protected $casts = [
         'provider' => ServiceProviderEnum::class,
@@ -37,6 +36,11 @@ class Service extends Model
     public function data(): HasMany
     {
         return $this->hasMany(ServiceData::class);
+    }
+
+    public function tasks(): HasMany
+    {
+        return $this->hasMany(Task::class);
     }
 
     protected static function newFactory(): ServiceFactory

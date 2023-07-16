@@ -4,25 +4,21 @@ declare(strict_types=1);
 
 namespace Modules\Services\Entities;
 
+use App\Models\BaseModel;
 use App\Models\Traits\BlockedAt;
 use App\Models\Traits\CloseAt;
-use App\Models\Traits\Uuid;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Services\Database\factories\ServiceDataFactory;
 
-class ServiceData extends Model
+class ServiceData extends BaseModel
 {
     use BlockedAt;
     use CloseAt;
     use HasFactory;
     use SoftDeletes;
-    use Uuid;
 
     protected $fillable = ['data'];
-
-    protected $guarded = ['uuid'];
 
     protected $hidden = ['uuid', 'service_id', 'data', 'pivot'];
 
