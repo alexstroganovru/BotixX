@@ -3,5 +3,6 @@
     "Bot": true,
     "ArtBot": true,
     "Services": true,
-    "UserTeam": true
+    "UserTeam": true,
+    "Task": true
 }
