@@ -4,28 +4,26 @@ declare(strict_types=1);
 
 namespace Modules\UserTeam\Entities;
 
+use App\Models\BaseModel;
 use App\Models\Traits\BlockedAt;
-use App\Models\Traits\Uuid;
 use Illuminate\Database\Eloquent\Casts\Attribute;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\User\Entities\User;
 use Modules\UserTeam\Entities\Traits\Roles;
 use Modules\UserTeam\Enums\TeamRoleEnum;
 
-class TeamParticipant extends Model
+class TeamParticipant extends BaseModel
 {
     use BlockedAt;
     use Roles;
     use SoftDeletes;
-    use Uuid;
 
     protected $fillable = ['team_id', 'user_id', 'role', 'muted_at'];
 
-    protected $guarded = ['uuid'];
+    protected $guarded = ['uuid', 'team_id', 'user_id'];
 
-    protected $hidden = ['uuid', 'pivot', 'laravel_through_key'];
+    protected $hidden = ['uuid', 'team_id', 'user_id', 'pivot'];
 
     protected $casts = [
         'role' => TeamRoleEnum::class,
@@ -34,7 +32,7 @@ class TeamParticipant extends Model
         'muted_at' => 'datetime:d.m.Y H:i',
     ];
 
-    protected $appends = ['is_muted', 'is_blocked'];
+    protected $appends = ['is_muted'];
 
     public function user(): HasOne
     {

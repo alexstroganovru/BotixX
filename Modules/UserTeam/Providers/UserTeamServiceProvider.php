@@ -2,7 +2,9 @@
 
 namespace Modules\UserTeam\Providers;
 
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\ServiceProvider;
+use Modules\UserTeam\Entities\Team;
 
 class UserTeamServiceProvider extends ServiceProvider
 {
@@ -13,6 +15,11 @@ class UserTeamServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->registerTranslations();
+
+        Relation::enforceMorphMap([
+            Team::MORPH_ALIAS => Team::class,
+        ]);
+
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/Migrations'));
     }
 

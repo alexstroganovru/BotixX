@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\UserTeam\Contracts\Repository;
 
-use Modules\UserTeam\Data\Team\CreateTeamRequest;
+use Modules\UserTeam\Contracts\Data\CreateTeamRequestContract;
 use Modules\UserTeam\Data\Team\CreateTeamRequestByTelegram;
 use Modules\UserTeam\Entities\Team;
 use Modules\UserTeam\Enums\TeamProviderEnum;
@@ -21,7 +21,7 @@ interface TeamRepositoryContract
 
     public function findByTelegramId(string $telegramId): Team;
 
-    public function createByDefault(array|CreateTeamRequest $data): Team;
+    public function createByDefault(array|CreateTeamRequestContract $data): Team;
 
     public function createByTelegram(array|CreateTeamRequestByTelegram $data): Team;
 }
