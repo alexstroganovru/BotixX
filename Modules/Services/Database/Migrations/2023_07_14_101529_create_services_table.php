@@ -10,7 +10,7 @@ return new class() extends Migration
     public function up(): void
     {
         Schema::create('services', static function (Blueprint $table): void {
-            $table->uuid();
+            $table->uuid()->primary();
 
             $table->enum('provider', ServiceProviderEnum::cases());
 

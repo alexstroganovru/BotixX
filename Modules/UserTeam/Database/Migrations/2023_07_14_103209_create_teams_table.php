@@ -12,7 +12,7 @@ return new class() extends Migration
     public function up(): void
     {
         Schema::create('teams', static function (Blueprint $table): void {
-            $table->uuid();
+            $table->uuid()->primary();
 
             $table->enum('type', TeamTypeEnum::cases())->default(TeamTypeEnum::P2P);
 

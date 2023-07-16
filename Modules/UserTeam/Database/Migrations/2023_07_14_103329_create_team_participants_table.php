@@ -12,7 +12,7 @@ return new class() extends Migration
     public function up(): void
     {
         Schema::create('team_participants', static function (Blueprint $table): void {
-            $table->uuid();
+            $table->uuid()->primary();
 
             $table->foreignIdFor(Team::class, 'team_id')
                 ->constrained('teams', 'uuid')

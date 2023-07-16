@@ -10,7 +10,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('service_data', static function (Blueprint $table): void {
-            $table->uuid();
+            $table->uuid()->primary();
 
             $table->foreignIdFor(Service::class, 'service_id')
                 ->constrained('services', 'uuid')
