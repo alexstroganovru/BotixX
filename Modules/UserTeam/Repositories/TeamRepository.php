@@ -59,7 +59,7 @@ final readonly class TeamRepository extends BaseRepository implements TeamReposi
 
     public function findByTelegramId(string $telegramId): Team
     {
-        return $this->findByProviderId($telegramId, TeamProviderEnum::TELEGRAM_BOT);
+        return $this->findByProviderId($telegramId, TeamProviderEnum::BOT);
     }
 
     public function createByDefault(array|CreateTeamRequestContract $data): Team
