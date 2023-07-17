@@ -4,35 +4,59 @@ declare(strict_types=1);
 
 namespace Modules\Services\Enums;
 
-use Modules\Services\Enums\Actions\MidJourney\MidJourneyActionsEnum;
-use Modules\Services\Enums\Actions\OpenAI\OpenAiDallEActionsEnum;
-use Modules\Services\Enums\Actions\OpenAI\OpenAiGPTActionsEnum;
-use Modules\Services\Enums\Actions\Telegram\TelegramActionsEnum;
+use InvalidArgumentException;
+use Modules\Services\Enums\Actions\MidJourney\MidJourneyActionEnum;
+use Modules\Services\Enums\Actions\OpenAI\OpenAiDallEActionEnum;
+use Modules\Services\Enums\Actions\OpenAI\OpenAiGPTActionEnum;
+use Modules\Services\Enums\Actions\Telegram\TelegramActionEnum;
 
 enum ServiceProviderEnum: int
 {
-    case Telegram = 0;
-    case MidJourney = 1;
-    case OpenAI_GPT = 2;
-    case OpenAI_DallE = 3;
+    case TELEGRAM = 0;
+    case MID_JOURNEY = 1;
+    case OPENAI_GPT = 2;
+    case OPENAI_DALL_E = 3;
 
-    public static function allActions(): array
+    public static function fromSlug(string $slug): self
+    {
+        return match ($slug) {
+            'tg', 'telegram' => self::TELEGRAM,
+            'mj', 'midjourney', 'midJourney', 'mid_journey' => self::MID_JOURNEY,
+            'gpt', 'gpt-3', 'gpt_3', 'gpt-3.5', 'gpt_3.5',
+            'gpt-4', 'gpt_4', 'openai-gpt', 'openai_gpt' => self::OPENAI_GPT,
+            'dalle', 'dall-e', 'dall_e', 'openai-dalle', 'openai_dalle', 'openai_dall_e' => self::OPENAI_DALL_E,
+            default => throw new InvalidArgumentException(),
+        };
+    }
+
+    public function getSlug(): string
+    {
+        return match ($this) {
+            self::TELEGRAM => 'telegram',
+            self::MID_JOURNEY => 'mid_journey',
+            self::OPENAI_GPT => 'openai_gpt',
+            self::OPENAI_DALL_E => 'openai_dall_e',
+            default => throw new InvalidArgumentException(),
+        };
+    }
+
+    public static function AllActions(): array
     {
         return [
-            self::Telegram->value => TelegramActionsEnum::cases(),
-            self::MidJourney->value => MidJourneyActionsEnum::cases(),
-            self::OpenAI_GPT->value => OpenAiGPTActionsEnum::cases(),
-            self::OpenAI_DallE->value => OpenAiDallEActionsEnum::cases(),
+            self::TELEGRAM->value => TelegramActionEnum::cases(),
+            self::MID_JOURNEY->value => MidJourneyActionEnum::cases(),
+            self::OPENAI_GPT->value => OpenAiGPTActionEnum::cases(),
+            self::OPENAI_DALL_E->value => OpenAiDallEActionEnum::cases(),
         ];
     }
 
     public function actions(): array
     {
         return match ($this) {
-            self::Telegram => TelegramActionsEnum::cases(),
-            self::MidJourney => MidJourneyActionsEnum::cases(),
-            self::OpenAI_GPT => OpenAiGPTActionsEnum::cases(),
-            self::OpenAI_DallE => OpenAiDallEActionsEnum::cases(),
+            self::TELEGRAM => TelegramActionEnum::cases(),
+            self::MID_JOURNEY => MidJourneyActionEnum::cases(),
+            self::OPENAI_GPT => OpenAiGPTActionEnum::cases(),
+            self::OPENAI_DALL_E => OpenAiDallEActionEnum::cases(),
         };
     }
 }

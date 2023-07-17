@@ -10,7 +10,7 @@ use Spatie\LaravelData\Data;
 
 final class CreateMidJourneyRequest extends Data implements CreateServiceRequestContract
 {
-    protected ServiceProviderEnum $provider = ServiceProviderEnum::MidJourney;
+    protected ServiceProviderEnum $provider = ServiceProviderEnum::MID_JOURNEY;
 
     public function __construct(
         public readonly string $token,

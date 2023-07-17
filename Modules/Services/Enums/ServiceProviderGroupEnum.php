@@ -4,21 +4,44 @@ declare(strict_types=1);
 
 namespace Modules\Services\Enums;
 
+use InvalidArgumentException;
 use Modules\Services\Exceptions\ServiceProviderGroupActionsNotImplemented;
 use Throwable;
 
 enum ServiceProviderGroupEnum: int
 {
-    case AI = 0;
+    case MESSAGES = 0;
+    case AI = 1;
+
+    public static function fromSlug(string $slug): self
+    {
+        return match ($slug) {
+            'messages' => self::MESSAGES,
+            'ai' => self::AI,
+            default => throw new InvalidArgumentException(),
+        };
+    }
+
+    public function getSlug(): string
+    {
+        return match ($this) {
+            self::MESSAGES => 'messages',
+            self::AI => 'ai',
+            default => throw new InvalidArgumentException(),
+        };
+    }
 
     public static function allProvider(): array
     {
         return [
             self::AI->value => [
-                ServiceProviderEnum::MidJourney,
+                ServiceProviderEnum::MID_JOURNEY,
 
-                ServiceProviderEnum::OpenAI_GPT,
-                ServiceProviderEnum::OpenAI_DallE,
+                ServiceProviderEnum::OPENAI_GPT,
+                ServiceProviderEnum::OPENAI_DALL_E,
+            ],
+            self::MESSAGES->value => [
+                ServiceProviderEnum::TELEGRAM,
             ],
         ];
     }
