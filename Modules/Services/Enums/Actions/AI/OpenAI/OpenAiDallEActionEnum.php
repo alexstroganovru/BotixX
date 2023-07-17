@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\Services\Enums\Actions\OpenAI;
+namespace Modules\Services\Enums\Actions\AI\OpenAI;
 
 use InvalidArgumentException;
 
-enum OpenAiGPTActionEnum: int
+enum OpenAiDallEActionEnum: int
 {
     public static function fromSlug(string $slug): self
     {

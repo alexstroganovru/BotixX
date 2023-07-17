@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\Services\Enums\Actions\Telegram;
+namespace Modules\Services\Enums\Actions\Messages\Telegram;
 
 use InvalidArgumentException;
 

@@ -5,22 +5,25 @@ declare(strict_types=1);
 namespace Modules\Services\Enums;
 
 use InvalidArgumentException;
-use Modules\Services\Enums\Actions\MidJourney\MidJourneyActionEnum;
-use Modules\Services\Enums\Actions\OpenAI\OpenAiDallEActionEnum;
-use Modules\Services\Enums\Actions\OpenAI\OpenAiGPTActionEnum;
-use Modules\Services\Enums\Actions\Telegram\TelegramActionEnum;
+use Modules\Services\Enums\Actions\AI\MidJourney\MidJourneyActionEnum;
+use Modules\Services\Enums\Actions\AI\OpenAI\OpenAiDallEActionEnum;
+use Modules\Services\Enums\Actions\AI\OpenAI\OpenAiGPTActionEnum;
+use Modules\Services\Enums\Actions\Messages\Discord\DiscordActionEnum;
+use Modules\Services\Enums\Actions\Messages\Telegram\TelegramActionEnum;
 
 enum ServiceProviderEnum: int
 {
     case TELEGRAM = 0;
-    case MID_JOURNEY = 1;
-    case OPENAI_GPT = 2;
-    case OPENAI_DALL_E = 3;
+    case DISCORD = 1;
+    case MID_JOURNEY = 2;
+    case OPENAI_GPT = 3;
+    case OPENAI_DALL_E = 4;
 
     public static function fromSlug(string $slug): self
     {
         return match ($slug) {
             'tg', 'telegram' => self::TELEGRAM,
+            'discord' => self::DISCORD,
             'mj', 'midjourney', 'midJourney', 'mid_journey' => self::MID_JOURNEY,
             'gpt', 'gpt-3', 'gpt_3', 'gpt-3.5', 'gpt_3.5',
             'gpt-4', 'gpt_4', 'openai-gpt', 'openai_gpt' => self::OPENAI_GPT,
@@ -33,6 +36,7 @@ enum ServiceProviderEnum: int
     {
         return match ($this) {
             self::TELEGRAM => 'telegram',
+            self::DISCORD => 'discord',
             self::MID_JOURNEY => 'mid_journey',
             self::OPENAI_GPT => 'openai_gpt',
             self::OPENAI_DALL_E => 'openai_dall_e',
@@ -44,6 +48,7 @@ enum ServiceProviderEnum: int
     {
         return [
             self::TELEGRAM->value => TelegramActionEnum::cases(),
+            self::DISCORD->value => DiscordActionEnum::cases(),
             self::MID_JOURNEY->value => MidJourneyActionEnum::cases(),
             self::OPENAI_GPT->value => OpenAiGPTActionEnum::cases(),
             self::OPENAI_DALL_E->value => OpenAiDallEActionEnum::cases(),
@@ -54,6 +59,7 @@ enum ServiceProviderEnum: int
     {
         return match ($this) {
             self::TELEGRAM => TelegramActionEnum::cases(),
+            self::DISCORD => DiscordActionEnum::cases(),
             self::MID_JOURNEY => MidJourneyActionEnum::cases(),
             self::OPENAI_GPT => OpenAiGPTActionEnum::cases(),
             self::OPENAI_DALL_E => OpenAiDallEActionEnum::cases(),

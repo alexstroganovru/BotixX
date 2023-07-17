@@ -2,20 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\Services\Enums\Actions\MidJourney;
+namespace Modules\Services\Enums\Actions\Messages\Discord;
 
 use InvalidArgumentException;
 
-enum MidJourneyActionEnum: int
+enum DiscordActionEnum: int
 {
-    case IMAGINE = 0;
-    case UPSCALE = 1;
-
     public static function fromSlug(string $slug): self
     {
         return match ($slug) {
-            'imagine' => self::IMAGINE,
-            'upscale' => self::UPSCALE,
             default => throw new InvalidArgumentException(),
         };
     }
@@ -23,8 +18,6 @@ enum MidJourneyActionEnum: int
     public function getSlug(): string
     {
         return match ($this) {
-            self::IMAGINE => 'imagine',
-            self::UPSCALE => 'upscale',
             default => throw new InvalidArgumentException(),
         };
     }
