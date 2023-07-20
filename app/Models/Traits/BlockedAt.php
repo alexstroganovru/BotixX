@@ -32,6 +32,13 @@ trait BlockedAt
         return $query->whereNull('blocked_at');
     }
 
+    protected static function bootBlockedAt(): void
+    {
+        static::saving(static function ($model): void {
+            unset($model->is_blocked);
+        });
+    }
+
     protected function isBlocked(): Attribute
     {
         return Attribute::make(get: fn () => $this->blocked_at !== null);
