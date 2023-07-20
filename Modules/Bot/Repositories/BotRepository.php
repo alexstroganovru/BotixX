@@ -7,8 +7,8 @@ namespace Modules\Bot\Repositories;
 use App\Repositories\BaseRepository;
 use Modules\ArtBot\Repositories\ArtBotRepository;
 use Modules\Bot\Commands\AI\MidJourney\InitCommand as MidJourneyInitCommand;
-use Modules\Bot\Contracts\BotConfigContract;
 use Modules\Bot\Contracts\Repository\BotRepositoryContract;
+use Modules\Bot\Contracts\Service\BotConfigContract;
 use Modules\Bot\Enums\BotEnum;
 use Modules\Bot\Exceptions\BotNotFoundException;
 

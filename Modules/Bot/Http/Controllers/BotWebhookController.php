@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Modules\Bot\Http\Controllers;
 
 use Illuminate\Routing\Controller;
-use Modules\Bot\Contracts\BotWebhookContract;
 use Modules\Bot\Contracts\Repository\BotRepositoryContract;
-use Modules\Bot\Services\BotHub;
+use Modules\Bot\Contracts\Service\BotWebhookContract;
+use Modules\Bot\Services\BotManager;
 use Throwable;
 
 final class BotWebhookController extends Controller
@@ -20,7 +20,7 @@ final class BotWebhookController extends Controller
     public function webhook(string $token): string
     {
         try {
-            $this->getBotByToken($token)->handle();
+            $this->getBotWebhookByToken($token)->handle();
 
             return 'ok';
         } catch (Throwable $e) {
@@ -32,7 +32,7 @@ final class BotWebhookController extends Controller
     public function setWebhook(string $token): string
     {
         try {
-            $this->getBotByToken($token)->set(url: url()->full());
+            $this->getBotWebhookByToken($token)->set(url: url()->full());
 
             return 'ok';
         } catch (Throwable $e) {
@@ -41,10 +41,10 @@ final class BotWebhookController extends Controller
         }
     }
 
-    private function getBotByToken(string $token): BotWebhookContract
+    private function getBotWebhookByToken(string $token): BotWebhookContract
     {
         $bot = $this->repository->findByToken($token);
 
-        return BotHub::bot($bot)->webhook();
+        return BotManager::bot($bot)->webhook();
     }
 }

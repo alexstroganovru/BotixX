@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Services;
 
-use Modules\Bot\Contracts\BotConfigContract;
-use Modules\Bot\Contracts\BotWebhookContract;
+use Modules\Bot\Contracts\Service\BotConfigContract;
+use Modules\Bot\Contracts\Service\BotWebhookContract;
 use Telegram\Bot\Api as TelegramClient;
 use Telegram\Bot\Laravel\Facades\Telegram;
 

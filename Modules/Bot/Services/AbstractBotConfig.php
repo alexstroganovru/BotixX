@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Services;
 
-use Modules\Bot\Contracts\BotConfigContract;
+use Modules\Bot\Contracts\Service\BotConfigContract;
 use Modules\Bot\Enums\BotEnum;
 use Modules\Bot\Enums\BotProviderEnum;
 

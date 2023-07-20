@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Services;
 
-use Modules\Bot\Contracts\BotWebhookContract;
+use Modules\Bot\Contracts\Service\BotWebhookContract;
 use Modules\Bot\Data\WebhookInfoData;
 use Telegram\Bot\Api as TelegramClient;
 
-final class BotWebhook implements BotWebhookContract
+final readonly class BotWebhook implements BotWebhookContract
 {
     public function __construct(
-        private readonly TelegramClient $client,
+        private TelegramClient $client,
     ) {
     }
 
