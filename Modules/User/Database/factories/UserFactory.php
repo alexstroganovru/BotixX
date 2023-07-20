@@ -13,15 +13,15 @@ final class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'username' => $this->faker->userName(),
-
-            'name' => $this->faker->firstName(),
-            'surname' => $this->faker->lastName(),
+            'telegram_id' => random_int(1000000000000000, 9999999999999999),
 
             'phone' => '+7999'.random_int(1000000, 9999999),
             'email' => $this->faker->unique()->safeEmail(),
 
-            'telegram_id' => null,
+            'username' => $this->faker->userName(),
+
+            'name' => $this->faker->firstName(),
+            'lastname' => $this->faker->lastName(),
 
             'password' => Str::random(8),
         ];

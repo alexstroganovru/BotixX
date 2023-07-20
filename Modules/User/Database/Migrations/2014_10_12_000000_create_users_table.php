@@ -14,8 +14,8 @@ return new class extends Migration
             $table->string('username')->nullable();
 
             $table->string('name')->nullable();
-            $table->string('surname')->nullable();
-            $table->string('patronymic')->nullable();
+            $table->string('lastname')->nullable();
+            $table->string('middlename')->nullable();
 
             $table->string('phone')->nullable();
             $table->string('email')->nullable();

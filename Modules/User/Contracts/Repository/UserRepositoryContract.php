@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Modules\User\Contracts\Repository;
 
 use Modules\User\Contracts\Data\CreateUserRequestContract;
-use Modules\User\Data\User\CreateUserRequestByEmail;
-use Modules\User\Data\User\CreateUserRequestByPhone;
-use Modules\User\Data\User\CreateUserRequestByTelegram;
+use Modules\User\Data\User\CreateUserByEmailRequest;
+use Modules\User\Data\User\CreateUserByPhoneRequest;
+use Modules\User\Data\User\CreateUserByTelegramRequest;
 use Modules\User\Entities\User;
 
 interface UserRepositoryContract
@@ -24,11 +24,11 @@ interface UserRepositoryContract
 
     public function findByTelegramId(int $telegramId): User;
 
-    public function createByDefault(array|CreateUserRequestContract $data): User;
+    public function create(array|CreateUserRequestContract $data): User;
 
-    public function createByPhone(array|CreateUserRequestByPhone $data): User;
+    public function createByPhone(array|CreateUserByPhoneRequest $data): User;
 
-    public function createByEmail(array|CreateUserRequestByEmail $data): User;
+    public function createByEmail(array|CreateUserByEmailRequest $data): User;
 
-    public function createByTelegram(array|CreateUserRequestByTelegram $data): User;
+    public function createByTelegram(array|CreateUserByTelegramRequest $data): User;
 }

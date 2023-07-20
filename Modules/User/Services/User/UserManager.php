@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace Modules\User\Services\User;
 
-use Modules\User\Contracts\Service\UserHubContract;
+use Modules\User\Contracts\Service\UserFactoryContract;
+use Modules\User\Contracts\Service\UserManagerContract;
 use Modules\User\Contracts\Service\UserServiceContract;
 use Modules\User\Entities\User;
 
-final class UserHub implements UserHubContract
+final class UserManager implements UserManagerContract
 {
     public static function user(User $user): UserServiceContract
     {
@@ -17,7 +18,7 @@ final class UserHub implements UserHubContract
             ->make();
     }
 
-    public static function factory(): UserFactory
+    public static function factory(): UserFactoryContract
     {
         return new UserFactory();
     }

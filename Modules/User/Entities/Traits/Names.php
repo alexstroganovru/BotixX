@@ -15,12 +15,19 @@ trait Names
         $this->appends[] = 'displayname';
     }
 
+    protected static function bootNames(): void
+    {
+        static::saving(static function ($model): void {
+            unset($model->fullname, $model->slicename, $model->displayname);
+        });
+    }
+
     protected function fullname(): Attribute
     {
         $names = [
             $this->attributes['name'] ?? null,
-            $this->attributes['patronymic'] ?? null,
-            $this->attributes['surname'] ?? null,
+            $this->attributes['middlename'] ?? null,
+            $this->attributes['lastname'] ?? null,
         ];
 
         return Attribute::make(get: static fn (): string => ucwords(implode(' ', array_filter($names))));
@@ -30,7 +37,7 @@ trait Names
     {
         $names = [
             $this->attributes['name'] ?? null,
-            $this->attributes['surname'] ?? null,
+            $this->attributes['lastname'] ?? null,
         ];
 
         $names = collect($names)->filter()->map(static fn ($word): string => mb_substr($word, 0, 1))->toArray();
@@ -42,7 +49,7 @@ trait Names
     {
         $names = [
             $this->attributes['name'] ? mb_substr($this->attributes['name'], 0, 1).'.' : null,
-            $this->attributes['surname'] ?? null,
+            $this->attributes['lastname'] ?? null,
         ];
 
         return Attribute::make(get: static fn (): string => ucwords(implode(' ', array_filter($names))));

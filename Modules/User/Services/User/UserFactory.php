@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace Modules\User\Services\User;
 
+use Modules\User\Contracts\Repository\UserRepositoryContract;
+use Modules\User\Contracts\Service\UserFactoryContract;
 use Modules\User\Contracts\Service\UserServiceContract;
 use Modules\User\Entities\User;
-use Modules\User\Repositories\UserRepository;
 
-final class UserFactory
+final class UserFactory implements UserFactoryContract
 {
     private User $user;
 
@@ -21,8 +22,14 @@ final class UserFactory
 
     public function make(): UserServiceContract
     {
-        $repository = UserRepository::default();
+        return app()->make(UserServiceContract::class, [
+            'user' => $this->user,
+            'repository' => $this->createRepository(),
+        ]);
+    }
 
-        return new UserService($this->user, $repository);
+    private function createRepository(): UserRepositoryContract
+    {
+        return app()->make(UserRepositoryContract::class);
     }
 }
