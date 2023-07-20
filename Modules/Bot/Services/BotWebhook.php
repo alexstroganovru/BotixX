@@ -17,7 +17,7 @@ final readonly class BotWebhook implements BotWebhookContract
 
     public function handle(): void
     {
-        $this->client->getWebhookUpdate();
+        $this->client->commandsHandler(webhook: true);
     }
 
     public function info(): WebhookInfoData
