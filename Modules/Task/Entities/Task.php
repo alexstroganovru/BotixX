@@ -7,7 +7,7 @@ namespace Modules\Task\Entities;
 use App\Models\BaseModel;
 use App\Models\Traits\BlockedAt;
 use App\Models\Traits\HasAlias;
-use App\Models\Traits\UserId;
+use App\Models\Traits\HasUser;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -25,15 +25,15 @@ class Task extends BaseModel
     use BlockedAt;
     use HasAlias;
     use HasFactory;
+    use HasUser;
     use SoftDeletes;
     use Statuses;
-    use UserId;
 
     public const MORPH_ALIAS = 'task';
 
     protected $fillable = ['service_id', 'setting_id'];
 
-    protected $hidden = ['uuid', 'ownerable_id', 'ownerable_type', 'service_id', 'setting_id', 'pivot'];
+    protected $hidden = ['uuid', 'ownerable_id', 'ownerable_type', 'setting_id', 'pivot'];
 
     protected $casts = [
         'created_at' => 'datetime:d.m.Y H:i',
@@ -44,12 +44,7 @@ class Task extends BaseModel
 
     public function data(): HasMany
     {
-        return $this->hasMany(TaskData::class)->latest();
-    }
-
-    public function statuses(): HasMany
-    {
-        return $this->hasMany(TaskStatus::class)->latest();
+        return $this->hasMany(TaskData::class, 'task_id')->latest();
     }
 
     public function ownerable(): MorphTo
@@ -59,12 +54,12 @@ class Task extends BaseModel
 
     public function service(): BelongsTo
     {
-        return $this->belongsTo(Service::class);
+        return $this->belongsTo(Service::class, 'service_id');
     }
 
     public function setting(): BelongsTo
     {
-        return $this->belongsTo(ServiceData::class);
+        return $this->belongsTo(ServiceData::class, 'setting_id');
     }
 
     protected static function newFactory(): TaskFactory

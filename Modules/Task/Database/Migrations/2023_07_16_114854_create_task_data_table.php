@@ -3,7 +3,6 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Modules\Services\Enums\ServiceProviderEnum;
 use Modules\Task\Entities\Task;
 
 return new class extends Migration
@@ -17,8 +16,8 @@ return new class extends Migration
                 ->constrained('tasks', 'uuid')
                 ->cascadeOnDelete();
 
-            $table->enum('provider', ServiceProviderEnum::cases());
-            $table->integer('action');
+            $table->smallInteger('provider');
+            $table->smallInteger('action');
 
             $table->jsonb('request')->nullable();
             $table->jsonb('raw')->nullable();

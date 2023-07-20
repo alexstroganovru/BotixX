@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Modules\Task\Entities\Traits;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Modules\Task\Entities\TaskStatus;
 use Modules\Task\Enums\TaskStatusEnum;
 
 /**
@@ -23,6 +25,11 @@ trait Statuses
     {
         $this->fillable[] = 'status';
         $this->casts['status'] = TaskStatusEnum::class;
+    }
+
+    public function statuses(): HasMany
+    {
+        return $this->hasMany(TaskStatus::class)->latest();
     }
 
     public function scopeNew(Builder $query): Builder

@@ -18,6 +18,6 @@ final readonly class TaskDataRepository extends BaseRepository implements TaskDa
     {
         is_array($data) && $data = CreateTaskDataRequest::from($data);
 
-        return DB::transaction(static fn (): TaskData => $task->data()->create($data));
+        return DB::transaction(static fn (): TaskData => $task->data()->create($data->toArray()));
     }
 }

@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace Modules\Task\Services\Task;
 
-use Modules\Task\Contracts\Service\TaskHubContract;
+use Modules\Task\Contracts\Service\TaskFactoryContract;
+use Modules\Task\Contracts\Service\TaskManagerContract;
 use Modules\Task\Contracts\Service\TaskServiceContract;
 use Modules\Task\Entities\Task;
 
-final class TaskHub implements TaskHubContract
+final class TaskManager implements TaskManagerContract
 {
     public static function task(Task $task): TaskServiceContract
     {
@@ -17,7 +18,7 @@ final class TaskHub implements TaskHubContract
             ->make();
     }
 
-    public static function factory(): TaskFactory
+    public static function factory(): TaskFactoryContract
     {
         return new TaskFactory();
     }

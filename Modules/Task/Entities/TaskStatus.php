@@ -6,13 +6,13 @@ namespace Modules\Task\Entities;
 
 use App\Models\BaseModel;
 use App\Models\Traits\CreatedAt;
-use App\Models\Traits\UserId;
+use App\Models\Traits\HasUser;
 use Modules\Task\Enums\TaskStatusEnum;
 
 class TaskStatus extends BaseModel
 {
     use CreatedAt;
-    use UserId;
+    use HasUser;
 
     protected $fillable = ['status'];
 

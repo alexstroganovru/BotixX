@@ -20,7 +20,7 @@ return new class extends Migration
                 ->constrained('users', 'uuid')
                 ->nullOnDelete();
 
-            $table->uuidMorphs('ownerable');
+            $table->nullableUuidMorphs('ownerable');
 
             $table->foreignIdFor(Service::class, 'service_id')
                 ->constrained('services', 'uuid')
@@ -30,8 +30,8 @@ return new class extends Migration
                 ->constrained('service_data', 'uuid')
                 ->nullOnDelete();
 
-            $table->enum('access', TaskAccessEnum::cases())->default(TaskAccessEnum::PUBLIC);
-            $table->enum('status', TaskStatusEnum::cases())->default(TaskStatusEnum::NEW);
+            $table->smallInteger('access')->default(TaskAccessEnum::PUBLIC->value);
+            $table->smallInteger('status')->default(TaskStatusEnum::NEW->value);
 
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrentOnUpdate();

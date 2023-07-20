@@ -4,7 +4,6 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 use Modules\Task\Entities\Task;
-use Modules\Task\Enums\TaskStatusEnum;
 use Modules\User\Entities\User;
 
 return new class extends Migration
@@ -22,7 +21,7 @@ return new class extends Migration
                 ->constrained('users', 'uuid')
                 ->nullOnDelete();
 
-            $table->enum('status', TaskStatusEnum::cases());
+            $table->smallInteger('status');
 
             $table->timestamp('created_at')->useCurrent();
         });

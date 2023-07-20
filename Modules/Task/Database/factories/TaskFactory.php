@@ -15,9 +15,12 @@ class TaskFactory extends Factory
 
     public function definition(): array
     {
+        $accesses = TaskAccessEnum::cases();
+        $statuses = TaskStatusEnum::cases();
+
         return [
-            'access' => $this->faker->randomElement(TaskAccessEnum::cases()),
-            'status' => $this->faker->randomElement(TaskStatusEnum::cases()),
+            'access' => $accesses[array_rand($accesses)],
+            'status' => $statuses[array_rand($statuses)],
         ];
     }
 }

@@ -6,10 +6,12 @@ namespace Modules\Task\Repositories;
 
 use App\Repositories\BaseRepository;
 use DB;
+use Modules\Task\Contracts\Data\CreateTaskLongRequestContract;
 use Modules\Task\Contracts\Data\CreateTaskRequestContract;
 use Modules\Task\Contracts\Repository\TaskDataRepositoryContract;
 use Modules\Task\Contracts\Repository\TaskRepositoryContract;
 use Modules\Task\Data\Task\CreateTaskDataRequest;
+use Modules\Task\Data\Task\CreateTaskLongRequest;
 use Modules\Task\Data\Task\CreateTaskRequest;
 use Modules\Task\Entities\Task;
 use Modules\Task\Exceptions\TaskNotFound;
@@ -19,13 +21,6 @@ final readonly class TaskRepository extends BaseRepository implements TaskReposi
     public function __construct(
         public TaskDataRepositoryContract $data,
     ) {
-    }
-
-    public static function default(): self
-    {
-        $data = new TaskDataRepository();
-
-        return new self(data: $data);
     }
 
     public function findBy(string|Task $task): Task
@@ -51,20 +46,25 @@ final readonly class TaskRepository extends BaseRepository implements TaskReposi
         return $task;
     }
 
-    public function create(array|CreateTaskRequestContract $data): Task
+    public function create(array|CreateTaskRequest|CreateTaskRequestContract $data): Task
     {
         is_array($data) && $data = CreateTaskRequest::from($data);
 
-        return DB::transaction(static function () use ($data): Task {
-            /** @var $task Task */
-            $task = Task::query()->create($data->toArray());
+        return DB::transaction(static fn (): Task => Task::query()->create($data->toArray()));
+    }
 
-            $taskData = CreateTaskDataRequest::from([
+    public function createLong(array|CreateTaskLongRequestContract $data): Task
+    {
+        is_array($data) && $data = CreateTaskLongRequest::from($data);
+
+        return DB::transaction(function () use ($data): Task {
+            $task = $this->create(CreateTaskRequest::from($data));
+
+            $taskData = CreateTaskDataRequest::from(array_merge($data->toArray(), [
                 'provider' => $task->service->provider,
-                'action' => $data->action,
-            ]);
+            ]));
 
-            $task->data->create($task, $taskData);
+            $this->data->create($task, $taskData);
 
             return $task;
         });

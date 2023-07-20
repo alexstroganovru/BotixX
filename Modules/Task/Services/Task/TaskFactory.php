@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace Modules\Task\Services\Task;
 
+use Modules\Task\Contracts\Repository\TaskRepositoryContract;
+use Modules\Task\Contracts\Service\TaskFactoryContract;
 use Modules\Task\Contracts\Service\TaskServiceContract;
 use Modules\Task\Entities\Task;
-use Modules\Task\Repositories\TaskRepository;
 
-final class TaskFactory
+final class TaskFactory implements TaskFactoryContract
 {
     private Task $task;
 
@@ -21,8 +22,14 @@ final class TaskFactory
 
     public function make(): TaskServiceContract
     {
-        $repository = TaskRepository::default();
+        return app()->make(TaskServiceContract::class, [
+            'task' => $this->task,
+            'repository' => $this->createRepository(),
+        ]);
+    }
 
-        return new TaskService($this->task, $repository);
+    private function createRepository(): TaskRepositoryContract
+    {
+        return app()->make(TaskRepositoryContract::class);
     }
 }
