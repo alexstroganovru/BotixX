@@ -7,15 +7,21 @@ use Illuminate\Http\Request;
 
 final class BlockIp
 {
-    public $blacklistIps = [
-        '62.138.179.199',
-    ];
+    protected array $black_listed_ips = [];
+
+    public function __construct()
+    {
+        $this->black_listed_ips = config('security.blacklisted_ips');
+    }
 
     public function handle(Request $request, Closure $next)
     {
-        if (in_array($request->getClientIp(), $this->blacklistIps, true)) {
-            abort(403, 'You are restricted to access the site.');
+        if (empty($this->black_listed_ips)) {
+            return $next($request);
         }
+
+        in_array($request->getClientIp(), $this->black_listed_ips, true) &&
+        abort(403, 'You are restricted to access the site.');
 
         return $next($request);
     }

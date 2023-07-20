@@ -25,6 +25,7 @@ class Kernel extends HttpKernel
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
             \App\Http\Middleware\BlockIp::class,
+            \App\Http\Middleware\VerifyHackingAttemptsRequests::class,
         ],
 
         'api' => [
@@ -34,6 +35,7 @@ class Kernel extends HttpKernel
 
             \App\Http\Middleware\JsonMiddleware::class,
             \App\Http\Middleware\BlockIp::class,
+            \App\Http\Middleware\VerifyHackingAttemptsRequests::class,
         ],
     ];
 
@@ -50,6 +52,7 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
 
         'blockIP' => \App\Http\Middleware\BlockIp::class,
+        'verifyHackingAttemptsRequests' => \App\Http\Middleware\VerifyHackingAttemptsRequests::class,
         'json' => \App\Http\Middleware\JsonMiddleware::class,
     ];
 }
