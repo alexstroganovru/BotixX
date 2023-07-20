@@ -8,11 +8,23 @@ use Modules\Services\Contracts\Repository\ServiceRepositoryContract;
 use Modules\Services\Contracts\Service\ServiceServiceContract;
 use Modules\Services\Entities\Service;
 
-final readonly class ServiceService implements ServiceServiceContract
+final class ServiceService implements ServiceServiceContract
 {
     public function __construct(
         private Service $service,
-        private ServiceRepositoryContract $repository,
+        private readonly ServiceRepositoryContract $repository,
     ) {
+    }
+
+    public function get(): Service
+    {
+        return $this->service;
+    }
+
+    public function set(Service $service): self
+    {
+        $this->service = $service;
+
+        return $this;
     }
 }

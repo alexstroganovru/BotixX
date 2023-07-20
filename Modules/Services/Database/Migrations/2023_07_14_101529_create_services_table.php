@@ -3,7 +3,6 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Modules\Services\Enums\ServiceProviderEnum;
 
 return new class() extends Migration
 {
@@ -12,7 +11,7 @@ return new class() extends Migration
         Schema::create('services', static function (Blueprint $table): void {
             $table->uuid()->primary();
 
-            $table->enum('provider', ServiceProviderEnum::cases());
+            $table->smallInteger('provider');
 
             $table->string('token')->nullable();
 

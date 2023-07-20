@@ -23,9 +23,13 @@ class Service extends BaseModel
     use HasFactory;
     use SoftDeletes;
 
+    public const DATA = ServiceData::class;
+
     public const MORPH_ALIAS = 'service';
 
     protected $fillable = ['provider', 'token'];
+
+    protected $hidden = ['service_id', 'task_id'];
 
     protected $casts = [
         'provider' => ServiceProviderEnum::class,
@@ -35,12 +39,12 @@ class Service extends BaseModel
 
     public function data(): HasMany
     {
-        return $this->hasMany(ServiceData::class);
+        return $this->hasMany(ServiceData::class, 'service_id');
     }
 
     public function tasks(): HasMany
     {
-        return $this->hasMany(Task::class);
+        return $this->hasMany(Task::class, 'task_id');
     }
 
     protected static function newFactory(): ServiceFactory

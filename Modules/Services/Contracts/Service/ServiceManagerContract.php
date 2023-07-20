@@ -5,11 +5,10 @@ declare(strict_types=1);
 namespace Modules\Services\Contracts\Service;
 
 use Modules\Services\Entities\Service;
-use Modules\Services\Services\Service\ServiceFactory;
 
-interface ServiceHubContract
+interface ServiceManagerContract
 {
     public static function service(Service $service): ServiceServiceContract;
 
-    public static function factory(): ServiceFactory;
+    public static function factory(): ServiceFactoryContract;
 }

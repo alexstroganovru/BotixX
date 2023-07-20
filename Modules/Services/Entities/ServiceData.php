@@ -7,6 +7,7 @@ namespace Modules\Services\Entities;
 use App\Models\BaseModel;
 use App\Models\Traits\BlockedAt;
 use App\Models\Traits\CloseAt;
+use App\Models\Traits\HasUser;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Services\Database\factories\ServiceDataFactory;
@@ -16,6 +17,7 @@ class ServiceData extends BaseModel
     use BlockedAt;
     use CloseAt;
     use HasFactory;
+    use HasUser;
     use SoftDeletes;
 
     protected $fillable = ['data'];

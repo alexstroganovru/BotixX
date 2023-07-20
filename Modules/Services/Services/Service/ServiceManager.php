@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace Modules\Services\Services\Service;
 
-use Modules\Services\Contracts\Service\ServiceHubContract;
+use Modules\Services\Contracts\Service\ServiceFactoryContract;
+use Modules\Services\Contracts\Service\ServiceManagerContract;
 use Modules\Services\Contracts\Service\ServiceServiceContract;
 use Modules\Services\Entities\Service;
 
-final class ServiceHub implements ServiceHubContract
+final class ServiceManager implements ServiceManagerContract
 {
     public static function service(Service $service): ServiceServiceContract
     {
@@ -17,7 +18,7 @@ final class ServiceHub implements ServiceHubContract
             ->make();
     }
 
-    public static function factory(): ServiceFactory
+    public static function factory(): ServiceFactoryContract
     {
         return new ServiceFactory();
     }

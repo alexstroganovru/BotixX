@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace Modules\Services\Services\Service;
 
+use Modules\Services\Contracts\Repository\ServiceRepositoryContract;
+use Modules\Services\Contracts\Service\ServiceFactoryContract;
 use Modules\Services\Contracts\Service\ServiceServiceContract;
 use Modules\Services\Entities\Service;
-use Modules\Services\Repositories\ServiceRepository;
 
-final class ServiceFactory
+final class ServiceFactory implements ServiceFactoryContract
 {
     private Service $service;
 
@@ -21,8 +22,14 @@ final class ServiceFactory
 
     public function make(): ServiceServiceContract
     {
-        $repository = ServiceRepository::default();
+        return app()->make(ServiceServiceContract::class, [
+            'service' => $this->service,
+            'repository' => $this->createRepository(),
+        ]);
+    }
 
-        return new ServiceService($this->service, $repository);
+    private function createRepository(): ServiceRepositoryContract
+    {
+        return app()->make(ServiceRepositoryContract::class);
     }
 }

@@ -3,9 +3,9 @@
 namespace Modules\Services\Database\factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
 use Modules\Services\Entities\Service;
 use Modules\Services\Enums\ServiceProviderEnum;
-use Str;
 
 final class ServiceFactory extends Factory
 {
@@ -13,8 +13,10 @@ final class ServiceFactory extends Factory
 
     public function definition(): array
     {
+        $providers = ServiceProviderEnum::cases();
+
         return [
-            'provider' => $this->faker->randomElement(ServiceProviderEnum::cases()),
+            'provider' => $providers[array_rand($providers)],
             'token' => Str::random(),
         ];
     }

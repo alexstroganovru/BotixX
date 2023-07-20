@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Modules\Services\Contracts\Repository;
 
+use Modules\Services\Contracts\Data\CreateServiceLongRequestContract;
 use Modules\Services\Contracts\Data\CreateServiceRequestContract;
 use Modules\Services\Entities\Service;
-use Modules\Services\ExtServices\AI\MidJourney\Data\CreateMidJourneyRequest;
 
 interface ServiceRepositoryContract
 {
@@ -16,7 +16,7 @@ interface ServiceRepositoryContract
 
     public function findByEntity(Service $service): Service;
 
-    public function createByDefault(array|CreateServiceRequestContract $data): Service;
+    public function create(array|CreateServiceRequestContract $data): Service;
 
-    public function createByMidJourney(array|CreateMidJourneyRequest $data): Service;
+    public function createLong(array|CreateServiceLongRequestContract $data): Service;
 }
