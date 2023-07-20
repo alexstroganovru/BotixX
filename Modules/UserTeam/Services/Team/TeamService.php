@@ -8,11 +8,23 @@ use Modules\UserTeam\Contracts\Repository\TeamRepositoryContract;
 use Modules\UserTeam\Contracts\Service\TeamServiceContract;
 use Modules\UserTeam\Entities\Team;
 
-final readonly class TeamService implements TeamServiceContract
+final class TeamService implements TeamServiceContract
 {
     public function __construct(
         private Team $team,
-        private TeamRepositoryContract $repository,
+        private readonly TeamRepositoryContract $repository,
     ) {
+    }
+
+    public function get(): Team
+    {
+        return $this->team;
+    }
+
+    public function set(Team $team): self
+    {
+        $this->team = $team;
+
+        return $this;
     }
 }

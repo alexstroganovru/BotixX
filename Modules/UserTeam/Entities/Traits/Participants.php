@@ -48,6 +48,6 @@ trait Participants
 
     public function participants(): HasMany
     {
-        return $this->hasMany(TeamParticipant::class)->latest();
+        return $this->hasMany(TeamParticipant::class, 'team_id')->latest();
     }
 }

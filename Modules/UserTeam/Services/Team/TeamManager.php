@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace Modules\UserTeam\Services\Team;
 
-use Modules\UserTeam\Contracts\Service\TeamHubContract;
+use Modules\UserTeam\Contracts\Service\TeamFactoryContract;
+use Modules\UserTeam\Contracts\Service\TeamManagerContract;
 use Modules\UserTeam\Contracts\Service\TeamServiceContract;
 use Modules\UserTeam\Entities\Team;
 
-final class TeamHub implements TeamHubContract
+final class TeamManager implements TeamManagerContract
 {
     public static function team(Team $team): TeamServiceContract
     {
@@ -17,7 +18,7 @@ final class TeamHub implements TeamHubContract
             ->make();
     }
 
-    public static function factory(): TeamFactory
+    public static function factory(): TeamFactoryContract
     {
         return new TeamFactory();
     }

@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace Modules\UserTeam\Services\Team;
 
+use Modules\UserTeam\Contracts\Repository\TeamRepositoryContract;
+use Modules\UserTeam\Contracts\Service\TeamFactoryContract;
 use Modules\UserTeam\Contracts\Service\TeamServiceContract;
 use Modules\UserTeam\Entities\Team;
-use Modules\UserTeam\Repositories\TeamRepository;
 
-final class TeamFactory
+final class TeamFactory implements TeamFactoryContract
 {
     private Team $team;
 
@@ -21,8 +22,14 @@ final class TeamFactory
 
     public function make(): TeamServiceContract
     {
-        $repository = TeamRepository::default();
+        return app()->make(TeamServiceContract::class, [
+            'team' => $this->team,
+            'repository' => $this->createRepository(),
+        ]);
+    }
 
-        return new TeamService($this->team, $repository);
+    private function createRepository(): TeamRepositoryContract
+    {
+        return app()->make(TeamRepositoryContract::class);
     }
 }

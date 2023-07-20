@@ -13,14 +13,15 @@ use Spatie\LaravelData\Data;
 class CreateTeamRequest extends Data implements CreateTeamRequestContract
 {
     public function __construct(
-        public TeamProviderEnum $provider,
-        public ?string $provider_id = null,
+        public readonly TeamProviderEnum $provider,
 
-        public TeamTypeEnum $type = TeamTypeEnum::P2P,
+        public readonly ?string $provider_id = null,
 
-        public ?string $title = null,
+        public readonly TeamTypeEnum $type = TeamTypeEnum::P2P,
 
-        public TeamRoleEnum $default_role = TeamRoleEnum::GUEST,
+        public readonly ?string $title = null,
+
+        public readonly TeamRoleEnum $default_role = TeamRoleEnum::GUEST,
     ) {
     }
 }

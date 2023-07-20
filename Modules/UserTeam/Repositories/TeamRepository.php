@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace Modules\UserTeam\Repositories;
 
 use App\Repositories\BaseRepository;
+use DB;
 use Modules\UserTeam\Contracts\Data\CreateTeamRequestContract;
 use Modules\UserTeam\Contracts\Repository\TeamParticipantRepositoryContract;
 use Modules\UserTeam\Contracts\Repository\TeamRepositoryContract;
 use Modules\UserTeam\Data\Team\CreateTeamRequest;
-use Modules\UserTeam\Data\Team\CreateTeamRequestByTelegram;
 use Modules\UserTeam\Entities\Team;
 use Modules\UserTeam\Enums\TeamProviderEnum;
 use Modules\UserTeam\Exceptions\TeamNotFound;
@@ -19,15 +19,6 @@ final readonly class TeamRepository extends BaseRepository implements TeamReposi
     public function __construct(
         public TeamParticipantRepositoryContract $participant,
     ) {
-    }
-
-    public static function default(): self
-    {
-        $participantRepository = new TeamParticipantRepository();
-
-        return new self(
-            participant: $participantRepository,
-        );
     }
 
     public function findBy(string|Team $team): Team
@@ -62,22 +53,10 @@ final readonly class TeamRepository extends BaseRepository implements TeamReposi
         return $this->findByProviderId($telegramId, TeamProviderEnum::BOT);
     }
 
-    public function createByDefault(array|CreateTeamRequestContract $data): Team
+    public function create(array|CreateTeamRequestContract $data): Team
     {
         is_array($data) && $data = CreateTeamRequest::from($data);
 
-        return $this->_createBy($data);
-    }
-
-    public function createByTelegram(array|CreateTeamRequestByTelegram $data): Team
-    {
-        is_array($data) && $data = CreateTeamRequestByTelegram::from($data);
-
-        return $this->_createBy($data);
-    }
-
-    private function _createBy(CreateTeamRequestContract $data): Team
-    {
-        return Team::query()->create($data->toArray());
+        return DB::transaction(static fn (): Team => Team::query()->create($data->toArray()));
     }
 }

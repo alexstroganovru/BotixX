@@ -22,7 +22,7 @@ return new class() extends Migration
                 ->constrained('users', 'uuid')
                 ->cascadeOnDelete();
 
-            $table->enum('role', TeamRoleEnum::cases())->default(TeamRoleEnum::GUEST);
+            $table->smallInteger('role')->default(TeamRoleEnum::GUEST->value);
 
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrentOnUpdate();

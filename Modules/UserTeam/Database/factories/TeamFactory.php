@@ -15,9 +15,12 @@ class TeamFactory extends Factory
 
     public function definition(): array
     {
+        $types = TeamTypeEnum::cases();
+        $providers = TeamProviderEnum::cases();
+
         return [
-            'type' => $this->faker->randomElement(TeamTypeEnum::cases()),
-            'provider' => $this->faker->randomElement(TeamProviderEnum::cases()),
+            'type' => $types[array_rand($types)],
+            'provider' => $providers[array_rand($providers)],
             'title' => $this->faker->sentence(),
         ];
     }

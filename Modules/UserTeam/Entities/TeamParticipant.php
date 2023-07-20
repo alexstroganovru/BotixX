@@ -36,12 +36,12 @@ class TeamParticipant extends BaseModel
 
     public function user(): HasOne
     {
-        return $this->hasOne(User::class);
+        return $this->hasOne(User::class, 'user_id')->latestOfMany();
     }
 
     public function team(): HasOne
     {
-        return $this->hasOne(Team::class);
+        return $this->hasOne(Team::class, 'team_id')->latestOfMany();
     }
 
     protected function isMuted(): Attribute

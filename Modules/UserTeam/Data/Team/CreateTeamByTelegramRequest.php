@@ -9,16 +9,17 @@ use Modules\UserTeam\Enums\TeamProviderEnum;
 use Modules\UserTeam\Enums\TeamTypeEnum;
 use Spatie\LaravelData\Data;
 
-final class CreateTeamRequestByTelegram extends Data implements CreateTeamRequestContract
+final class CreateTeamByTelegramRequest extends Data implements CreateTeamRequestContract
 {
+    public readonly TeamProviderEnum $provider;
+
     public function __construct(
         public string $provider_id,
-
-        public TeamProviderEnum $provider = TeamProviderEnum::BOT,
 
         public TeamTypeEnum $type = TeamTypeEnum::P2P,
 
         public ?string $title = null,
     ) {
+        $this->provider = TeamProviderEnum::BOT;
     }
 }
