@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\ArtBot\Repositories;
 
 use App\Repositories\BaseRepository;
-use Modules\ArtBot\Contracts\ArtBotRepositoryContract;
+use Modules\ArtBot\Contracts\Repository\ArtBotRepositoryContract;
 use Modules\ArtBot\Services\ArtBotConfig;
 
 final readonly class ArtBotRepository extends BaseRepository implements ArtBotRepositoryContract

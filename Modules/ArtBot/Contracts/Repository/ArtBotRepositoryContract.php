@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ArtBot\Contracts;
+namespace Modules\ArtBot\Contracts\Repository;
 
 use Modules\ArtBot\Services\ArtBotConfig;
 
