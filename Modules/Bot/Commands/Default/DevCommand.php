@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\Bot\Commands;
+namespace Modules\Bot\Commands\Default;
+
+use Modules\Bot\Commands\AbstractCommand;
 
 class DevCommand extends AbstractCommand
 {
@@ -15,7 +17,7 @@ class DevCommand extends AbstractCommand
     public function handle(): void
     {
         $this->replyWithMessage([
-            'text' => 'Develop [Alex Stroganov](https://t.me/alexstroganovdev), @alexstroganovdev',
+            'text' => 'Developer - @alexstroganovdev',
         ]);
     }
 }

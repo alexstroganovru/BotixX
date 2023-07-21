@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\Bot\Commands;
+namespace Modules\Bot\Commands\Default;
 
+use Modules\Bot\Commands\AbstractCommand;
 use Telegram\Bot\Actions;
 
 class ChatsCommand extends AbstractCommand

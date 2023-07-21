@@ -23,6 +23,7 @@ final class ArtBotConfig extends AbstractBotConfig
     public function commands(): array
     {
         return [
+            'help',
             'midJourney',
         ];
     }

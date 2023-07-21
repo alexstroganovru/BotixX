@@ -7,11 +7,10 @@ namespace Modules\Bot\Repositories;
 use App\Repositories\BaseRepository;
 use Modules\ArtBot\Repositories\ArtBotRepository;
 use Modules\Bot\Commands\AI\MidJourney\InitMidJourneyCommand;
-use Modules\Bot\Commands\ChatsCommand;
-use Modules\Bot\Commands\Default\Helps\HelpCommand;
-use Modules\Bot\Commands\Default\Helps\HelpInvitingCommand;
-use Modules\Bot\Commands\DevCommand;
-use Modules\Bot\Commands\StartCommand;
+use Modules\Bot\Commands\Default\ChatsCommand;
+use Modules\Bot\Commands\Default\DevCommand;
+use Modules\Bot\Commands\Default\HelpCommand;
+use Modules\Bot\Commands\Default\StartCommand;
 use Modules\Bot\Contracts\Repository\BotRepositoryContract;
 use Modules\Bot\Contracts\Service\BotConfigContract;
 use Modules\Bot\Enums\BotEnum;
@@ -43,10 +42,9 @@ final readonly class BotRepository extends BaseRepository implements BotReposito
     public static function getCommands(): array
     {
         return [
-            'start',
-            'chats',
-            'help',
-            'dev',
+            StartCommand::class,
+            ChatsCommand::class,
+            DevCommand::class,
         ];
     }
 
@@ -55,7 +53,6 @@ final readonly class BotRepository extends BaseRepository implements BotReposito
         return [
             'help' => [
                 HelpCommand::class,
-                HelpInvitingCommand::class,
             ],
             'midJourney' => [
                 InitMidJourneyCommand::class,
