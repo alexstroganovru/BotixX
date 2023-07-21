@@ -14,7 +14,11 @@ interface BotRepositoryContract
 
     public static function getAllBotConfigByArray(): array;
 
+    public static function getCommands(): array;
+
     public static function getCommandGroups(): array;
+
+    public static function getSharedCommands(): array;
 
     public function findById(int $id): BotEnum;
 

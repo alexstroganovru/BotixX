@@ -7,6 +7,11 @@ namespace Modules\Bot\Repositories;
 use App\Repositories\BaseRepository;
 use Modules\ArtBot\Repositories\ArtBotRepository;
 use Modules\Bot\Commands\AI\MidJourney\InitMidJourneyCommand;
+use Modules\Bot\Commands\ChatsCommand;
+use Modules\Bot\Commands\Default\Helps\HelpCommand;
+use Modules\Bot\Commands\Default\Helps\HelpInvitingCommand;
+use Modules\Bot\Commands\DevCommand;
+use Modules\Bot\Commands\StartCommand;
 use Modules\Bot\Contracts\Repository\BotRepositoryContract;
 use Modules\Bot\Contracts\Service\BotConfigContract;
 use Modules\Bot\Enums\BotEnum;
@@ -35,9 +40,23 @@ final readonly class BotRepository extends BaseRepository implements BotReposito
             ->toArray();
     }
 
+    public static function getCommands(): array
+    {
+        return [
+            'start',
+            'chats',
+            'help',
+            'dev',
+        ];
+    }
+
     public static function getCommandGroups(): array
     {
         return [
+            'help' => [
+                HelpCommand::class,
+                HelpInvitingCommand::class,
+            ],
             'midJourney' => [
                 InitMidJourneyCommand::class,
             ],
@@ -81,6 +100,15 @@ final readonly class BotRepository extends BaseRepository implements BotReposito
                     'Acme\Project\Commands\BotCommand' // Full Path to Command Class.
                ],
             */
+        ];
+    }
+
+    public static function getSharedCommands(): array
+    {
+        return [
+            'start' => StartCommand::class,
+            'chats' => ChatsCommand::class,
+            'dev' => DevCommand::class,
         ];
     }
 

@@ -1,7 +1,5 @@
 <?php
 
-use Modules\Bot\Commands\DevCommand;
-use Modules\Bot\Commands\StartCommand;
 use Modules\Bot\Repositories\BotRepository;
 
 return [
@@ -105,10 +103,7 @@ return [
     | will respond with a list of available commands and description.
     |
     */
-    'commands' => [
-        StartCommand::class,
-        DevCommand::class,
-    ],
+    'commands' => BotRepository::getCommands(),
 
     /*
     |--------------------------------------------------------------------------
@@ -146,9 +141,5 @@ return [
     | Think of this as a central storage, to register, reuse and maintain them across all bots.
     |
     */
-    'shared_commands' => [
-        // 'start' => Acme\Project\Commands\StartCommand::class,
-        // 'stop' => Acme\Project\Commands\StopCommand::class,
-        // 'status' => Acme\Project\Commands\StatusCommand::class,
-    ],
+    'shared_commands' => BotRepository::getSharedCommands(),
 ];

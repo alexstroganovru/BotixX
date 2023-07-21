@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\ArtBot\Services;
 
-use Modules\Bot\Commands\StartCommand;
 use Modules\Bot\Enums\BotEnum;
 use Modules\Bot\Enums\BotProviderEnum;
 use Modules\Bot\Services\AbstractBotConfig;
@@ -24,7 +23,6 @@ final class ArtBotConfig extends AbstractBotConfig
     public function commands(): array
     {
         return [
-            StartCommand::class,
             'midJourney',
         ];
     }
