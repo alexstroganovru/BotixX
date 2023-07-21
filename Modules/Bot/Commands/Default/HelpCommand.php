@@ -7,7 +7,6 @@ namespace Modules\Bot\Commands\Default;
 use Modules\Bot\Commands\AbstractCommand;
 use Modules\Bot\Enums\Commands\HelpCommandEnum;
 use Telegram\Bot\Actions;
-use Telegram\Bot\Keyboard\Keyboard;
 use Throwable;
 
 class HelpCommand extends AbstractCommand
@@ -37,16 +36,6 @@ class HelpCommand extends AbstractCommand
     {
         $this->replyWithMessage([
             'text' => 'You have opened a page for help',
-            'reply_markup' => Keyboard::make([
-                'keyboard' => [
-                    [
-                        'text' => 'How does the bot invite to the chat?',
-                        'url' => '/help inviting',
-                    ],
-                ],
-                'resize_keyboard' => true,
-                'one_time_keyboard' => true,
-            ]),
         ]);
     }
 
@@ -56,7 +45,6 @@ class HelpCommand extends AbstractCommand
 
         $this->replyWithMessage([
             'text' => 'Help::Inviting',
-            'reply_markup' => Keyboard::remove(),
         ]);
     }
 }
