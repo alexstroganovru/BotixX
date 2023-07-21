@@ -39,10 +39,10 @@ class HelpCommand extends AbstractCommand
             'text' => 'You have opened a page for help',
             'reply_markup' => Keyboard::make([
                 'keyboard' => [
-                    Keyboard::inlineButton([
+                    [
                         'text' => 'How does the bot invite to the chat?',
                         'url' => '/help inviting',
-                    ]),
+                    ],
                 ],
                 'resize_keyboard' => true,
                 'one_time_keyboard' => true,
