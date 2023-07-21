@@ -1,7 +1,8 @@
 <?php
 
+use Modules\Bot\Commands\DevCommand;
+use Modules\Bot\Commands\StartCommand;
 use Modules\Bot\Repositories\BotRepository;
-use Telegram\Bot\Commands\HelpCommand;
 
 return [
     /*
@@ -105,7 +106,8 @@ return [
     |
     */
     'commands' => [
-        HelpCommand::class,
+        StartCommand::class,
+        DevCommand::class,
     ],
 
     /*

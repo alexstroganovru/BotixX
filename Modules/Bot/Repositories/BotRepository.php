@@ -6,6 +6,7 @@ namespace Modules\Bot\Repositories;
 
 use App\Repositories\BaseRepository;
 use Modules\ArtBot\Repositories\ArtBotRepository;
+use Modules\Bot\Commands\AI\MidJourney\InitMidJourneyCommand;
 use Modules\Bot\Contracts\Repository\BotRepositoryContract;
 use Modules\Bot\Contracts\Service\BotConfigContract;
 use Modules\Bot\Enums\BotEnum;
@@ -38,6 +39,7 @@ final readonly class BotRepository extends BaseRepository implements BotReposito
     {
         return [
             'midJourney' => [
+                InitMidJourneyCommand::class,
             ],
             /* // Group Type: 1
                'commmon' => [

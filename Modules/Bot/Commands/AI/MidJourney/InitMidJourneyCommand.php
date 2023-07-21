@@ -6,7 +6,7 @@ namespace Modules\Bot\Commands\AI\MidJourney;
 
 use Modules\Bot\Commands\AbstractCommand;
 
-class InitCommand extends AbstractCommand
+class InitMidJourneyCommand extends AbstractCommand
 {
     protected string $name = 'midjourney:init';
 
