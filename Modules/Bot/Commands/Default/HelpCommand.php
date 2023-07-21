@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Commands\Default;
 
-use InvalidArgumentException;
 use Modules\Bot\Commands\AbstractCommand;
 use Modules\Bot\Enums\Commands\HelpCommandEnum;
 use Telegram\Bot\Actions;
 use Telegram\Bot\Keyboard\Keyboard;
+use Throwable;
 
 class HelpCommand extends AbstractCommand
 {
@@ -22,7 +22,7 @@ class HelpCommand extends AbstractCommand
     {
         try {
             $command = HelpCommandEnum::fromSlug($this->argument('theme'));
-        } catch (InvalidArgumentException) {
+        } catch (Throwable) {
             $this->index();
             return;
         }
@@ -35,26 +35,14 @@ class HelpCommand extends AbstractCommand
 
     private function index(): void
     {
-        $keyboard = [
-            'How does the bot invite to the chat?',
-
-        ];
-
-        $reply_markup = Keyboard::inlineButton([
-            'text' => 'How does the bot invite to the chat?',
-            'url' => '',
-            'login_url' => '',
-            'callback_data' => '',
-            'switch_inline_query' => '',
-            'switch_inline_query_current_chat' => '',
-            'callback_game' => '',
-        ]);
-
         $this->replyWithMessage([
             'text' => 'You have opened a page for help',
             'reply_markup' => Keyboard::make([
                 'keyboard' => [
-                    ['Invite'],
+                    Keyboard::inlineButton([
+                        'text' => 'How does the bot invite to the chat?',
+                        'url' => '/help inviting',
+                    ]),
                 ],
                 'resize_keyboard' => true,
                 'one_time_keyboard' => true,
@@ -64,13 +52,11 @@ class HelpCommand extends AbstractCommand
 
     private function inviting(): string
     {
-        $reply_markup = Keyboard::remove();
-
         $this->replyWithChatAction(['action' => Actions::TYPING]);
 
         $this->replyWithMessage([
             'text' => 'Help::Inviting',
-            'reply_markup' => $reply_markup,
+            'reply_markup' => Keyboard::remove(),
         ]);
     }
 }
