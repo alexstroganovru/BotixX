@@ -15,7 +15,7 @@ class DevCommand extends AbstractCommand
     public function handle(): void
     {
         $this->replyWithMessage([
-            'text' => 'Develop [by Alex Stroganov](https://t.me/alexstroganovdev)',
+            'text' => 'Develop [Alex Stroganov](https://t.me/alexstroganovdev), @alexstroganovdev',
         ]);
     }
 }
