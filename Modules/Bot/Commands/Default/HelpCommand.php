@@ -40,7 +40,7 @@ class HelpCommand extends AbstractCommand
         ]);
     }
 
-    private function inviting(): string
+    private function inviting(): void
     {
         $this->replyWithChatAction(['action' => Actions::TYPING]);
 
