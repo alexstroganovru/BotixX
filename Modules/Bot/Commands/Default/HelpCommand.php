@@ -30,7 +30,6 @@ class HelpCommand extends AbstractCommand
             HelpCommandEnum::INVITING => $this->inviting(),
             default => $this->index(),
         };
-
     }
 
     private function index(): void
