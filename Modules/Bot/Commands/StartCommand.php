@@ -12,7 +12,7 @@ class StartCommand extends AbstractCommand
 
     protected array $aliases = ['restart', 'init'];
 
-    protected string $description = 'Start Command to get you started';
+    protected string $description = 'Start/restart of the bot';
 
     public function handle(): void
     {

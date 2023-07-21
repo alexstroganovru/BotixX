@@ -10,7 +10,7 @@ class DevCommand extends AbstractCommand
 
     protected array $aliases = ['developer', 'developers'];
 
-    protected string $description = 'Information about the developer';
+    protected string $description = 'Shows information about the developer';
 
     public function handle(): void
     {
