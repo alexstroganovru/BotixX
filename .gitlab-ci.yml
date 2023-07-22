@@ -6,8 +6,8 @@ before_script:
   - mkdir -p ~/.ssh
   - chmod 700 ~/.ssh
   - echo -e "Host *\n\tStrictHostKeyChecking no\n" > ~/.ssh/config;
-  - cat "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
-  - cat "$SSH_PUBLIC_KEY" > ~/.ssh/id_rsa.pub
+  - cat "$SSH_PRIVATE_KEY" < ~/.ssh/id_rsa
+  - cat "$SSH_PUBLIC_KEY" < ~/.ssh/id_rsa.pub
   - chmod 600 ~/.ssh/id_rsa;
   - chmod 764 ~/.ssh/id_rsa.pub;
   - ssh-keyscan -H gitlab.com >> ~/.ssh/known_hosts
