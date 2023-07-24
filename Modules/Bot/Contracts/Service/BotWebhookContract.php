@@ -13,4 +13,6 @@ interface BotWebhookContract
     public function info(): WebhookInfoData;
 
     public function set(string $url): void;
+
+    public function delete(): void;
 }

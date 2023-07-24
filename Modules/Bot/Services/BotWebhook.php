@@ -31,4 +31,9 @@ final readonly class BotWebhook implements BotWebhookContract
     {
         $this->client->setWebhook(['url' => $url]);
     }
+
+    public function delete(): void
+    {
+        $this->client->deleteWebhook();
+    }
 }
