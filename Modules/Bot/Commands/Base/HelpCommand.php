@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Commands\Base;
 
-use Modules\ArtBot\Commands\AbstractArtBotCommand;
+use Modules\Bot\Commands\AbstractCommand;
 use Modules\Bot\Enums\Commands\HelpCommandEnum;
 use Modules\Services\ExtServices\Messages\Telegram\Data\Message\Reply\ReplyMessageRequest;
 use Throwable;
 
-class HelpCommand extends AbstractArtBotCommand
+class HelpCommand extends AbstractCommand
 {
     protected string $name = 'help';
 
