@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Bot\Commands\AI\MidJourney;
 
 use Modules\Bot\Commands\AbstractCommand;
+use Modules\Services\ExtServices\Messages\Telegram\Data\Message\Reply\ReplyMessageRequest;
 
 class InitMidJourneyCommand extends AbstractCommand
 {
@@ -16,13 +17,16 @@ class InitMidJourneyCommand extends AbstractCommand
 
     protected string $pattern = '{apiKey} {channel_id} {?user_id} {?guild_id}';
 
-    public function handle(): void
+    public function run(): void
     {
         $arguments = $this->getArguments();
 
         // TODO: Add DataRequest
 
-        logs()->info('InitCommand MidJourney');
-        logs()->info('arguments', $arguments);
+        $this->replyMessage(
+            ReplyMessageRequest::from([
+                'text' => $this->getDescription(),
+            ])
+        );
     }
 }

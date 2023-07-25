@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\Bot\Commands\Default;
+namespace Modules\Bot\Commands\Base;
 
-use Modules\Bot\Commands\AbstractCommand;
+use Modules\ArtBot\Commands\AbstractArtBotCommand;
 use Modules\Bot\Enums\Commands\HelpCommandEnum;
-use Telegram\Bot\Actions;
+use Modules\Services\ExtServices\Messages\Telegram\Data\Message\Reply\ReplyMessageRequest;
 use Throwable;
 
-class HelpCommand extends AbstractCommand
+class HelpCommand extends AbstractArtBotCommand
 {
     protected string $name = 'help';
 
@@ -17,15 +17,21 @@ class HelpCommand extends AbstractCommand
 
     protected string $pattern = '{theme}';
 
-    public function handle(): void
+    public function run(): void
     {
         try {
             $command = HelpCommandEnum::fromSlug($this->argument('theme'));
         } catch (Throwable) {
+            $this->replyMessage(ReplyMessageRequest::from(['text' => 'Help::NotFound']));
             $this->index();
             return;
         }
 
+        $this->factory($command);
+    }
+
+    private function factory(HelpCommandEnum $command): void
+    {
         match ($command) {
             HelpCommandEnum::INVITING => $this->inviting(),
             default => $this->index(),
@@ -34,17 +40,11 @@ class HelpCommand extends AbstractCommand
 
     private function index(): void
     {
-        $this->replyWithMessage([
-            'text' => 'You have opened a page for help',
-        ]);
+        $this->replyMessage(ReplyMessageRequest::from(['text' => 'You have opened a page for help']));
     }
 
     private function inviting(): void
     {
-        $this->replyWithChatAction(['action' => Actions::TYPING]);
-
-        $this->replyWithMessage([
-            'text' => 'Help::Inviting',
-        ]);
+        $this->typing()->replyMessage(ReplyMessageRequest::from(['text' => 'Help::Inviting']));
     }
 }

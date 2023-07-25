@@ -7,10 +7,10 @@ namespace Modules\Bot\Repositories;
 use App\Repositories\BaseRepository;
 use Modules\ArtBot\Repositories\ArtBotRepository;
 use Modules\Bot\Commands\AI\MidJourney\InitMidJourneyCommand;
-use Modules\Bot\Commands\Default\ChatsCommand;
-use Modules\Bot\Commands\Default\DevCommand;
-use Modules\Bot\Commands\Default\HelpCommand;
-use Modules\Bot\Commands\Default\StartCommand;
+use Modules\Bot\Commands\Base\ChatsCommand;
+use Modules\Bot\Commands\Base\DevCommand;
+use Modules\Bot\Commands\Base\HelpCommand;
+use Modules\Bot\Commands\Base\StartCommand;
 use Modules\Bot\Contracts\Repository\BotRepositoryContract;
 use Modules\Bot\Contracts\Service\BotConfigContract;
 use Modules\Bot\Enums\BotEnum;
@@ -44,6 +44,7 @@ final readonly class BotRepository extends BaseRepository implements BotReposito
         return [
             StartCommand::class,
             ChatsCommand::class,
+            HelpCommand::class,
             DevCommand::class,
         ];
     }
@@ -51,60 +52,15 @@ final readonly class BotRepository extends BaseRepository implements BotReposito
     public static function getCommandGroups(): array
     {
         return [
-            'help' => [
-                HelpCommand::class,
-            ],
             'midJourney' => [
                 InitMidJourneyCommand::class,
             ],
-            /* // Group Type: 1
-               'commmon' => [
-                    Acme\Project\Commands\TodoCommand::class,
-                    Acme\Project\Commands\TaskCommand::class,
-               ],
-            */
-
-            /* // Group Type: 2
-               'subscription' => [
-                    'start', // Shared Command Name.
-                    'stop', // Shared Command Name.
-               ],
-            */
-
-            /* // Group Type: 3
-                'auth' => [
-                    Acme\Project\Commands\LoginCommand::class,
-                    Acme\Project\Commands\SomeCommand::class,
-                ],
-
-                'stats' => [
-                    Acme\Project\Commands\UserStatsCommand::class,
-                    Acme\Project\Commands\SubscriberStatsCommand::class,
-                    Acme\Project\Commands\ReportsCommand::class,
-                ],
-
-                'admin' => [
-                    'auth', // Command Group Name.
-                    'stats' // Command Group Name.
-                ],
-            */
-
-            /* // Group Type: 4
-               'myBot' => [
-                    'admin', // Command Group Name.
-                    'subscription', // Command Group Name.
-                    'status', // Shared Command Name.
-                    'Acme\Project\Commands\BotCommand' // Full Path to Command Class.
-               ],
-            */
         ];
     }
 
     public static function getSharedCommands(): array
     {
         return [
-            'start' => StartCommand::class,
-            'chats' => ChatsCommand::class,
             'dev' => DevCommand::class,
         ];
     }
