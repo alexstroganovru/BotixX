@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\User\Data\User;
 
+use App\Enums\LanguageEnum;
 use Modules\User\Contracts\Data\CreateUserRequestContract;
 use Spatie\LaravelData\Data;
 
@@ -20,6 +21,8 @@ final class CreateUserRequest extends Data implements CreateUserRequestContract
         public ?string $name = null,
         public ?string $middlename = null,
         public ?string $lastname = null,
+
+        public LanguageEnum $language = LanguageEnum::EN,
     ) {
     }
 }

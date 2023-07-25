@@ -8,6 +8,7 @@ use App\Models\BaseModel;
 use App\Models\Traits\BlockedAt;
 use App\Models\Traits\CloseAt;
 use App\Models\Traits\HasAlias;
+use App\Models\Traits\Language;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Task\Entities\Traits\UsedTask;
@@ -24,6 +25,7 @@ class Team extends BaseModel
     use CloseAt;
     use HasAlias;
     use HasFactory;
+    use Language;
     use Participants;
     use Roles;
     use SoftDeletes;

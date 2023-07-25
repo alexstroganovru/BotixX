@@ -3,6 +3,7 @@
 namespace Modules\User\Entities;
 
 use App\Models\Traits\HasAlias;
+use App\Models\Traits\Language;
 use App\Models\Traits\Uuid;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -21,6 +22,7 @@ class User extends Authenticatable
     use HasAlias;
     use HasApiTokens;
     use HasFactory;
+    use Language;
     use Names;
     use Notifiable;
     use SoftDeletes;
