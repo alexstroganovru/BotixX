@@ -1,0 +1,24 @@
+<?php
+
+namespace $NAMESPACE$;
+
+use Illuminate\Support\Facades\Route;
+use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
+
+class $CLASS$ extends ServiceProvider
+{
+    public function register(): void
+    {
+        $this->repositories();
+
+        $this->services();
+    }
+
+    private function repositories(): void
+    {
+    }
+
+    private function services(): void
+    {
+    }
+}
