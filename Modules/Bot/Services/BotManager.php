@@ -7,14 +7,14 @@ namespace Modules\Bot\Services;
 use Modules\Bot\Contracts\Service\BotContract;
 use Modules\Bot\Contracts\Service\BotFactoryContract;
 use Modules\Bot\Contracts\Service\BotManagerContract;
-use Modules\Bot\Enums\BotEnum;
+use Modules\Bot\Entities\Bot\Bot;
 
 final class BotManager implements BotManagerContract
 {
-    public static function bot(BotEnum $bot): BotContract
+    public static function bot(Bot $bot): BotContract
     {
         return self::factory()
-            ->withEnum($bot)
+            ->withModel($bot)
             ->make();
     }
 

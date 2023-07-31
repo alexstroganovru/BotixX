@@ -1,0 +1,11 @@
+{
+    "name": "BotixxBot",
+    "alias": "botixxbot",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\BotixxBot\\Providers\\BotixxBotServiceProvider"
+    ],
+    "files": []
+}

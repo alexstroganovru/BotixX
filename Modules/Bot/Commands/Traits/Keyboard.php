@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Bot\Commands\Traits;
 
 use InvalidArgumentException;
-use Modules\Bot\Data\Commands\ButtonData;
+use Modules\Bot\Data\Command\ButtonData;
 use Telegram\Bot\Keyboard\Button as TelegramButton;
 use Telegram\Bot\Keyboard\Keyboard as TelegramKeyboard;
 

@@ -1,0 +1,11 @@
+{
+    "name": "DefaultBot",
+    "alias": "defaultbot",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\DefaultBot\\Providers\\DefaultBotServiceProvider"
+    ],
+    "files": []
+}

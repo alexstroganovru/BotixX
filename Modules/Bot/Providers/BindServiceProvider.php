@@ -5,10 +5,11 @@ declare(strict_types=1);
 namespace Modules\Bot\Providers;
 
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
-use Modules\ArtBot\Repositories\ArtBotRepository;
-use Modules\ArtBot\Services\ArtBotConfig;
+use Modules\Bot\Contracts\Repository\BotDataRepositoryContract;
+use Modules\Bot\Contracts\Repository\BotLogRepositoryContract;
 use Modules\Bot\Contracts\Repository\BotRepositoryContract;
-use Modules\Bot\Contracts\Service\BotConfigContract;
+use Modules\Bot\Repositories\BotDataRepository;
+use Modules\Bot\Repositories\BotLogRepository;
 use Modules\Bot\Repositories\BotRepository;
 
 final class BindServiceProvider extends ServiceProvider
@@ -22,11 +23,12 @@ final class BindServiceProvider extends ServiceProvider
 
     private function repositories(): void
     {
+        $this->app->bind(BotLogRepositoryContract::class, BotLogRepository::class);
+        $this->app->bind(BotDataRepositoryContract::class, BotDataRepository::class);
         $this->app->bind(BotRepositoryContract::class, BotRepository::class);
     }
 
     private function services(): void
     {
-        $this->app->bind(ArtBotConfig::class, static fn (): BotConfigContract => ArtBotRepository::getConfig());
     }
 }

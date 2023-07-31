@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Contracts\Service;
 
+use Telegram\Bot\Objects\Update;
+
 interface BotContract
 {
-    public static function default(): self;
-
-    public function config(): BotConfigContract;
+    public function commandHandler(Update $data): BotCommandHandlerContract;
 
     public function webhook(): BotWebhookContract;
 }

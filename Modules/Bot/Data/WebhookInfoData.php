@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Data;
 
-use Spatie\LaravelData\Data;
+use App\Data\BaseData;
 
-final class WebhookInfoData extends Data
+final class WebhookInfoData extends BaseData
 {
     public function __construct(
         public string $url,

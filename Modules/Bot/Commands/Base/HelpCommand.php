@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Commands\Base;
 
+use Exception;
 use Modules\Bot\Commands\AbstractCommand;
-use Modules\Bot\Enums\Commands\HelpCommandEnum;
 use Modules\Services\ExtServices\Messages\Telegram\Data\Message\Reply\ReplyMessageRequest;
 use Throwable;
 
@@ -20,20 +20,21 @@ class HelpCommand extends AbstractCommand
     public function run(): void
     {
         try {
-            $command = HelpCommandEnum::fromSlug($this->argument('theme'));
+            $theme = $this->argument('theme');
+
+            ! $theme && throw new Exception();
         } catch (Throwable) {
-            $this->replyMessage(ReplyMessageRequest::from(['text' => 'Help::NotFound']));
             $this->index();
             return;
         }
 
-        $this->factory($command);
+        $this->factory($theme);
     }
 
-    private function factory(HelpCommandEnum $command): void
+    private function factory(string $command): void
     {
         match ($command) {
-            HelpCommandEnum::INVITING => $this->inviting(),
+            'inviting' => $this->inviting(),
             default => $this->index(),
         };
     }

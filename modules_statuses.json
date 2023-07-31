@@ -1,8 +1,10 @@
 {
     "User": true,
+    "UserTeam": true,
+    "Services": true,
+    "Task": true,
     "Bot": true,
     "ArtBot": true,
-    "Services": true,
-    "UserTeam": true,
-    "Task": true
+    "BotixxBot": true,
+    "DefaultBot": true
 }

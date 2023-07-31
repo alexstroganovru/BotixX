@@ -5,39 +5,53 @@ declare(strict_types=1);
 namespace Modules\Bot\Repositories;
 
 use App\Repositories\BaseRepository;
-use Modules\ArtBot\Repositories\ArtBotRepository;
+use DB;
+use Illuminate\Database\Eloquent\Builder;
 use Modules\Bot\Commands\AI\MidJourney\InitMidJourneyCommand;
 use Modules\Bot\Commands\Base\ChatsCommand;
 use Modules\Bot\Commands\Base\DevCommand;
 use Modules\Bot\Commands\Base\HelpCommand;
 use Modules\Bot\Commands\Base\StartCommand;
+use Modules\Bot\Contracts\Data\Bot\AddBotLogRequestContract;
+use Modules\Bot\Contracts\Data\Bot\CreateBotRequestContract;
+use Modules\Bot\Contracts\Data\Bot\CreateBotWithDataRequestContract;
+use Modules\Bot\Contracts\Repository\BotDataRepositoryContract;
+use Modules\Bot\Contracts\Repository\BotLogRepositoryContract;
 use Modules\Bot\Contracts\Repository\BotRepositoryContract;
 use Modules\Bot\Contracts\Service\BotConfigContract;
-use Modules\Bot\Enums\BotEnum;
-use Modules\Bot\Exceptions\BotNotFoundException;
+use Modules\Bot\Data\Model\Bot\CreateBotDataRequest;
+use Modules\Bot\Data\Model\Bot\CreateBotRequest;
+use Modules\Bot\Data\Model\Bot\CreateBotWithDataRequest;
+use Modules\Bot\Entities\Bot\Bot;
+use Modules\Bot\Entities\Bot\BotLog;
+use Modules\Bot\Exceptions\Model\Bot\BotNotCreated;
+use Modules\Bot\Exceptions\Model\Bot\BotNotFound;
+use Modules\UserTeam\Exceptions\Model\Team\TeamNotCreated;
+use Throwable;
 
-final readonly class BotRepository extends BaseRepository implements BotRepositoryContract
+readonly class BotRepository extends BaseRepository implements BotRepositoryContract
 {
-    public static function getDefaultBot(): BotEnum
-    {
-        return config('bot.default');
+    public function __construct(
+        public BotDataRepositoryContract $data,
+        public BotLogRepositoryContract $log,
+    ) {
     }
 
     public static function getAllBotConfig(): array
     {
-        $artConfig = ArtBotRepository::getConfig();
-
-        return [
-            $artConfig->getSlug() => $artConfig,
-        ];
+        return Bot::query()->with('data')->get()
+            ->mapWithKeys(static fn (Bot $bot): array => [$bot->slug => $bot->config])
+            ->filter()->toArray();
     }
 
     public static function getAllBotConfigByArray(): array
     {
         return collect(self::getAllBotConfig())
-            ->map(static fn (BotConfigContract $botConfig): array => $botConfig->toArray())
+            ->map(static fn (BotConfigContract $bot): array => $bot->toArray())
             ->toArray();
     }
+
+    // ---
 
     public static function getCommands(): array
     {
@@ -67,24 +81,76 @@ final readonly class BotRepository extends BaseRepository implements BotReposito
 
     // ---
 
-    public function findById(int $id): BotEnum
+    public function findBy(int|string|Bot $bot): Bot
     {
-        return BotEnum::from($id);
+        if ($bot instanceof Bot) {
+            return $this->findByEntity($bot);
+        }
+
+        if (isUuid($bot)) {
+            return $this->findById($bot);
+        }
+
+        if (is_string($bot)) {
+            return $this->findByToken($bot);
+        }
+
+        throw new BotNotFound();
     }
 
-    public function findBySlug(string $slug): BotEnum
+    public function findById(string $bot_id): Bot
     {
-        return BotEnum::fromSlug($slug);
+        return Bot::query()->findOr($bot_id, static fn () => throw new BotNotFound());
     }
 
-    public function findByToken(string $token): BotEnum
+    public function findByEntity(Bot $bot): Bot
     {
-        /** @var BotConfigContract $botConfig */
-        $botConfig = collect(self::getAllBotConfig())
-            ->firstWhere(fn (BotConfigContract $botConfig) => $botConfig->token === $token);
+        return $bot;
+    }
 
-        ! $botConfig && throw new BotNotFoundException();
+    public function findBySlug(string $slug): Bot
+    {
+        return Bot::query()->whereHas('data', static fn (Builder $query): Builder => $query->where('slug', $slug))
+            ->firstOr(static fn () => throw new BotNotFound());
+    }
 
-        return $botConfig->getBot();
+    public function findByToken(string $token): Bot
+    {
+        return Bot::query()->whereHas('data', static fn (Builder $query): Builder => $query->where('token', $token))
+            ->firstOr(static fn () => throw new BotNotFound());
+    }
+
+    public function create(array|CreateBotRequestContract $request): Bot
+    {
+        is_array($request) && $request = CreateBotRequest::from($request);
+
+        try {
+            return DB::transaction(static fn (): Bot => Bot::query()->create($request->toArray()));
+        } catch (Throwable $e) {
+            report($e);
+            throw new BotNotCreated();
+        }
+    }
+
+    public function createWithData(array|CreateBotWithDataRequestContract $request): Bot
+    {
+        is_array($request) && $request = CreateBotWithDataRequest::from($request);
+
+        try {
+            return DB::transaction(function () use ($request): Bot {
+                $bot = $this->create(CreateBotRequest::from($request));
+
+                $this->data->create($bot, CreateBotDataRequest::from($request));
+
+                return $bot;
+            });
+        } catch (Throwable) {
+            throw new TeamNotCreated();
+        }
+    }
+
+    public function addLog(Bot $bot, array|AddBotLogRequestContract $request): ?BotLog
+    {
+        return $this->log->add($bot, $request);
     }
 }

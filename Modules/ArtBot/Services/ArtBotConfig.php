@@ -4,20 +4,20 @@ declare(strict_types=1);
 
 namespace Modules\ArtBot\Services;
 
-use Modules\Bot\Enums\BotEnum;
-use Modules\Bot\Enums\BotProviderEnum;
-use Modules\Bot\Services\AbstractBotConfig;
+use Modules\Bot\Entities\Bot\Bot;
+use Modules\Bot\Enums\Bot\BotTypeEnum;
+use Modules\Bot\Services\Providers\AbstractTelegramBotConfig;
 
-final class ArtBotConfig extends AbstractBotConfig
+final class ArtBotConfig extends AbstractTelegramBotConfig
 {
-    public function getBot(): BotEnum
+    public static function fromModel(Bot $bot): self
     {
-        return BotEnum::ART_BOT;
+        return new self(token: $bot->data->token);
     }
 
-    public function getProvider(): BotProviderEnum
+    public function getType(): BotTypeEnum
     {
-        return BotProviderEnum::TELEGRAM;
+        return BotTypeEnum::ART_BOT;
     }
 
     public function commands(): array

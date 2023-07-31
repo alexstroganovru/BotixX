@@ -11,14 +11,13 @@ class RouteServiceProvider extends ServiceProvider
 
     public function map(): void
     {
-        $this->mapApiRoutes();
+        $this->mapWebRoutes();
     }
 
-    protected function mapApiRoutes(): void
+    protected function mapWebRoutes(): void
     {
-        Route::prefix('api')
-            ->middleware('api')
+        Route::middleware('web')
             ->namespace($this->moduleNamespace)
-            ->group(module_path('Bot', '/Routes/api.php'));
+            ->group(module_path('Bot', '/Routes/web.php'));
     }
 }

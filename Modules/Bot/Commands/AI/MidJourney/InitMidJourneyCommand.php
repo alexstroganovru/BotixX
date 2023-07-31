@@ -11,7 +11,7 @@ class InitMidJourneyCommand extends AbstractCommand
 {
     protected string $name = 'midjourney:init';
 
-    protected array $aliases = ['midJourney:init', 'mj:init'];
+    protected array $aliases = ['mji', 'mj:init'];
 
     protected string $description = 'Add new Mid-Journey account';
 
@@ -26,7 +26,7 @@ class InitMidJourneyCommand extends AbstractCommand
         $this->replyMessage(
             ReplyMessageRequest::from([
                 'text' => $this->getDescription(),
-            ])
+            ]),
         );
     }
 }

@@ -10,14 +10,15 @@ use Modules\Bot\Commands\Traits\ChatMessage;
 use Modules\Bot\Commands\Traits\ChatMessageReply;
 use Modules\Bot\Commands\Traits\Keyboard;
 use Modules\Bot\Contracts\Command\CommandContract;
+use Modules\Bot\Contracts\Service\BotCommandHandlerContract;
 use Modules\Bot\Contracts\Service\BotContract;
+use Modules\Bot\Repositories\BotRepository;
+use Modules\Bot\Services\BotManager;
 use Modules\Services\ExtServices\Messages\Telegram\Data\Message\Reply\ReplyMessageRequest;
-use Modules\User\Data\User\CreateUserByTelegramRequest;
-use Modules\UserTeam\Data\Team\CreateTeamByTelegramRequest;
-use Modules\UserTeam\Enums\TeamTypeEnum;
+use Modules\User\Data\User\Provider\Telegram\CreateUserByTelegramRequest;
+use Modules\UserTeam\Data\Team\Provider\Telegram\CreateTeamByTelegramRequest;
+use Modules\UserTeam\Enums\Team\TeamTypeEnum;
 use Telegram\Bot\Commands\Command;
-use Telegram\Bot\Objects\Chat;
-use Telegram\Bot\Objects\User;
 
 abstract class AbstractCommand extends Command implements CommandContract
 {
@@ -26,20 +27,15 @@ abstract class AbstractCommand extends Command implements CommandContract
     use ChatMessageReply;
     use Keyboard;
 
-    protected BotContract $bot;
+    protected BotContract $botService;
+
+    protected BotCommandHandlerContract $botCommandHandler;
 
     public function handle(): void
     {
-        $update = $this->getUpdate();
+        $user = $this->getUpdate()->getMessage()->from;
 
-        logs()->info('StartedCommand');
-        logs()->info('getUpdate', $update->toArray());
-
-        /** @var User $user */
-        $user = $update->getMessage()->from;
-
-        /** @var Chat $chat */
-        $chat = $update->getChat();
+        $chat = $this->getUpdate()->getChat();
 
         $language = LanguageEnum::fromSlug($user->languageCode);
 
@@ -54,27 +50,48 @@ abstract class AbstractCommand extends Command implements CommandContract
         $teamRequest = CreateTeamByTelegramRequest::from([
             'provider_id' => $chat->id,
             'type' => TeamTypeEnum::fromTelegramChatType($chat->type),
-            'title' => $chat->title ?? $chat->username ?? implode(' ', array_filter([$chat->firstName, $chat->lastName])),
+            'title' => $chat->title ?? $chat->username ??
+                    implode(' ', array_filter([$chat->firstName, $chat->lastName])),
             'language' => $language,
         ]);
 
-        $this->replyMessage(ReplyMessageRequest::from([
-            'text' => 'All messages: \r\n '.json_encode($update->getMessage()->toArray(), JSON_THROW_ON_ERROR),
-        ]));
-        $this->replyMessage(ReplyMessageRequest::from(['text' => 'Type: '.$update->objectType()]));
-        $this->replyMessage(ReplyMessageRequest::from([
-            'text' => 'User: \r\n '.json_encode($userRequest->toArray(), JSON_THROW_ON_ERROR),
-        ]));
-        $this->replyMessage(ReplyMessageRequest::from([
-            'text' => 'UserData: \r\n '.json_encode($user->toArray(), JSON_THROW_ON_ERROR),
-        ]));
-        $this->replyMessage(ReplyMessageRequest::from([
-            'text' => 'Chat: \r\n '.json_encode($teamRequest->toArray(), JSON_THROW_ON_ERROR),
-        ]));
-        $this->replyMessage(ReplyMessageRequest::from([
-            'text' => 'ChatData: \r\n '.json_encode($chat->toArray(), JSON_THROW_ON_ERROR),
-        ]));
+        $this->replyMessage(
+            ReplyMessageRequest::from([
+                'text' => 'All messages: \r\n '.json_encode($this->getUpdate()->getMessage()->toArray()),
+            ]),
+        );
+        $this->replyMessage(ReplyMessageRequest::from(['text' => 'Type: '.$this->getUpdate()->objectType()]));
+        $this->replyMessage(
+            ReplyMessageRequest::from(['text' => 'User: \r\n '.json_encode($userRequest->toArray())]),
+        );
+        $this->replyMessage(
+            ReplyMessageRequest::from(['text' => 'UserData: \r\n '.json_encode($user->toArray())]),
+        );
+        $this->replyMessage(
+            ReplyMessageRequest::from(['text' => 'Chat: \r\n '.json_encode($teamRequest->toArray())]),
+        );
+        $this->replyMessage(
+            ReplyMessageRequest::from(['text' => 'ChatData: \r\n '.json_encode($chat->toArray())]),
+        );
 
         $this->run();
+    }
+
+    public function init(): void
+    {
+        ! $this->botService && $this->botService = $this->getBotService();
+
+        $this->botCommandHandler = $this->botService->commandHandler(data: $this->getUpdate());
+
+        $this->botCommandHandler->init();
+    }
+
+    private function getBotService(): BotContract
+    {
+        $token = $this->getTelegram()->getAccessToken();
+
+        $bot = (new BotRepository())->findByToken($token);
+
+        return BotManager::bot($bot);
     }
 }

@@ -4,32 +4,43 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Services;
 
-use Modules\Bot\Contracts\Service\BotConfigContract;
+use Modules\Bot\Contracts\Repository\BaseBotRepositoryContract;
+use Modules\Bot\Contracts\Service\BotCommandHandlerContract;
 use Modules\Bot\Contracts\Service\BotWebhookContract;
+use Modules\Bot\Entities\Bot\Bot;
 use Telegram\Bot\Api as TelegramClient;
 use Telegram\Bot\Laravel\Facades\Telegram;
+use Telegram\Bot\Objects\Update;
 
 abstract class AbstractBot
 {
     public readonly TelegramClient $client;
 
     public function __construct(
-        private readonly BotConfigContract $config,
+        private readonly Bot $bot,
+        private readonly BaseBotRepositoryContract $repository,
     ) {
-        $botSlug = $this->config->getSlug();
-
-        $this->client = Telegram::bot($botSlug);
+        $this->client = $this->makeClient();
     }
 
-    abstract public static function default(): self;
-
-    public function config(): BotConfigContract
+    public function commandHandler(Update $data): BotCommandHandlerContract
     {
-        return $this->config;
+        return new BotCommandHandler($this->client, $this->repository, $data);
     }
 
     public function webhook(): BotWebhookContract
     {
         return new BotWebhook($this->client);
+    }
+
+    private function makeClient(): TelegramClient
+    {
+        $telegram = new TelegramClient(token: $this->bot->config->token);
+
+        $commands = Telegram::parseBotCommands($this->bot->config->commands ?? []);
+
+        $telegram->addCommands($commands);
+
+        return $telegram;
     }
 }
