@@ -7,7 +7,7 @@ namespace Modules\UserTeam\Entities\Traits;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use Modules\UserTeam\Entities\TeamParticipant;
+use Modules\UserTeam\Entities\Team\Participant\TeamParticipant;
 
 trait Participants
 {
@@ -18,35 +18,35 @@ trait Participants
 
     public function admins(): Builder
     {
-        return $this->participants()->admin();
+        return $this->participantList()->admin();
     }
 
     public function moderators(): Builder
     {
-        return $this->participants()->moderator();
+        return $this->participantList()->moderator();
     }
 
     public function prompt_engineers(): Builder
     {
-        return $this->participants()->prompt_engineer();
+        return $this->participantList()->prompt_engineer();
     }
 
     public function users(): Builder
     {
-        return $this->participants()->user();
+        return $this->participantList()->user();
     }
 
     public function guests(): Builder
     {
-        return $this->participants()->guest();
+        return $this->participantList()->guest();
     }
 
     public function participant(): HasOne
     {
-        return $this->participants()->one();
+        return $this->participantList()->one();
     }
 
-    public function participants(): HasMany
+    public function participantList(): HasMany
     {
         return $this->hasMany(TeamParticipant::class, 'team_id')->latest();
     }

@@ -1,9 +1,12 @@
 <?php
 
-use Modules\UserTeam\Contracts\Data\CreateTeamRequestContract;
 use Modules\UserTeam\Contracts\Repository\TeamRepositoryContract;
+use Modules\UserTeam\Data\Team\AddTeamLogRequest;
 use Modules\UserTeam\Data\Team\CreateTeamRequest;
-use Modules\UserTeam\Entities\Team;
+use Modules\UserTeam\Data\Team\CreateTeamWithDataRequest;
+use Modules\UserTeam\Entities\Team\Team;
+use Modules\UserTeam\Entities\Team\TeamData;
+use Modules\UserTeam\Entities\Team\TeamLog;
 
 uses(Modules\UserTeam\Tests\TestCase::class);
 
@@ -33,16 +36,58 @@ it('create new team', function (): void {
     expect($teamEntity)->toBeInstanceOf(Team::class);
 });
 
+it('create new team with data', function (): void {
+    $teamRequest = createTeamWithDataRequest();
+
+    $teamEntity = $this->teamRepository->createWithData($teamRequest);
+
+    expect($teamEntity)->toBeInstanceOf(Team::class);
+});
+
+it('add a new log to a team', function (): void {
+    $teamLogRequest = addTeamLogRequest();
+
+    $teamLogEntity = $this->teamRepository->addLog($this->teamEntity, $teamLogRequest);
+
+    expect($teamLogEntity)->toBeInstanceOf(TeamLog::class);
+});
+
 function createTeam(): Team
 {
-    return Team::factory()->create(makeTeam());
+    return Team::factory()->has(TeamData::factory(), 'data')->create(makeTeam())->load('data');
 }
+
 function makeTeam(): array
 {
     return Team::factory()->make()->toArray();
 }
 
-function createTeamRequest(): CreateTeamRequestContract
+function makeTeamData(): array
+{
+    return TeamData::factory()->make()->toArray();
+}
+
+function makeTeamWithData(): array
+{
+    return array_merge(makeTeam(), makeTeamData());
+}
+
+function makeTeamLog(): array
+{
+    return TeamLog::factory()->make()->toArray();
+}
+
+function createTeamRequest(): CreateTeamRequest
 {
     return CreateTeamRequest::from(makeTeam());
+}
+
+function createTeamWithDataRequest(): CreateTeamWithDataRequest
+{
+    return CreateTeamWithDataRequest::from(makeTeamWithData());
+}
+
+function addTeamLogRequest(): AddTeamLogRequest
+{
+    return AddTeamLogRequest::from(makeTeamLog());
 }

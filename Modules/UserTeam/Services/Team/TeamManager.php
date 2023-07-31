@@ -7,7 +7,7 @@ namespace Modules\UserTeam\Services\Team;
 use Modules\UserTeam\Contracts\Service\TeamFactoryContract;
 use Modules\UserTeam\Contracts\Service\TeamManagerContract;
 use Modules\UserTeam\Contracts\Service\TeamServiceContract;
-use Modules\UserTeam\Entities\Team;
+use Modules\UserTeam\Entities\Team\Team;
 
 final class TeamManager implements TeamManagerContract
 {

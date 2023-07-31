@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\UserTeam\Contracts\Service;
 
-use Modules\UserTeam\Entities\Team;
+use Modules\UserTeam\Entities\Team\Team;
 
 interface TeamFactoryContract
 {

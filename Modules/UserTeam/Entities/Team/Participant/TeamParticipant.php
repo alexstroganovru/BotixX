@@ -2,37 +2,33 @@
 
 declare(strict_types=1);
 
-namespace Modules\UserTeam\Entities;
+namespace Modules\UserTeam\Entities\Team\Participant;
 
 use App\Models\BaseModel;
-use App\Models\Traits\BlockedAt;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\SoftDeletes;
-use Modules\User\Entities\User;
+use Modules\User\Entities\User\User;
+use Modules\UserTeam\Entities\Team\Team;
 use Modules\UserTeam\Entities\Traits\Roles;
-use Modules\UserTeam\Enums\TeamRoleEnum;
+use Modules\UserTeam\Entities\Traits\StatusesParticipant;
+use Modules\UserTeam\Enums\Team\Participant\TeamParticipantRoleEnum;
 
 class TeamParticipant extends BaseModel
 {
-    use BlockedAt;
     use Roles;
-    use SoftDeletes;
+    use StatusesParticipant;
 
-    protected $fillable = ['team_id', 'user_id', 'role', 'muted_at'];
+    protected $fillable = ['team_id', 'user_id', 'role'];
 
     protected $guarded = ['uuid', 'team_id', 'user_id'];
 
     protected $hidden = ['uuid', 'team_id', 'user_id', 'pivot'];
 
     protected $casts = [
-        'role' => TeamRoleEnum::class,
+        'role' => TeamParticipantRoleEnum::class,
         'created_at' => 'datetime:d.m.Y H:i',
         'updated_at' => 'datetime:d.m.Y H:i',
         'muted_at' => 'datetime:d.m.Y H:i',
     ];
-
-    protected $appends = ['is_muted'];
 
     public function user(): HasOne
     {
@@ -42,10 +38,5 @@ class TeamParticipant extends BaseModel
     public function team(): HasOne
     {
         return $this->hasOne(Team::class, 'team_id')->latestOfMany();
-    }
-
-    protected function isMuted(): Attribute
-    {
-        return Attribute::make(get: fn () => $this->muted_at !== null);
     }
 }

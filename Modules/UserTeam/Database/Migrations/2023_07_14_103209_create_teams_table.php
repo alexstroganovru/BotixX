@@ -1,10 +1,15 @@
 <?php
 
+use App\Enums\LanguageEnum;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Modules\UserTeam\Enums\TeamRoleEnum;
-use Modules\UserTeam\Enums\TeamTypeEnum;
+use Modules\User\Entities\User\User;
+use Modules\UserTeam\Entities\Team\Team;
+use Modules\UserTeam\Enums\Team\Participant\TeamParticipantRoleEnum;
+use Modules\UserTeam\Enums\Team\TeamLogTypeEnum;
+use Modules\UserTeam\Enums\Team\TeamStatusEnum;
+use Modules\UserTeam\Enums\Team\TeamTypeEnum;
 
 return new class() extends Migration
 {
@@ -13,25 +18,70 @@ return new class() extends Migration
         Schema::create('teams', static function (Blueprint $table): void {
             $table->uuid()->primary();
 
-            $table->smallInteger('type')->default(TeamTypeEnum::P2P->value);
+            $table->foreignIdFor(User::class, 'user_id')->nullable()->constrained('users', 'uuid')->nullOnDelete();
+
+            $table->smallInteger('status')->default(TeamStatusEnum::NEW->value);
 
             $table->smallInteger('provider');
             $table->string('provider_id')->nullable();
 
-            $table->string('title')->nullable();
-
-            $table->smallInteger('default_role')->default(TeamRoleEnum::GUEST->value);
-
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrentOnUpdate();
-            $table->timestamp('close_at')->nullable();
-            $table->timestamp('blocked_at')->nullable();
             $table->softDeletes();
+        });
+
+        Schema::create('team_statuses', static function (Blueprint $table): void {
+            $table->uuid();
+
+            $table->foreignIdFor(Team::class, 'team_id')->constrained('teams', 'uuid')->cascadeOnUpdate()->cascadeOnDelete();
+
+            $table->foreignIdFor(User::class, 'user_id')->nullable()->constrained('users', 'uuid')->nullOnDelete();
+
+            $table->smallInteger('status');
+
+            $table->timestamp('created_at')->useCurrent();
+        });
+
+        Schema::create('team_data', static function (Blueprint $table): void {
+            $table->uuid();
+
+            $table->foreignIdFor(Team::class, 'team_id')->constrained('teams', 'uuid')->cascadeOnUpdate()->cascadeOnDelete();
+
+            $table->foreignIdFor(User::class, 'user_id')->nullable()->constrained('users', 'uuid')->nullOnDelete();
+
+            $table->smallInteger('type')->default(TeamTypeEnum::P2P->value);
+
+            $table->string('title')->nullable();
+
+            $table->smallInteger('language')->default(LanguageEnum::EN->value);
+
+            $table->smallInteger('default_role')->default(TeamParticipantRoleEnum::GUEST->value);
+
+            $table->jsonb('config')->nullable();
+
+            $table->timestamp('created_at')->useCurrent();
+        });
+
+        Schema::create('team_logs', static function (Blueprint $table): void {
+            $table->uuid();
+
+            $table->foreignIdFor(Team::class, 'team_id')->constrained('teams', 'uuid')->cascadeOnDelete();
+
+            $table->foreignIdFor(User::class, 'user_id')->nullable()->constrained('users', 'uuid')->nullOnDelete();
+
+            $table->smallInteger('type')->default(TeamLogTypeEnum::DEFAULT->value);
+
+            $table->jsonb('data')->nullable();
+
+            $table->timestamp('created_at')->useCurrent();
         });
     }
 
     public function down(): void
     {
+        Schema::dropIfExists('team_logs');
+        Schema::dropIfExists('team_statuses');
+        Schema::dropIfExists('team_data');
         Schema::dropIfExists('teams');
     }
 };

@@ -5,49 +5,50 @@ declare(strict_types=1);
 namespace Modules\UserTeam\Entities\Traits;
 
 use Illuminate\Database\Eloquent\Builder;
-use Modules\UserTeam\Enums\TeamRoleEnum;
+use Modules\UserTeam\Enums\Team\Participant\TeamParticipantRoleEnum;
 
 /**
+ * @method static byRole(TeamParticipantRoleEnum $role)
  * @method static owner()
  * @method static admin()
  * @method static moderator()
  * @method static prompt_engineer()
- * @method static user()
+ * @method static base_user()
  * @method static guest()
  */
 trait Roles
 {
     public function scopeOwner(Builder $query): Builder
     {
-        return $this->participantsByRole($query, role: TeamRoleEnum::OWNER);
+        return $this->scopeByRole($query, role: TeamParticipantRoleEnum::OWNER);
     }
 
     public function scopeAdmin(Builder $query): Builder
     {
-        return $this->participantsByRole($query, role: TeamRoleEnum::ADMIN);
+        return $this->scopeByRole($query, role: TeamParticipantRoleEnum::ADMIN);
     }
 
     public function scopeModerator(Builder $query): Builder
     {
-        return $this->participantsByRole($query, role: TeamRoleEnum::MODERATOR);
+        return $this->scopeByRole($query, role: TeamParticipantRoleEnum::MODERATOR);
     }
 
     public function scopePromptEngineer(Builder $query): Builder
     {
-        return $this->participantsByRole($query, role: TeamRoleEnum::PROMPT_ENGINEER);
+        return $this->scopeByRole($query, role: TeamParticipantRoleEnum::PROMPT_ENGINEER);
     }
 
-    public function scopeUser(Builder $query): Builder
+    public function scopeBaseUser(Builder $query): Builder
     {
-        return $this->participantsByRole($query, role: TeamRoleEnum::USER);
+        return $this->scopeByRole($query, role: TeamParticipantRoleEnum::USER);
     }
 
     public function scopeGuest(Builder $query): Builder
     {
-        return $this->participantsByRole($query, role: TeamRoleEnum::GUEST);
+        return $this->scopeByRole($query, role: TeamParticipantRoleEnum::GUEST);
     }
 
-    private function participantsByRole(Builder $query, TeamRoleEnum $role): Builder
+    private function scopeByRole(Builder $query, TeamParticipantRoleEnum $role): Builder
     {
         return $query->where('role', $role);
     }

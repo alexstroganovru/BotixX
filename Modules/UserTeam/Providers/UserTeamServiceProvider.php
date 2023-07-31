@@ -2,12 +2,15 @@
 
 namespace Modules\UserTeam\Providers;
 
+use App\Providers\Traits\HasTranslations;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\ServiceProvider;
-use Modules\UserTeam\Entities\Team;
+use Modules\UserTeam\Entities\Team\Team;
 
 class UserTeamServiceProvider extends ServiceProvider
 {
+    use HasTranslations;
+
     protected string $moduleName = 'UserTeam';
 
     protected string $moduleNameLower = 'user_team';
@@ -21,19 +24,6 @@ class UserTeamServiceProvider extends ServiceProvider
         ]);
 
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/Migrations'));
-    }
-
-    public function registerTranslations(): void
-    {
-        $langPath = resource_path('lang/modules/'.$this->moduleNameLower);
-
-        if (is_dir($langPath)) {
-            $this->loadTranslationsFrom($langPath, $this->moduleNameLower);
-            $this->loadJsonTranslationsFrom($langPath);
-        } else {
-            $this->loadTranslationsFrom(module_path($this->moduleName, 'Resources/lang'), $this->moduleNameLower);
-            $this->loadJsonTranslationsFrom(module_path($this->moduleName, 'Resources/lang'));
-        }
     }
 
     public function register(): void

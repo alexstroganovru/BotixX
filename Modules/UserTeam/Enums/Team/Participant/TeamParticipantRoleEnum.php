@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\UserTeam\Enums;
+namespace Modules\UserTeam\Enums\Team\Participant;
 
 use InvalidArgumentException;
 
-enum TeamRoleEnum: int
+enum TeamParticipantRoleEnum: int
 {
     case SUPER_ADMIN = 99;
     case OWNER = 5;

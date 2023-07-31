@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\UserTeam\Enums;
+namespace Modules\UserTeam\Enums\Team;
 
 use InvalidArgumentException;
 
@@ -10,14 +10,14 @@ enum TeamProviderEnum: int
 {
     case WEB = 0;
     case APP = 1;
-    case BOT = 2;
+    case TELEGRAM_BOT = 2;
 
     public static function fromSlug(string $slug): self
     {
         return match ($slug) {
-            'web' => self::WEB,
-            'app' => self::APP,
-            'telegram', 'telegram-bot', 'bot' => self::BOT,
+            'web', 'site', 'website' => self::WEB,
+            'app', 'ios', 'android' => self::APP,
+            'telegram', 'tg', 'telegrambot', 'telegramBot', 'telegram_bot', 'telegram-bot' => self::TELEGRAM_BOT,
             default => throw new InvalidArgumentException(),
         };
     }
@@ -27,7 +27,7 @@ enum TeamProviderEnum: int
         return match ($this) {
             self::WEB => 'web',
             self::APP => 'app',
-            self::BOT => 'bot',
+            self::TELEGRAM_BOT => 'telegram',
             default => throw new InvalidArgumentException(),
         };
     }

@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Modules\UserTeam\Contracts\Repository;
 
-use Modules\UserTeam\Contracts\Data\CreateTeamRequestContract;
-use Modules\UserTeam\Entities\Team;
-use Modules\UserTeam\Enums\TeamProviderEnum;
+use Modules\UserTeam\Contracts\Data\Team\AddTeamLogRequestContract;
+use Modules\UserTeam\Contracts\Data\Team\CreateTeamRequestContract;
+use Modules\UserTeam\Contracts\Data\Team\CreateTeamWithDataRequestContract;
+use Modules\UserTeam\Entities\Team\Team;
+use Modules\UserTeam\Entities\Team\TeamLog;
 
 interface TeamRepositoryContract
 {
@@ -16,9 +18,9 @@ interface TeamRepositoryContract
 
     public function findByEntity(Team $team): Team;
 
-    public function findByProviderId(string $providerId, TeamProviderEnum $provider): Team;
+    public function create(array|CreateTeamRequestContract $request): Team;
 
-    public function findByTelegramId(string $telegramId): Team;
+    public function createWithData(array|CreateTeamWithDataRequestContract $request): Team;
 
-    public function create(array|CreateTeamRequestContract $data): Team;
+    public function addLog(Team $team, array|AddTeamLogRequestContract $request): ?TeamLog;
 }

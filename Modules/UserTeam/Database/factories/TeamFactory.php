@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Modules\UserTeam\Database\factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Modules\UserTeam\Entities\Team;
-use Modules\UserTeam\Enums\TeamProviderEnum;
-use Modules\UserTeam\Enums\TeamTypeEnum;
+use Modules\UserTeam\Entities\Team\Team;
+use Modules\UserTeam\Enums\Team\TeamProviderEnum;
+use Modules\UserTeam\Enums\Team\TeamStatusEnum;
 
 class TeamFactory extends Factory
 {
@@ -15,13 +15,13 @@ class TeamFactory extends Factory
 
     public function definition(): array
     {
-        $types = TeamTypeEnum::cases();
         $providers = TeamProviderEnum::cases();
+        $statuses = TeamStatusEnum::cases();
 
         return [
-            'type' => $types[array_rand($types)],
+            'provider_id' => random_int(1000000000000000, 9999999999999999),
             'provider' => $providers[array_rand($providers)],
-            'title' => $this->faker->sentence(),
+            'status' => $statuses[array_rand($statuses)],
         ];
     }
 }

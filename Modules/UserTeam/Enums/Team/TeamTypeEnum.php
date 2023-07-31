@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\UserTeam\Enums;
+namespace Modules\UserTeam\Enums\Team;
 
 use InvalidArgumentException;
 
@@ -11,15 +11,13 @@ enum TeamTypeEnum: int
     case P2P = 0;
     case GROUP = 1;
     case CHANNEL = 2;
-    case ADMIN = 99;
 
     public static function fromSlug(string $slug): self
     {
         return match ($slug) {
-            'personal', 'p2p' => self::P2P,
+            'personal', 'private', 'p2p' => self::P2P,
             'chat', 'group' => self::GROUP,
             'channel' => self::CHANNEL,
-            'admin' => self::ADMIN,
             default => throw new InvalidArgumentException(),
         };
     }
@@ -40,7 +38,6 @@ enum TeamTypeEnum: int
             self::P2P => 'p2p',
             self::GROUP => 'group',
             self::CHANNEL => 'channel',
-            self::ADMIN => 'admin',
             default => throw new InvalidArgumentException(),
         };
     }
