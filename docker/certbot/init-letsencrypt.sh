@@ -5,7 +5,7 @@ if ! [ -x "$(command -v docker-compose)" ]; then
   exit 1
 fi
 
-domains=(botixx.alexstroganov.ru)
+domains=(botixx.space,api.botixx.space,botixx.ru,api.botixx.ru,botixx.online,api.botixx.online)
 rsa_key_size=4096
 data_path="./docker/certbot/"
 email="me@alestroganov.ru" # Adding a valid address is strongly recommended
