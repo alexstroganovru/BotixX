@@ -9,14 +9,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use $MODULE_NAMESPACE$\$MODULE$\Database\factories\$NAME$Factory;
 
-use App\Models\Traits\Uuid;
-
 class $CLASS$ extends BaseModel
 {
     use HasFactory;
     use SoftDeletes;
-
-    use Uuid;
 
     protected $fillable = $FILLABLE$;
 
