@@ -8,9 +8,11 @@ use App\Enums\LanguageEnum;
 
 trait Language
 {
+    protected string $languageFieldName = 'language';
+
     public function getLanguageFieldName(): string
     {
-        return 'language';
+        return $this->languageFieldName;
     }
 
     public function initializeLanguage(): void

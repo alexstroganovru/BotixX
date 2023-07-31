@@ -2,25 +2,28 @@
 
 namespace App\Models\Traits;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\User\Entities\User;
+use Modules\User\Entities\User\User;
 
 trait HasUser
 {
-    public function changeUserId(): bool
+    public bool $canMassChangeUserId = false;
+
+    public string $userIdFieldName = 'user_id';
+
+    public function canMassChangeUserId(): bool
     {
-        return false;
+        return $this->canMassChangeUserId;
     }
 
     public function getUserIdFieldName(): string
     {
-        return 'user_id';
+        return $this->userIdFieldName;
     }
 
     public function initializeHasUser(): void
     {
-        $this->changeUserId() &&
+        $this->canMassChangeUserId() &&
         $this->fillable[] = $this->getUserIdFieldName();
 
         $this->hidden[] = $this->getUserIdFieldName();
@@ -33,7 +36,7 @@ trait HasUser
 
     protected static function bootHasUser(): void
     {
-        static::saving(static function (Model $model): void {
+        static::saving(static function (self $model): void {
             $fieldName = $model->getUserIdFieldName();
 
             empty($model->{$fieldName}) && $model->{$fieldName} = auth()->id();

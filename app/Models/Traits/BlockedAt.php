@@ -34,7 +34,8 @@ trait BlockedAt
 
     protected static function bootBlockedAt(): void
     {
-        static::saving(static function ($model): void {
+        static::saving(static function (self $model): void {
+            // TODO: An incomprehensible error when appends adds fields to the query when adding
             unset($model->is_blocked);
         });
     }

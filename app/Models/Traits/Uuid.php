@@ -49,7 +49,7 @@ trait Uuid
 
     protected static function bootUuid(): void
     {
-        static::saving(static function ($model): void {
+        static::saving(static function (self $model): void {
             $originalUuid = $model->getOriginal($model->getKeyName());
             if ($originalUuid !== $model->getKey()) {
                 $model->{$model->getKeyName()} = $originalUuid;

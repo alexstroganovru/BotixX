@@ -10,23 +10,25 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 trait HasParent
 {
-    public function getKeyParentId(): string
+    public string $parentIdFieldName = 'parent_id';
+
+    public function getParentIdFieldName(): string
     {
-        return 'parent_id';
+        return $this->parentIdFieldName;
     }
 
     public function parent(): BelongsTo
     {
-        return $this->belongsTo(self::class, $this->getKeyParentId(), 'uuid');
+        return $this->belongsTo(self::class, $this->getParentIdFieldName());
     }
 
     public function children(): HasMany
     {
-        return $this->hasMany(self::class, $this->getKeyParentId(), 'uuid');
+        return $this->hasMany(self::class, $this->getParentIdFieldName());
     }
 
     protected function hasChildren(): Attribute
     {
-        return Attribute::make(get: fn (): bool => $this->children->isNotEmpty());
+        return Attribute::make(get: fn (): bool => $this->children()->exists());
     }
 }
