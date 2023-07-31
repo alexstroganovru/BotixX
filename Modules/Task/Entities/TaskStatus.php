@@ -7,7 +7,7 @@ namespace Modules\Task\Entities;
 use App\Models\BaseModel;
 use App\Models\Traits\CreatedAt;
 use App\Models\Traits\HasUser;
-use Modules\Task\Enums\TaskStatusEnum;
+use Modules\Task\Enums\Task\TaskStatusEnum;
 
 class TaskStatus extends BaseModel
 {

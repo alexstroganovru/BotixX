@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Modules\Task\Contracts\Repository;
 
-use Modules\Task\Contracts\Data\CreateTaskLongRequestContract;
-use Modules\Task\Contracts\Data\CreateTaskRequestContract;
+use Modules\Task\Contracts\Data\Task\AddTaskLogRequestContract;
+use Modules\Task\Contracts\Data\Task\CreateTaskRequestContract;
+use Modules\Task\Contracts\Data\Task\CreateTaskWithDataRequestContract;
 use Modules\Task\Entities\Task;
+use Modules\Task\Entities\TaskLog;
 
 interface TaskRepositoryContract
 {
@@ -16,7 +18,9 @@ interface TaskRepositoryContract
 
     public function findByEntity(Task $task): Task;
 
-    public function create(array|CreateTaskRequestContract $data): Task;
+    public function create(array|CreateTaskRequestContract $request): Task;
 
-    public function createLong(array|CreateTaskLongRequestContract $data): Task;
+    public function createWithData(array|CreateTaskWithDataRequestContract $request): Task;
+
+    public function addLog(Task $task, array|AddTaskLogRequestContract $request): ?TaskLog;
 }

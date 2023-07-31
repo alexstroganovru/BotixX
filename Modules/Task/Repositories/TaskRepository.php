@@ -6,20 +6,26 @@ namespace Modules\Task\Repositories;
 
 use App\Repositories\BaseRepository;
 use DB;
-use Modules\Task\Contracts\Data\CreateTaskLongRequestContract;
-use Modules\Task\Contracts\Data\CreateTaskRequestContract;
+use Modules\Task\Contracts\Data\Task\AddTaskLogRequestContract;
+use Modules\Task\Contracts\Data\Task\CreateTaskRequestContract;
+use Modules\Task\Contracts\Data\Task\CreateTaskWithDataRequestContract;
 use Modules\Task\Contracts\Repository\TaskDataRepositoryContract;
+use Modules\Task\Contracts\Repository\TaskLogRepositoryContract;
 use Modules\Task\Contracts\Repository\TaskRepositoryContract;
 use Modules\Task\Data\Task\CreateTaskDataRequest;
-use Modules\Task\Data\Task\CreateTaskLongRequest;
 use Modules\Task\Data\Task\CreateTaskRequest;
+use Modules\Task\Data\Task\CreateTaskWithDataRequest;
 use Modules\Task\Entities\Task;
-use Modules\Task\Exceptions\TaskNotFound;
+use Modules\Task\Entities\TaskLog;
+use Modules\Task\Exceptions\Model\Task\TaskNotCreated;
+use Modules\Task\Exceptions\Model\Task\TaskNotFound;
+use Throwable;
 
 final readonly class TaskRepository extends BaseRepository implements TaskRepositoryContract
 {
     public function __construct(
         public TaskDataRepositoryContract $data,
+        public TaskLogRepositoryContract $log,
     ) {
     }
 
@@ -46,27 +52,43 @@ final readonly class TaskRepository extends BaseRepository implements TaskReposi
         return $task;
     }
 
-    public function create(array|CreateTaskRequest|CreateTaskRequestContract $data): Task
+    public function create(array|CreateTaskRequestContract $request): Task
     {
-        is_array($data) && $data = CreateTaskRequest::from($data);
+        is_array($request) && $request = CreateTaskRequest::from($request);
 
-        return DB::transaction(static fn (): Task => Task::query()->create($data->toArray()));
+        try {
+            return DB::transaction(static fn () => Task::query()->create($request->toArray()));
+        } catch (Throwable $e) {
+            report($e);
+            throw new TaskNotCreated();
+        }
     }
 
-    public function createLong(array|CreateTaskLongRequestContract $data): Task
+    public function createWithData(array|CreateTaskWithDataRequestContract $request): Task
     {
-        is_array($data) && $data = CreateTaskLongRequest::from($data);
+        is_array($request) && $request = CreateTaskWithDataRequest::from($request);
 
-        return DB::transaction(function () use ($data): Task {
-            $task = $this->create(CreateTaskRequest::from($data));
+        try {
+            return DB::transaction(function () use ($request): Task {
+                $task = $this->create(CreateTaskRequest::from($request));
 
-            $taskData = CreateTaskDataRequest::from(array_merge($data->toArray(), [
-                'provider' => $task->service->provider,
-            ]));
+                $taskRequest = CreateTaskDataRequest::from(
+                    array_merge([
+                        'provider' => $task->service->provider,
+                    ], $request->toArray()),
+                );
 
-            $this->data->create($task, $taskData);
+                $this->data->create($task, $taskRequest);
 
-            return $task;
-        });
+                return $task;
+            });
+        } catch (Throwable) {
+            throw new TaskNotCreated();
+        }
+    }
+
+    public function addLog(Task $task, array|AddTaskLogRequestContract $request): ?TaskLog
+    {
+        return $this->log->add($task, $request);
     }
 }

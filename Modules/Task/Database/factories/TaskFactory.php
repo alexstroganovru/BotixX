@@ -6,8 +6,7 @@ namespace Modules\Task\Database\factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Modules\Task\Entities\Task;
-use Modules\Task\Enums\TaskAccessEnum;
-use Modules\Task\Enums\TaskStatusEnum;
+use Modules\Task\Enums\Task\TaskStatusEnum;
 
 class TaskFactory extends Factory
 {
@@ -15,11 +14,9 @@ class TaskFactory extends Factory
 
     public function definition(): array
     {
-        $accesses = TaskAccessEnum::cases();
         $statuses = TaskStatusEnum::cases();
 
         return [
-            'access' => $accesses[array_rand($accesses)],
             'status' => $statuses[array_rand($statuses)],
         ];
     }

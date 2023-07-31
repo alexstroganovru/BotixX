@@ -6,18 +6,20 @@ namespace Modules\Task\Entities\Traits;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Modules\Task\Entities\Task;
 use Modules\Task\Entities\TaskStatus;
-use Modules\Task\Enums\TaskStatusEnum;
+use Modules\Task\Enums\Task\TaskStatusEnum;
 
 /**
+ * @method static byStatus(TaskStatusEnum $status)
  * @method static new()
  * @method static queue()
- * @method static started()
- * @method static paused()
- * @method static failed()
- * @method static warning()
+ * @method static processing()
  * @method static success()
- * @method static cancel()
+ * @method static warning()
+ * @method static failed()
+ * @method static stopped()
+ * @method static closed()
  */
 trait Statuses
 {
@@ -27,52 +29,60 @@ trait Statuses
         $this->casts['status'] = TaskStatusEnum::class;
     }
 
-    public function statuses(): HasMany
+    public function statusList(): HasMany
     {
-        return $this->hasMany(TaskStatus::class)->latest();
+        return $this->hasMany(TaskStatus::class, 'task_id')->latest();
     }
 
     public function scopeNew(Builder $query): Builder
     {
-        return $this->taskByStatus($query, status: TaskStatusEnum::NEW);
+        return $this->scopeByStatus($query, status: TaskStatusEnum::NEW);
     }
 
     public function scopeQueue(Builder $query): Builder
     {
-        return $this->taskByStatus($query, status: TaskStatusEnum::QUEUE);
+        return $this->scopeByStatus($query, status: TaskStatusEnum::QUEUE);
     }
 
-    public function scopeStarted(Builder $query): Builder
+    public function scopeProcessing(Builder $query): Builder
     {
-        return $this->taskByStatus($query, status: TaskStatusEnum::STARTED);
-    }
-
-    public function scopePaused(Builder $query): Builder
-    {
-        return $this->taskByStatus($query, status: TaskStatusEnum::PAUSED);
-    }
-
-    public function scopeFailed(Builder $query): Builder
-    {
-        return $this->taskByStatus($query, status: TaskStatusEnum::FAILED);
-    }
-
-    public function scopeWarning(Builder $query): Builder
-    {
-        return $this->taskByStatus($query, status: TaskStatusEnum::WARNING);
+        return $this->scopeByStatus($query, status: TaskStatusEnum::PROCESSING);
     }
 
     public function scopeSuccess(Builder $query): Builder
     {
-        return $this->taskByStatus($query, status: TaskStatusEnum::SUCCESS);
+        return $this->scopeByStatus($query, status: TaskStatusEnum::SUCCESS);
     }
 
-    public function scopeCancel(Builder $query): Builder
+    public function scopeWarning(Builder $query): Builder
     {
-        return $this->taskByStatus($query, status: TaskStatusEnum::CANCEL);
+        return $this->scopeByStatus($query, status: TaskStatusEnum::WARNING);
     }
 
-    private function taskByStatus(Builder $query, TaskStatusEnum $status): Builder
+    public function scopeFailed(Builder $query): Builder
+    {
+        return $this->scopeByStatus($query, status: TaskStatusEnum::FAILED);
+    }
+
+    public function scopeStopped(Builder $query): Builder
+    {
+        return $this->scopeByStatus($query, status: TaskStatusEnum::STOPPED);
+    }
+
+    public function scopeClosed(Builder $query): Builder
+    {
+        return $this->scopeByStatus($query, status: TaskStatusEnum::CLOSED);
+    }
+
+    protected static function bootStatuses(): void
+    {
+        static::saved(static function (Task $task): void {
+            $task->isDirty('status') &&
+            $task->statusList()->create(['status' => $task->status]);
+        });
+    }
+
+    private function scopeByStatus(Builder $query, TaskStatusEnum $status): Builder
     {
         return $query->where('status', $status);
     }

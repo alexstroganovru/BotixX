@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\Task\Contracts\Data;
+namespace Modules\Task\Contracts\Data\Task;
 
 interface CreateTaskDataRequestContract
 {

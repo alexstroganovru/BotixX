@@ -4,25 +4,23 @@ declare(strict_types=1);
 
 namespace Modules\Task\Entities;
 
+use App\Contracts\Model\HasLog;
 use App\Models\BaseModel;
-use App\Models\Traits\BlockedAt;
 use App\Models\Traits\HasAlias;
 use App\Models\Traits\HasUser;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Services\Entities\Service;
-use Modules\Services\Entities\ServiceData;
+use Modules\Services\Entities\ServiceSetting;
 use Modules\Task\Database\factories\TaskFactory;
-use Modules\Task\Entities\Traits\Accesses;
 use Modules\Task\Entities\Traits\Statuses;
 
-class Task extends BaseModel
+class Task extends BaseModel implements HasLog
 {
-    use Accesses;
-    use BlockedAt;
     use HasAlias;
     use HasFactory;
     use HasUser;
@@ -33,18 +31,16 @@ class Task extends BaseModel
 
     protected $fillable = ['service_id', 'setting_id'];
 
-    protected $hidden = ['uuid', 'ownerable_id', 'ownerable_type', 'setting_id', 'pivot'];
+    protected $hidden = ['uuid', 'ownerable_id', 'ownerable_type', 'service_id', 'setting_id', 'pivot'];
 
-    protected $casts = [
-        'created_at' => 'datetime:d.m.Y H:i',
-        'updated_at' => 'datetime:d.m.Y H:i',
-        'start_at' => 'datetime:d.m.Y H:i',
-        'finish_at' => 'datetime:d.m.Y H:i',
-    ];
-
-    public function data(): HasMany
+    public function dataList(): HasMany
     {
         return $this->hasMany(TaskData::class, 'task_id')->latest();
+    }
+
+    public function data(): HasOne
+    {
+        return $this->dataList()->one();
     }
 
     public function ownerable(): MorphTo
@@ -59,7 +55,17 @@ class Task extends BaseModel
 
     public function setting(): BelongsTo
     {
-        return $this->belongsTo(ServiceData::class, 'setting_id');
+        return $this->belongsTo(ServiceSetting::class, 'setting_id');
+    }
+
+    public function logList(): HasMany
+    {
+        return $this->hasMany(TaskLog::class, 'task_id')->latest();
+    }
+
+    public function log(): HasOne
+    {
+        return $this->logList()->one();
     }
 
     protected static function newFactory(): TaskFactory

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\Task\Enums;
+namespace Modules\Task\Enums\Task;
 
 use InvalidArgumentException;
 

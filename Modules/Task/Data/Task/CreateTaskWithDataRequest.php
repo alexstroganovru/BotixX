@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Modules\Task\Data\Task;
 
-use Modules\Task\Contracts\Data\CreateTaskLongRequestContract;
-use Modules\Task\Enums\TaskStatusEnum;
-use Spatie\LaravelData\Data;
+use App\Data\BaseData;
+use Modules\Task\Contracts\Data\Task\CreateTaskWithDataRequestContract;
+use Modules\Task\Enums\Task\TaskStatusEnum;
 
-final class CreateTaskLongRequest extends Data implements CreateTaskLongRequestContract
+final class CreateTaskWithDataRequest extends BaseData implements CreateTaskWithDataRequestContract
 {
     public function __construct(
         public readonly int $action,
