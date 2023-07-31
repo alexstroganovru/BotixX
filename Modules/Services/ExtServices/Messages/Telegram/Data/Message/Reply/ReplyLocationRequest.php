@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Modules\Services\ExtServices\Messages\Telegram\Data\Message\Reply;
 
+use App\Data\BaseData;
 use Modules\Services\ExtServices\Messages\Telegram\Contract\Data\ReplyByMessageRequestContract;
-use Spatie\LaravelData\Data;
 
-final class ReplyLocationRequest extends Data implements ReplyByMessageRequestContract
+final class ReplyLocationRequest extends BaseData implements ReplyByMessageRequestContract
 {
     public function __construct(
         public readonly float $latitude,

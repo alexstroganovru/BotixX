@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Modules\Services\ExtServices\Messages\Telegram\Data\Message;
 
+use App\Data\BaseData;
 use Modules\Services\ExtServices\Messages\Telegram\Contract\Data\MessageRequestContract;
-use Spatie\LaravelData\Data;
 use Telegram\Bot\FileUpload\InputFile;
 
-final class SendVoiceRequest extends Data implements MessageRequestContract
+final class SendVoiceRequest extends BaseData implements MessageRequestContract
 {
     public function __construct(
         public readonly int|string $chat_id,

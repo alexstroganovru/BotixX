@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Modules\Services\ExtServices\Messages\Telegram\Data\Message\Reply;
 
+use App\Data\BaseData;
 use Modules\Services\ExtServices\Messages\Telegram\Contract\Data\ReplyByMessageRequestContract;
-use Spatie\LaravelData\Data;
 
-final class ReplyMessageRequest extends Data implements ReplyByMessageRequestContract
+final class ReplyMessageRequest extends BaseData implements ReplyByMessageRequestContract
 {
     public function __construct(
         public readonly string $text,

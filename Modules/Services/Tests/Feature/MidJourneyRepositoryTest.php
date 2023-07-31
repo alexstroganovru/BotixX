@@ -1,7 +1,7 @@
 <?php
 
 use Modules\Services\Entities\Service;
-use Modules\Services\Enums\ServiceProviderEnum;
+use Modules\Services\Enums\Service\ServiceProviderEnum;
 use Modules\Services\ExtServices\AI\MidJourney\Repositories\MidJourneyRepository;
 
 uses(Modules\Services\Tests\TestCase::class);
@@ -9,13 +9,23 @@ uses(Modules\Services\Tests\TestCase::class);
 uses()->group('module-services', 'repositories', 'mid_journey');
 
 beforeEach(function (): void {
+    $this->serviceEntity = createService(provider: ServiceProviderEnum::MID_JOURNEY);
+
     $this->serviceRepository = app()->make(MidJourneyRepository::class);
 });
 
-it('create new service:mid_journey [LONG]', function (): void {
-    $serviceLongRequest = createServiceLongRequest(provider: ServiceProviderEnum::MID_JOURNEY);
+it('find service:midJourney byToken', function (): void {
+    $serviceId = $this->serviceEntity->getKey();
 
-    $serviceEntity = $this->serviceRepository->createLong($serviceLongRequest);
+    $serviceByToken = $this->serviceRepository->findByToken($this->serviceEntity->token);
+
+    expect($serviceByToken->getKey())->toBe($serviceId, message: 'Service byToken is not found');
+});
+
+it('create new service:midJourney with data', function (): void {
+    $serviceLongRequest = createServiceWithDataRequest(provider: ServiceProviderEnum::MID_JOURNEY);
+
+    $serviceEntity = $this->serviceRepository->createWithSetting($serviceLongRequest);
 
     expect($serviceEntity)->toBeInstanceOf(Service::class)
         ->token->toBe($serviceLongRequest->token, message: 'Token is not the same')

@@ -4,17 +4,28 @@ declare(strict_types=1);
 
 namespace Modules\Services\ExtServices\AI\MidJourney\Repositories;
 
-use Modules\Services\Contracts\Data\CreateServiceLongRequestContract;
+use Modules\Services\Contracts\Data\Service\CreateServiceWithSettingRequestContract;
 use Modules\Services\Entities\Service;
-use Modules\Services\ExtServices\AI\MidJourney\Data\CreateMidJourneyLongRequest;
+use Modules\Services\Enums\Service\ServiceProviderEnum;
+use Modules\Services\Exceptions\Model\ServiceNotFound;
+use Modules\Services\ExtServices\AI\MidJourney\Data\CreateMidJourneyWithSettingRequest;
 use Modules\Services\Repositories\ServiceRepository;
 
 final readonly class MidJourneyRepository extends ServiceRepository
 {
-    public function createLong(array|CreateMidJourneyLongRequest|CreateServiceLongRequestContract $data): Service
+    public function findByToken(int|string $token): Service
     {
-        is_array($data) && $data = CreateMidJourneyLongRequest::from($data);
+        return Service::query()->where([
+            'provider' => ServiceProviderEnum::MID_JOURNEY,
+            'token' => $token,
+        ])->firstOr(static fn () => throw new ServiceNotFound());
+    }
 
-        return parent::createLong($data);
+    public function createWithSetting(
+        array|CreateMidJourneyWithSettingRequest|CreateServiceWithSettingRequestContract $request,
+    ): Service {
+        is_array($request) && $request = CreateMidJourneyWithSettingRequest::from($request);
+
+        return parent::createWithSetting($request);
     }
 }

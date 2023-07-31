@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Modules\Services\Contracts\Repository;
 
-use Modules\Services\Contracts\Data\CreateServiceLongRequestContract;
-use Modules\Services\Contracts\Data\CreateServiceRequestContract;
+use Modules\Services\Contracts\Data\Service\AddServiceLogRequestContract;
+use Modules\Services\Contracts\Data\Service\CreateServiceRequestContract;
+use Modules\Services\Contracts\Data\Service\CreateServiceWithSettingRequestContract;
 use Modules\Services\Entities\Service;
+use Modules\Services\Entities\ServiceLog;
 
 interface ServiceRepositoryContract
 {
@@ -14,9 +16,13 @@ interface ServiceRepositoryContract
 
     public function findById(string $serviceId): Service;
 
+    public function findByToken(int|string $token): Service;
+
     public function findByEntity(Service $service): Service;
 
-    public function create(array|CreateServiceRequestContract $data): Service;
+    public function create(array|CreateServiceRequestContract $request): Service;
 
-    public function createLong(array|CreateServiceLongRequestContract $data): Service;
+    public function createWithSetting(array|CreateServiceWithSettingRequestContract $request): Service;
+
+    public function addLog(Service $service, array|AddServiceLogRequestContract $request): ?ServiceLog;
 }

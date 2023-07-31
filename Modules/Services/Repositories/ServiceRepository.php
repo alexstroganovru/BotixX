@@ -6,24 +6,30 @@ namespace Modules\Services\Repositories;
 
 use App\Repositories\BaseRepository;
 use DB;
-use Modules\Services\Contracts\Data\CreateServiceLongRequestContract;
-use Modules\Services\Contracts\Data\CreateServiceRequestContract;
-use Modules\Services\Contracts\Repository\ServiceDataRepositoryContract;
+use Modules\Services\Contracts\Data\Service\AddServiceLogRequestContract;
+use Modules\Services\Contracts\Data\Service\CreateServiceRequestContract;
+use Modules\Services\Contracts\Data\Service\CreateServiceWithSettingRequestContract;
+use Modules\Services\Contracts\Repository\ServiceLogRepositoryContract;
 use Modules\Services\Contracts\Repository\ServiceRepositoryContract;
-use Modules\Services\Data\Service\CreateServiceDataRequest;
-use Modules\Services\Data\Service\CreateServiceLongRequest;
+use Modules\Services\Contracts\Repository\ServiceSettingRepositoryContract;
 use Modules\Services\Data\Service\CreateServiceRequest;
+use Modules\Services\Data\Service\CreateServiceSettingRequest;
+use Modules\Services\Data\Service\CreateServiceWithSettingRequest;
 use Modules\Services\Entities\Service;
-use Modules\Services\Exceptions\ServiceNotFound;
+use Modules\Services\Entities\ServiceLog;
+use Modules\Services\Exceptions\Model\ServiceNotCreated;
+use Modules\Services\Exceptions\Model\ServiceNotFound;
+use Throwable;
 
 readonly class ServiceRepository extends BaseRepository implements ServiceRepositoryContract
 {
     public function __construct(
-        public ServiceDataRepositoryContract $data,
+        public ServiceSettingRepositoryContract $setting,
+        public ServiceLogRepositoryContract $log,
     ) {
     }
 
-    public function findBy(string|Service $service): Service
+    public function findBy(int|string|Service $service): Service
     {
         if ($service instanceof Service) {
             return $this->findByEntity($service);
@@ -33,7 +39,7 @@ readonly class ServiceRepository extends BaseRepository implements ServiceReposi
             return $this->findById($service);
         }
 
-        throw new ServiceNotFound();
+        return $this->findByToken($service);
     }
 
     public function findById(string $serviceId): Service
@@ -41,30 +47,47 @@ readonly class ServiceRepository extends BaseRepository implements ServiceReposi
         return Service::query()->findOr($serviceId, static fn () => throw new ServiceNotFound());
     }
 
+    public function findByToken(int|string $token): Service
+    {
+        return Service::query()->where('token', $token)->firstOr(static fn () => throw new ServiceNotFound());
+    }
+
     public function findByEntity(Service $service): Service
     {
         return $service;
     }
 
-    public function create(array|CreateServiceRequest|CreateServiceRequestContract $data): Service
+    public function create(array|CreateServiceRequestContract $request): Service
     {
-        is_array($data) && $data = CreateServiceRequest::from($data);
+        is_array($request) && $request = CreateServiceRequest::from($request);
 
-        return Service::query()->create($data->toArray());
+        try {
+            return DB::transaction(static fn (): Service => Service::query()->create($request->toArray()));
+        } catch (Throwable $e) {
+            report($e);
+            throw new ServiceNotCreated();
+        }
     }
 
-    public function createLong(array|CreateServiceLongRequestContract $data): Service
+    public function createWithSetting(array|CreateServiceWithSettingRequestContract $request): Service
     {
-        is_array($data) && $data = CreateServiceLongRequest::from($data);
+        is_array($request) && $request = CreateServiceWithSettingRequest::from($request);
 
-        return DB::transaction(function () use ($data): Service {
-            $service = $this->create(CreateServiceRequest::from($data));
+        try {
+            return DB::transaction(function () use ($request): Service {
+                $service = $this->create(CreateServiceRequest::from($request));
 
-            $serviceData = CreateServiceDataRequest::from(['data' => $data->data]);
+                $this->setting->create($service, CreateServiceSettingRequest::from($request));
 
-            $this->data->create($service, $serviceData);
+                return $service;
+            });
+        } catch (Throwable) {
+            throw new ServiceNotCreated();
+        }
+    }
 
-            return $service;
-        });
+    public function addLog(Service $service, array|AddServiceLogRequestContract $request): ?ServiceLog
+    {
+        return $this->log->add($service, $request);
     }
 }

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Modules\Services\ExtServices\Messages\Telegram\Data\Message\Reply;
 
+use App\Data\BaseData;
 use Modules\Services\ExtServices\Messages\Telegram\Contract\Data\ReplyByMessageRequestContract;
-use Spatie\LaravelData\Data;
 use Telegram\Bot\FileUpload\InputFile;
 
-final class ReplyVoiceRequest extends Data implements ReplyByMessageRequestContract
+final class ReplyVoiceRequest extends BaseData implements ReplyByMessageRequestContract
 {
     public function __construct(
         public readonly string|InputFile $voice,

@@ -5,7 +5,7 @@ namespace Modules\Services\Database\factories;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 use Modules\Services\Entities\Service;
-use Modules\Services\Enums\ServiceProviderEnum;
+use Modules\Services\Enums\Service\ServiceProviderEnum;
 
 final class ServiceFactory extends Factory
 {
