@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\User\Contracts\Service;
 
-use Modules\User\Entities\User;
+use Modules\User\Entities\User\User;
 
 interface UserFactoryContract
 {

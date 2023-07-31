@@ -7,7 +7,7 @@ namespace Modules\User\Services\User;
 use Modules\User\Contracts\Repository\UserRepositoryContract;
 use Modules\User\Contracts\Service\UserFactoryContract;
 use Modules\User\Contracts\Service\UserServiceContract;
-use Modules\User\Entities\User;
+use Modules\User\Entities\User\User;
 
 final class UserFactory implements UserFactoryContract
 {

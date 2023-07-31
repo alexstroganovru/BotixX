@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace Modules\User\Providers;
 
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
+use Modules\User\Contracts\Repository\UserDataRepositoryContract;
 use Modules\User\Contracts\Repository\UserRepositoryContract;
 use Modules\User\Contracts\Service\UserServiceContract;
+use Modules\User\Repositories\UserDataRepository;
 use Modules\User\Repositories\UserRepository;
 use Modules\User\Services\User\UserService;
 
@@ -21,6 +23,7 @@ final class BindServiceProvider extends ServiceProvider
 
     private function repositories(): void
     {
+        $this->app->bind(UserDataRepositoryContract::class, UserDataRepository::class);
         $this->app->bind(UserRepositoryContract::class, UserRepository::class);
     }
 
