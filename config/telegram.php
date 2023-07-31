@@ -30,9 +30,9 @@ return [
     |                       Acme\Project\Commands\BotFather\ByeCommand::class,
     |             ]
     */
-    'bots' => BotRepository::getAllBotConfigByArray(),
+    'bots' => [],
 
-    'default' => BotRepository::getDefaultBot()->getSlug(),
+    'default' => '',
 
     /*
     |--------------------------------------------------------------------------
