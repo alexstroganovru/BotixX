@@ -21,7 +21,7 @@ readonly class BotParticipantRepository extends BaseRepository implements BotPar
     public function attach(Bot $bot, User $user): void
     {
         try {
-            DB::transaction(static fn () => $bot->participantList()->attach($user));
+            DB::transaction(static fn () => $bot->participantList()->attach($user, ['created_at' => now()]));
         } catch (Throwable $e) {
             report($e);
         }
