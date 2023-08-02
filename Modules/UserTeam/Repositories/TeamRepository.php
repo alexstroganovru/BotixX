@@ -28,8 +28,11 @@ final readonly class TeamRepository extends BaseRepository implements HasTelegra
 {
     use HasProviders;
 
-    public function __construct(public TeamParticipantRepositoryContract $participant, public TeamDataRepositoryContract $data, public TeamLogRepositoryContract $log)
-    {
+    public function __construct(
+        public TeamParticipantRepositoryContract $participant,
+        public TeamDataRepositoryContract $data,
+        public TeamLogRepositoryContract $log,
+    ) {
     }
 
     public function findBy(int|string|Team $team): Team

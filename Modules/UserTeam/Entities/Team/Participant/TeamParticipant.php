@@ -17,7 +17,7 @@ class TeamParticipant extends BaseModel
     use Roles;
     use StatusesParticipant;
 
-    protected $fillable = ['team_id', 'user_id', 'role'];
+    protected $fillable = ['user_id', 'role'];
 
     protected $guarded = ['uuid', 'team_id', 'user_id'];
 

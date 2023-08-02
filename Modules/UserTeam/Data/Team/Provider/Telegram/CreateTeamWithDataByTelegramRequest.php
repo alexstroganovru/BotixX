@@ -11,6 +11,7 @@ use Modules\UserTeam\Contracts\Data\Team\TeamConfigDataContract;
 use Modules\UserTeam\Enums\Team\Participant\TeamParticipantRoleEnum;
 use Modules\UserTeam\Enums\Team\TeamProviderEnum;
 use Modules\UserTeam\Enums\Team\TeamTypeEnum;
+use Telegram\Bot\Objects\Chat as TelegramChat;
 
 final class CreateTeamWithDataByTelegramRequest extends BaseData implements CreateTeamWithDataRequestContract
 {
@@ -27,5 +28,16 @@ final class CreateTeamWithDataByTelegramRequest extends BaseData implements Crea
     ) {
         $this->provider = TeamProviderEnum::TELEGRAM_BOT;
         $this->default_role = TeamParticipantRoleEnum::USER;
+    }
+
+    public static function fromTelegramChat(TelegramChat $chat, LanguageEnum $language = null): self
+    {
+        return new self(
+            provider_id: (string) $chat->id,
+            title: $chat->title ?? $chat->username ? '@'.$chat->username :
+                implode(' ', array_filter([$chat->firstName, $chat->lastName])),
+            type: TeamTypeEnum::fromTelegramChatType($chat->type),
+            language: $language,
+        );
     }
 }
