@@ -18,7 +18,7 @@ final readonly class TeamParticipantRepository extends BaseRepository implements
     public function addNew(Team $team, User $user): TeamParticipant
     {
         try {
-            $request = ['user_id' => $user->id, 'role' => $team->data->default_role];
+            $request = ['user_id' => $user->getKey(), 'role' => $team->data->default_role];
 
             return DB::transaction(static fn (): TeamParticipant => $team->participant()->create($request));
         } catch (Throwable $e) {
