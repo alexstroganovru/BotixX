@@ -6,5 +6,4 @@ namespace Modules\Bot\Contracts\Service;
 
 interface BotCommandHandlerContract
 {
-    public function init(): void;
 }

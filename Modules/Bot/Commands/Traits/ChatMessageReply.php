@@ -16,8 +16,10 @@ use Telegram\Bot\Objects\Message as MessageObject;
 
 trait ChatMessageReply
 {
-    public function replyMessage(ReplyMessageRequest $data): MessageObject
+    public function replyMessage(string|ReplyMessageRequest $data): MessageObject
     {
+        is_string($data) && $data = new ReplyMessageRequest(text: $data);
+
         return $this->replyWithMessage($data->toArray());
     }
 

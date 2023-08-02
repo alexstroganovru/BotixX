@@ -9,6 +9,7 @@ use App\Models\BaseModel;
 use App\Models\Traits\HasAlias;
 use App\Models\Traits\HasUser;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -18,6 +19,7 @@ use Modules\Bot\Database\factories\BotFactory;
 use Modules\Bot\Entities\Traits\Statuses;
 use Modules\Bot\Entities\Traits\Types;
 use Modules\Bot\Enums\Bot\BotProviderEnum;
+use Modules\User\Entities\User\User;
 use Str;
 
 class Bot extends BaseModel implements HasLog
@@ -63,6 +65,16 @@ class Bot extends BaseModel implements HasLog
     public function log(): HasOne
     {
         return $this->logList()->one();
+    }
+
+    public function participantList(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            User::class,
+            'bot_participants',
+            'bot_id',
+            'user_id',
+        );
     }
 
     public function getConfigAttribute(): ?BotConfigContract

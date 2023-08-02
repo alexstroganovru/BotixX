@@ -68,6 +68,18 @@ return new class extends Migration
             $table->timestamp('created_at')->useCurrent();
         });
 
+        Schema::create('bot_participants', static function (Blueprint $table): void {
+            $table->foreignIdFor(Bot::class, 'bot_id')
+                ->constrained('bots', 'uuid')
+                ->cascadeOnDelete();
+
+            $table->foreignIdFor(User::class, 'user_id')->nullable()
+                ->constrained('users', 'uuid')
+                ->nullOnDelete();
+
+            $table->timestamp('created_at')->useCurrent();
+        });
+
         Schema::create('bot_logs', static function (Blueprint $table): void {
             $table->uuid();
 
@@ -90,6 +102,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('bot_logs');
+        Schema::dropIfExists('bot_participants');
         Schema::dropIfExists('bot_statuses');
         Schema::dropIfExists('bot_data');
         Schema::dropIfExists('bots');

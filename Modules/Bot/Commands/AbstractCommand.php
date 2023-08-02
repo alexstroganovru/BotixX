@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Commands;
 
-use App\Enums\LanguageEnum;
 use Modules\Bot\Commands\Traits\ChatActions;
 use Modules\Bot\Commands\Traits\ChatMessage;
 use Modules\Bot\Commands\Traits\ChatMessageReply;
@@ -15,10 +14,8 @@ use Modules\Bot\Contracts\Service\BotContract;
 use Modules\Bot\Repositories\BotRepository;
 use Modules\Bot\Services\BotManager;
 use Modules\Services\ExtServices\Messages\Telegram\Data\Message\Reply\ReplyMessageRequest;
-use Modules\User\Data\User\Provider\Telegram\CreateUserByTelegramRequest;
-use Modules\UserTeam\Data\Team\Provider\Telegram\CreateTeamByTelegramRequest;
-use Modules\UserTeam\Enums\Team\TeamTypeEnum;
 use Telegram\Bot\Commands\Command;
+use Throwable;
 
 abstract class AbstractCommand extends Command implements CommandContract
 {
@@ -31,59 +28,19 @@ abstract class AbstractCommand extends Command implements CommandContract
 
     protected BotCommandHandlerContract $botCommandHandler;
 
+    private bool $run = true;
+
     public function handle(): void
     {
-        $user = $this->getUpdate()->getMessage()->from;
+        $this->log();
 
-        $chat = $this->getUpdate()->getChat();
+        $this->initHandler();
 
-        $language = LanguageEnum::fromSlug($user->languageCode);
-
-        $userRequest = CreateUserByTelegramRequest::from([
-            'telegram_id' => $user->id,
-            'username' => $user->username,
-            'name' => $user->firstName,
-            'lastname' => $user->lastName,
-            'language' => $language,
-        ]);
-
-        $teamRequest = CreateTeamByTelegramRequest::from([
-            'provider_id' => $chat->id,
-            'type' => TeamTypeEnum::fromTelegramChatType($chat->type),
-            'title' => $chat->title ?? $chat->username ??
-                    implode(' ', array_filter([$chat->firstName, $chat->lastName])),
-            'language' => $language,
-        ]);
-
-        $this->replyMessage(
-            ReplyMessageRequest::from([
-                'text' => 'All messages: \r\n '.json_encode($this->getUpdate()->getMessage()->toArray()),
-            ]),
-        );
-        $this->replyMessage(ReplyMessageRequest::from(['text' => 'Type: '.$this->getUpdate()->objectType()]));
-        $this->replyMessage(
-            ReplyMessageRequest::from(['text' => 'User: \r\n '.json_encode($userRequest->toArray())]),
-        );
-        $this->replyMessage(
-            ReplyMessageRequest::from(['text' => 'UserData: \r\n '.json_encode($user->toArray())]),
-        );
-        $this->replyMessage(
-            ReplyMessageRequest::from(['text' => 'Chat: \r\n '.json_encode($teamRequest->toArray())]),
-        );
-        $this->replyMessage(
-            ReplyMessageRequest::from(['text' => 'ChatData: \r\n '.json_encode($chat->toArray())]),
-        );
-
-        $this->run();
-    }
-
-    public function init(): void
-    {
-        ! $this->botService && $this->botService = $this->getBotService();
-
-        $this->botCommandHandler = $this->botService->commandHandler(data: $this->getUpdate());
-
-        $this->botCommandHandler->init();
+        try {
+            $this->run && $this->run();
+        } catch (Throwable $e) {
+            $this->defaultErrorHandle($e);
+        }
     }
 
     private function getBotService(): BotContract
@@ -93,5 +50,58 @@ abstract class AbstractCommand extends Command implements CommandContract
         $bot = (new BotRepository())->findByToken($token);
 
         return BotManager::bot($bot);
+    }
+
+    private function initHandler(): self
+    {
+        ! $this->botService && $this->botService = $this->getBotService();
+
+        try {
+            $this->botCommandHandler = $this->botService->commandHandler(data: $this->getUpdate());
+        } catch (Throwable $e) {
+            $this->handleError($e);
+        }
+
+        return $this;
+    }
+
+    private function log(): void
+    {
+        $chat = $this->getUpdate()->getChat();
+        $message = $this->getUpdate()->getMessage();
+        $user = $message->from;
+
+        // $message->message_thread_id; // TODO: Add thread_id to reply message
+
+        $this->replyMessage(ReplyMessageRequest::from(['text' => 'Type: '.$this->getUpdate()->objectType()]));
+        $this->replyMessage(ReplyMessageRequest::from(['text' => 'Chat: '.json_encode($chat->toArray())]));
+        $this->replyMessage(ReplyMessageRequest::from(['text' => 'Sender: '.json_encode($user->toArray())]));
+        $this->replyMessage(ReplyMessageRequest::from(['text' => 'Message: '.json_encode($message->toArray())]));
+    }
+
+    private function handleError(Throwable $throwable): void
+    {
+        $this->run = false;
+
+        match (class_basename($throwable)) {
+            'TeamIsProcessing' => $this->replyMessage('Chat is processing'),
+            'TeamSuspended' => $this->replyMessage('Chat is suspended'),
+            'TeamStopped' => $this->replyMessage('Chat is stopped'),
+            'TeamHasProblem' => $this->replyMessage('Chat has problem'),
+            'TeamBlocked' => $this->replyMessage('Chat is blocked'),
+            'TeamClosed' => $this->replyMessage('Chat is closed'),
+
+            'TeamParticipantMuted' => $this->replyMessage('You can\'t write messages'),
+            'TeamParticipantDemoted' => $this->replyMessage('You are demoted'),
+            'TeamParticipantBanned' => $this->replyMessage('You are blocked'),
+
+            default => $this->defaultErrorHandle($throwable)
+        };
+    }
+
+    private function defaultErrorHandle(Throwable $throwable): void
+    {
+        report($throwable);
+        $this->replyMessage('An unexpected error occurred. I\'m already learning how to fix it :)');
     }
 }

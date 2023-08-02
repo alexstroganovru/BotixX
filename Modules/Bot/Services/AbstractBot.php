@@ -25,12 +25,12 @@ abstract class AbstractBot
 
     public function commandHandler(Update $data): BotCommandHandlerContract
     {
-        return new BotCommandHandler($this->client, $this->repository, $data);
+        return new BotCommandHandler($this->bot, $this->client, $this->repository, $data);
     }
 
     public function webhook(): BotWebhookContract
     {
-        return new BotWebhook($this->client);
+        return new BotWebhook($this->bot, $this->client, $this->repository);
     }
 
     private function makeClient(): TelegramClient

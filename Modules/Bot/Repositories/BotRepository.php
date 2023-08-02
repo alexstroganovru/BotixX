@@ -17,6 +17,7 @@ use Modules\Bot\Contracts\Data\Bot\CreateBotRequestContract;
 use Modules\Bot\Contracts\Data\Bot\CreateBotWithDataRequestContract;
 use Modules\Bot\Contracts\Repository\BotDataRepositoryContract;
 use Modules\Bot\Contracts\Repository\BotLogRepositoryContract;
+use Modules\Bot\Contracts\Repository\BotParticipantRepositoryContract;
 use Modules\Bot\Contracts\Repository\BotRepositoryContract;
 use Modules\Bot\Contracts\Service\BotConfigContract;
 use Modules\Bot\Data\Model\Bot\CreateBotDataRequest;
@@ -26,12 +27,12 @@ use Modules\Bot\Entities\Bot\Bot;
 use Modules\Bot\Entities\Bot\BotLog;
 use Modules\Bot\Exceptions\Model\Bot\BotNotCreated;
 use Modules\Bot\Exceptions\Model\Bot\BotNotFound;
-use Modules\UserTeam\Exceptions\Model\Team\TeamNotCreated;
 use Throwable;
 
 readonly class BotRepository extends BaseRepository implements BotRepositoryContract
 {
     public function __construct(
+        public BotParticipantRepositoryContract $participant,
         public BotDataRepositoryContract $data,
         public BotLogRepositoryContract $log,
     ) {
@@ -145,7 +146,7 @@ readonly class BotRepository extends BaseRepository implements BotRepositoryCont
                 return $bot;
             });
         } catch (Throwable) {
-            throw new TeamNotCreated();
+            throw new BotNotCreated();
         }
     }
 
