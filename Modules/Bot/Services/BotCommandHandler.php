@@ -90,7 +90,7 @@ final class BotCommandHandler implements BotCommandHandlerContract
         $chat = $this->commandData->getChat();
 
         try {
-            return $this->repository->team->findByTelegramId($chat->id);
+            return $this->repository->team->findByTelegram($chat->id);
         } catch (TeamNotFound) {
             $request = CreateTeamWithDataByTelegramRequest::fromTelegramChat($chat, language: $this->language);
             return $this->repository->team->createWithDataByTelegram($request);
