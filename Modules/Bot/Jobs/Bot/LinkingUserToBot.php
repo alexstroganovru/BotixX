@@ -11,7 +11,7 @@ use Modules\Bot\Contracts\Repository\BotParticipantRepositoryContract;
 use Modules\Bot\Entities\Bot\Bot;
 use Modules\User\Entities\User\User;
 
-final readonly class LinkingUserToBot implements ShouldQueue
+final class LinkingUserToBot implements ShouldQueue
 {
     use Dispatchable;
     use InteractsWithQueue;
