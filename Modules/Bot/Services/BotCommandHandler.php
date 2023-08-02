@@ -75,7 +75,7 @@ final class BotCommandHandler implements BotCommandHandlerContract
         } catch (UserNotFound) {
             $request = CreateUserWithDataByTelegramRequest::fromTelegramUser($user);
 
-            $userEntity = $this->repository->user->createByTelegram($request);
+            $userEntity = $this->repository->user->createWithDataByTelegram($request);
         }
 
         ! $this->repository->bot->participant->exists($this->bot, $userEntity) &&
