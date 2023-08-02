@@ -10,7 +10,7 @@ use Modules\User\Contracts\Data\User\CreateUserRequestContract;
 final class CreateUserByTelegramRequest extends BaseData implements CreateUserRequestContract
 {
     public function __construct(
-        public readonly string $telegram_id,
+        public readonly int $telegram_id,
     ) {
     }
 }
