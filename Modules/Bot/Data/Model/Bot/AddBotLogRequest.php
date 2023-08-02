@@ -12,7 +12,7 @@ final class AddBotLogRequest extends BaseData implements AddBotLogRequestContrac
 {
     public function __construct(
         public readonly ?BotLogTypeEnum $type,
-        public readonly array $date = [],
+        public readonly array $data = [],
     ) {
     }
 }

@@ -77,7 +77,7 @@ function makeTaskWithData(): array
 function makeTaskLog(): array
 {
     return TaskLog::factory()->make([
-        'date' => [
+        'data' => [
             'endpoint' => fake()->url,
             'request' => fake()->words(random_int(1, 10)),
             'response' => fake()->words(random_int(1, 10)),

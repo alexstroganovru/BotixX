@@ -12,7 +12,7 @@ final class AddTeamLogRequest extends BaseData implements AddTeamLogRequestContr
 {
     public function __construct(
         public readonly ?TeamLogTypeEnum $type,
-        public readonly array $date = [],
+        public readonly array $data = [],
     ) {
     }
 }

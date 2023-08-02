@@ -12,7 +12,7 @@ final class AddTaskLogRequest extends BaseData implements AddTaskLogRequestContr
 {
     public function __construct(
         public readonly ?TaskLogTypeEnum $type,
-        public readonly array $date = [],
+        public readonly array $data = [],
     ) {
     }
 }

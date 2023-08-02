@@ -12,7 +12,7 @@ final class AddServiceLogRequest extends BaseData implements AddServiceLogReques
 {
     public function __construct(
         public readonly ?ServiceLogTypeEnum $type,
-        public readonly array $date = [],
+        public readonly array $data = [],
     ) {
     }
 }
