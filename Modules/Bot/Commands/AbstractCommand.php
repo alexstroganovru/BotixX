@@ -9,9 +9,9 @@ use Modules\Bot\Commands\Traits\ChatMessage;
 use Modules\Bot\Commands\Traits\ChatMessageReply;
 use Modules\Bot\Commands\Traits\Keyboard;
 use Modules\Bot\Contracts\Command\CommandContract;
+use Modules\Bot\Contracts\Repository\BotRepositoryContract;
 use Modules\Bot\Contracts\Service\BotCommandHandlerContract;
 use Modules\Bot\Contracts\Service\BotContract;
-use Modules\Bot\Repositories\BotRepository;
 use Modules\Bot\Services\BotManager;
 use Modules\Services\ExtServices\Messages\Telegram\Data\Message\Reply\ReplyMessageRequest;
 use Telegram\Bot\Commands\Command;
@@ -24,9 +24,9 @@ abstract class AbstractCommand extends Command implements CommandContract
     use ChatMessageReply;
     use Keyboard;
 
-    protected BotContract $botService;
+    private BotContract $botService;
 
-    protected BotCommandHandlerContract $botCommandHandler;
+    private BotCommandHandlerContract $botCommandHandler;
 
     private bool $run = true;
 
@@ -34,9 +34,9 @@ abstract class AbstractCommand extends Command implements CommandContract
     {
         $this->log();
 
-        $this->initHandler();
-
         try {
+            $this->initHandler();
+
             $this->run && $this->run();
         } catch (Throwable $e) {
             $this->defaultErrorHandle($e);
@@ -47,17 +47,16 @@ abstract class AbstractCommand extends Command implements CommandContract
     {
         $token = $this->getTelegram()->getAccessToken();
 
-        $bot = (new BotRepository())->findByToken($token);
+        $botRepository = app()->make(BotRepositoryContract::class); // TODO: I'm not sure if this is normal :)
+        $bot = $botRepository->findByToken($token);
 
         return BotManager::bot($bot);
     }
 
     private function initHandler(): self
     {
-        ! $this->botService && $this->botService = $this->getBotService();
-
         try {
-            $this->botCommandHandler = $this->botService->commandHandler(data: $this->getUpdate());
+            $this->botCommandHandler = $this->getBotService()->commandHandler(data: $this->getUpdate());
         } catch (Throwable $e) {
             $this->handleError($e);
         }

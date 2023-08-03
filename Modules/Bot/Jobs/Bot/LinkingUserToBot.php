@@ -18,9 +18,15 @@ final class LinkingUserToBot implements ShouldQueue
     use Queueable;
     use SerializesModels;
 
-    public function handle(BotParticipantRepositoryContract $repository, Bot $bot, User $user): void
+    public function __construct(
+        private readonly Bot $bot,
+        private readonly User $user,
+    ) {
+    }
+
+    public function handle(BotParticipantRepositoryContract $repository): void
     {
-        ! $repository->exists($bot, $user) &&
-        $repository->attach($bot, $user);
+        ! $repository->exists($this->bot, $this->user) &&
+        $repository->attach($this->bot, $this->user);
     }
 }

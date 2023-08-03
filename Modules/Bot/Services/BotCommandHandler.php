@@ -53,14 +53,15 @@ final class BotCommandHandler implements BotCommandHandlerContract
 
     public function init(): void
     {
-        $this->initTeam(
-            $this->findOrCreateUser(),
-            $this->findOrCreateTeam(),
-        );
+        $user = $this->findOrCreateUser();
+
+        $this->initTeam($user, $this->findOrCreateTeam());
 
         $this->setLanguage(language: $this->team?->data?->language ?? $this->language);
 
         $this->checkAccess();
+
+        auth()->login($user);
     }
 
     private function findOrCreateUser(): User
@@ -78,7 +79,6 @@ final class BotCommandHandler implements BotCommandHandlerContract
             $userEntity = $this->repository->user->createWithDataByTelegram($request);
         }
 
-        ! $this->repository->bot->participant->exists($this->bot, $userEntity) &&
         LinkingUserToBot::dispatch($this->bot, $userEntity);
 
         return $userEntity;
