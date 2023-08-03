@@ -8,7 +8,7 @@ use Modules\User\Entities\User\User;
 final class LinkingUserToBot extends AbstractBotJob
 {
     public function __construct(
-        private readonly Bot $bot,
+        private Bot $bot,
         private readonly User $user,
     ) {
     }
