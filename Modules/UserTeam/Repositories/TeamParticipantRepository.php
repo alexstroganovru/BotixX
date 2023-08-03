@@ -22,7 +22,7 @@ final readonly class TeamParticipantRepository extends BaseRepository implements
         try {
             $request = [
                 'user_id' => $user->getKey(),
-                'role' => $team->type === TeamTypeEnum::P2P ?
+                'role' => $team->data->type === TeamTypeEnum::P2P ?
                     TeamParticipantRoleEnum::OWNER : $team->data->default_role,
             ];
 
