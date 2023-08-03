@@ -8,6 +8,8 @@ use Telegram\Bot\Objects\Update;
 
 interface BotContract
 {
+    public function processHandler(): BotProcessHandlerContract;
+
     public function commandHandler(Update $data): BotCommandHandlerContract;
 
     public function webhook(): BotWebhookContract;

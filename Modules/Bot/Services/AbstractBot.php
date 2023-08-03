@@ -6,6 +6,7 @@ namespace Modules\Bot\Services;
 
 use Modules\Bot\Contracts\Repository\BaseBotRepositoryContract;
 use Modules\Bot\Contracts\Service\BotCommandHandlerContract;
+use Modules\Bot\Contracts\Service\BotProcessHandlerContract;
 use Modules\Bot\Contracts\Service\BotWebhookContract;
 use Modules\Bot\Entities\Bot\Bot;
 use Telegram\Bot\Api as TelegramClient;
@@ -21,6 +22,11 @@ abstract class AbstractBot
         private readonly BaseBotRepositoryContract $repository,
     ) {
         $this->client = $this->makeClient();
+    }
+
+    public function processHandler(): BotProcessHandlerContract
+    {
+        return new BotProcessHandler($this->bot, $this->client, $this->repository);
     }
 
     public function commandHandler(Update $data): BotCommandHandlerContract

@@ -21,7 +21,10 @@ use Modules\Bot\Exceptions\Service\Bot\TeamParticipant\TeamParticipantMuted;
 use Modules\Bot\Exceptions\Service\Bot\TeamParticipant\TeamParticipantRemoved;
 use Modules\Bot\Exceptions\Service\Bot\TeamParticipant\TeamParticipantStatusNotInit;
 use Modules\Bot\Jobs\Bot\LinkingUserToBot;
+use Modules\Bot\Jobs\Bot\ProcessingTeam;
+use Modules\Bot\Jobs\Bot\ProcessingTeamParticipants;
 use Modules\Bot\Services\Traits\HasLanguage;
+use Modules\Bot\Services\Traits\HasUser;
 use Modules\User\Data\User\Provider\Telegram\CreateUserWithDataByTelegramRequest;
 use Modules\User\Entities\User\User;
 use Modules\User\Exceptions\Model\User\UserNotFound;
@@ -39,6 +42,7 @@ use Telegram\Bot\Objects\User as TelegramUser;
 final class BotCommandHandler implements BotCommandHandlerContract
 {
     use HasLanguage;
+    use HasUser;
 
     private Team $team;
 
@@ -48,20 +52,15 @@ final class BotCommandHandler implements BotCommandHandlerContract
         private readonly BaseBotRepositoryContract $repository,
         private readonly Update $commandData,
     ) {
-        $this->init();
-    }
-
-    public function init(): void
-    {
         $user = $this->findOrCreateUser();
+
+        $this->setUser($user);
 
         $this->initTeam($user, $this->findOrCreateTeam());
 
         $this->setLanguage(language: $this->team?->data?->language ?? $this->language);
 
         $this->checkAccess();
-
-        auth()->login($user);
     }
 
     private function findOrCreateUser(): User
@@ -93,7 +92,14 @@ final class BotCommandHandler implements BotCommandHandlerContract
             return $this->repository->team->findByTelegram($chat->id);
         } catch (TeamNotFound) {
             $request = CreateTeamWithDataByTelegramRequest::fromTelegramChat($chat, language: $this->language);
-            return $this->repository->team->createWithDataByTelegram($request);
+
+            $teamEntity = $this->repository->team->createWithDataByTelegram($request);
+
+            ProcessingTeam::dispatch($this->bot, $teamEntity);
+
+            ProcessingTeamParticipants::dispatch($this->bot, $teamEntity);
+
+            return $teamEntity;
         }
     }
 
