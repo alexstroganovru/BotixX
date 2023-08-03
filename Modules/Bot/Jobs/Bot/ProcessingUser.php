@@ -8,8 +8,8 @@ use Modules\User\Entities\User\User;
 final class ProcessingUser extends AbstractBotJob
 {
     public function __construct(
-        private Bot $bot,
-        private readonly User $user,
+        public readonly Bot $bot,
+        public readonly User $user,
     ) {
     }
 

@@ -12,7 +12,7 @@ use Modules\Bot\Services\BotManager;
 
 abstract class AbstractBotJob extends AbstractJob
 {
-    private Bot $bot;
+    public readonly Bot $bot;
 
     protected function getBotService(): BotContract
     {

@@ -8,8 +8,8 @@ use Modules\UserTeam\Entities\Team\Team;
 final class ProcessingTeam extends AbstractBotJob
 {
     public function __construct(
-        private Bot $bot,
-        private readonly Team $team,
+        public readonly Bot $bot,
+        public readonly Team $team,
     ) {
     }
 

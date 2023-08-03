@@ -22,8 +22,8 @@ final class BotProcessHandler implements BotProcessHandlerContract
 
     public function linkingUserToBot(User $user): void
     {
-        ! $this->repository->user->exists($this->bot, $user) &&
-        $this->repository->user->attach($this->bot, $user);
+        ! $this->repository->team->participant->exists($this->bot, $user) &&
+        $this->repository->team->participant->attach($this->bot, $user);
     }
 
     public function processingUser(User $user): void
