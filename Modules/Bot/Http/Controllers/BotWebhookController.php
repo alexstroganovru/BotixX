@@ -41,6 +41,16 @@ final class BotWebhookController extends Controller
         }
     }
 
+    public function infoWebhook(string $token): array
+    {
+        try {
+            return $this->getBotWebhookByToken($token)->info()->toArray();
+        } catch (Throwable $e) {
+            report($e);
+            abort(404);
+        }
+    }
+
     private function getBotWebhookByToken(string $token): BotWebhookContract
     {
         $bot = $this->repository->findByToken($token);
