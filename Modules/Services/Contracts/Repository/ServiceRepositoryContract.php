@@ -12,6 +12,20 @@ use Modules\Services\Entities\ServiceLog;
 
 interface ServiceRepositoryContract
 {
+    public function setting(): ServiceSettingRepositoryContract;
+
+    public function log(): ServiceLogRepositoryContract;
+
+    // ---
+
+    public function existsBy(int|string|Service $service): bool;
+
+    public function existsById(string $serviceId): bool;
+
+    public function existsByToken(int|string $token): bool;
+
+    public function existsByEntity(Service $service): bool;
+
     public function findBy(string|Service $service): Service;
 
     public function findById(string $serviceId): Service;

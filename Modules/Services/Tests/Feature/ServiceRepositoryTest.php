@@ -8,6 +8,7 @@ use Modules\Services\Entities\Service;
 use Modules\Services\Entities\ServiceLog;
 use Modules\Services\Entities\ServiceSetting;
 use Modules\Services\Enums\Service\ServiceProviderEnum;
+use Modules\Services\Enums\Service\ServiceStatusEnum;
 
 uses(Modules\Services\Tests\TestCase::class);
 
@@ -17,6 +18,16 @@ beforeEach(function (): void {
     $this->serviceEntity = createService();
 
     $this->serviceRepository = app()->make(ServiceRepositoryContract::class);
+});
+
+it('exists service byId/byEntity/byToken', function (): void {
+    $existsById = $this->serviceRepository->existsById($this->serviceEntity->getKey());
+    $existsByEntity = $this->serviceRepository->existsByEntity($this->serviceEntity);
+    $existsByToken = $this->serviceRepository->existsByToken($this->serviceEntity->token);
+
+    expect($existsById)->toBe(true, message: 'Service byId is not exists')
+        ->and($existsByEntity)->toBe(true, message: 'Service byEntity is not exists')
+        ->and($existsByToken)->toBe(true, message: 'Service byToken is not exists');
 });
 
 it('find service byId/byEntity/byToken', function (): void {
@@ -42,7 +53,7 @@ it('create new service', function (): void {
 });
 
 it('create new service with data', function (): void {
-    $serviceLongRequest = createServiceWithDataRequest();
+    $serviceLongRequest = createServiceWithSettingRequest();
 
     $serviceEntity = $this->serviceRepository->createWithSetting($serviceLongRequest);
 
@@ -59,6 +70,34 @@ it('add a new log to a service', function (): void {
     expect($serviceLogEntity)->toBeInstanceOf(ServiceLog::class);
 });
 
+it('successfully change all service statuses', function (): void {
+    $service = createService();
+
+    $this->serviceRepository->changeStatusToQueue($service);
+    expect($service->status)->toBe(ServiceStatusEnum::QUEUE);
+
+    $this->serviceRepository->changeStatusToProcessing($service);
+    expect($service->status)->toBe(ServiceStatusEnum::PROCESSING);
+
+    $this->serviceRepository->changeStatusToActive($service);
+    expect($service->status)->toBe(ServiceStatusEnum::ACTIVE);
+
+    $this->serviceRepository->changeStatusToPaused($service);
+    expect($service->status)->toBe(ServiceStatusEnum::PAUSED);
+
+    $this->serviceRepository->changeStatusToStopped($service);
+    expect($service->status)->toBe(ServiceStatusEnum::STOPPED);
+
+    $this->serviceRepository->changeStatusToFailed($service);
+    expect($service->status)->toBe(ServiceStatusEnum::FAILED);
+
+    $this->serviceRepository->changeStatusToBlocked($service);
+    expect($service->status)->toBe(ServiceStatusEnum::BLOCKED);
+
+    $this->serviceRepository->changeStatusToClosed($service);
+    expect($service->status)->toBe(ServiceStatusEnum::CLOSED);
+});
+
 function createService(ServiceProviderEnum $provider = null): Service
 {
     return Service::factory()->create(makeService($provider));
@@ -69,14 +108,14 @@ function makeService(ServiceProviderEnum $provider = null): array
     return Service::factory()->make(array_filter(['provider' => $provider]))->toArray();
 }
 
-function makeServiceData(): array
+function makeServiceSetting(): array
 {
     return ServiceSetting::factory()->make()->toArray();
 }
 
-function makeServiceWithData(ServiceProviderEnum $provider = null): array
+function makeServiceWithSetting(ServiceProviderEnum $provider = null): array
 {
-    return array_merge(makeService(provider: $provider), makeServiceData());
+    return array_merge(makeService(provider: $provider), makeServiceSetting());
 }
 
 function makeServiceLog(): array
@@ -89,9 +128,9 @@ function createServiceRequest(ServiceProviderEnum $provider = null): CreateServi
     return CreateServiceRequest::from(makeService(provider: $provider));
 }
 
-function createServiceWithDataRequest(ServiceProviderEnum $provider = null): CreateServiceWithSettingRequest
+function createServiceWithSettingRequest(ServiceProviderEnum $provider = null): CreateServiceWithSettingRequest
 {
-    return CreateServiceWithSettingRequest::from(makeServiceWithData($provider));
+    return CreateServiceWithSettingRequest::from(makeServiceWithSetting($provider));
 }
 
 function addServiceLogRequest(): AddServiceLogRequest

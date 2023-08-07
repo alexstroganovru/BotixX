@@ -13,6 +13,14 @@ use Modules\Services\Repositories\ServiceRepository;
 
 final readonly class MidJourneyRepository extends ServiceRepository
 {
+    public function existsByToken(int|string $token): bool
+    {
+        return Service::query()->where([
+            'provider' => ServiceProviderEnum::MID_JOURNEY,
+            'token' => $token,
+        ])->exists();
+    }
+
     public function findByToken(int|string $token): Service
     {
         return Service::query()->where([

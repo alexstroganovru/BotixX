@@ -23,7 +23,7 @@ it('find service:midJourney byToken', function (): void {
 });
 
 it('create new service:midJourney with data', function (): void {
-    $serviceLongRequest = createServiceWithDataRequest(provider: ServiceProviderEnum::MID_JOURNEY);
+    $serviceLongRequest = createServiceWithSettingRequest(provider: ServiceProviderEnum::MID_JOURNEY);
 
     $serviceEntity = $this->serviceRepository->createWithSetting($serviceLongRequest);
 

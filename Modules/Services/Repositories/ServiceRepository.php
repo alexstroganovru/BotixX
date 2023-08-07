@@ -12,6 +12,7 @@ use Modules\Services\Contracts\Data\Service\CreateServiceWithSettingRequestContr
 use Modules\Services\Contracts\Repository\ServiceLogRepositoryContract;
 use Modules\Services\Contracts\Repository\ServiceRepositoryContract;
 use Modules\Services\Contracts\Repository\ServiceSettingRepositoryContract;
+use Modules\Services\Contracts\Repository\Trait\HasStatus;
 use Modules\Services\Data\Service\CreateServiceRequest;
 use Modules\Services\Data\Service\CreateServiceSettingRequest;
 use Modules\Services\Data\Service\CreateServiceWithSettingRequest;
@@ -19,14 +20,57 @@ use Modules\Services\Entities\Service;
 use Modules\Services\Entities\ServiceLog;
 use Modules\Services\Exceptions\Model\ServiceNotCreated;
 use Modules\Services\Exceptions\Model\ServiceNotFound;
+use Modules\Services\Repositories\Traits\HasStatus as HasStatusTrait;
 use Throwable;
 
-readonly class ServiceRepository extends BaseRepository implements ServiceRepositoryContract
+readonly class ServiceRepository extends BaseRepository implements HasStatus, ServiceRepositoryContract
 {
+    use HasStatusTrait;
+
     public function __construct(
         public ServiceSettingRepositoryContract $setting,
         public ServiceLogRepositoryContract $log,
     ) {
+    }
+
+    public function setting(): ServiceSettingRepositoryContract
+    {
+        return $this->setting;
+    }
+
+    public function log(): ServiceLogRepositoryContract
+    {
+        return $this->log;
+    }
+
+    // ---
+
+    public function existsBy(int|string|Service $service): bool
+    {
+        if ($service instanceof Service) {
+            return $this->existsByEntity($service);
+        }
+
+        if (isUuid($service)) {
+            return $this->existsById($service);
+        }
+
+        return $this->existsByToken($service);
+    }
+
+    public function existsById(string $serviceId): bool
+    {
+        return Service::query()->whereKey($serviceId)->exists();
+    }
+
+    public function existsByToken(int|string $token): bool
+    {
+        return Service::query()->where('token', $token)->exists();
+    }
+
+    public function existsByEntity(Service $service): bool
+    {
+        return $this->existsById($service->getKey());
     }
 
     public function findBy(int|string|Service $service): Service
@@ -54,7 +98,7 @@ readonly class ServiceRepository extends BaseRepository implements ServiceReposi
 
     public function findByEntity(Service $service): Service
     {
-        return $service;
+        return $this->findById($service->getKey());
     }
 
     public function create(array|CreateServiceRequestContract $request): Service
@@ -77,7 +121,7 @@ readonly class ServiceRepository extends BaseRepository implements ServiceReposi
             return DB::transaction(function () use ($request): Service {
                 $service = $this->create(CreateServiceRequest::from($request));
 
-                $this->setting->create($service, CreateServiceSettingRequest::from($request));
+                $this->setting()->create($service, CreateServiceSettingRequest::from($request));
 
                 return $service;
             });
@@ -88,6 +132,6 @@ readonly class ServiceRepository extends BaseRepository implements ServiceReposi
 
     public function addLog(Service $service, array|AddServiceLogRequestContract $request): ?ServiceLog
     {
-        return $this->log->add($service, $request);
+        return $this->log()->add($service, $request);
     }
 }
