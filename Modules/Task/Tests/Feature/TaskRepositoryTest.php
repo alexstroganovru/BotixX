@@ -7,6 +7,7 @@ use Modules\Task\Data\Task\CreateTaskWithDataRequest;
 use Modules\Task\Entities\Task;
 use Modules\Task\Entities\TaskData;
 use Modules\Task\Entities\TaskLog;
+use Modules\Task\Enums\Task\TaskStatusEnum;
 
 uses(Modules\Task\Tests\TestCase::class);
 
@@ -16,6 +17,14 @@ beforeEach(function (): void {
     $this->taskEntity = createTask();
 
     $this->taskRepository = app()->make(TaskRepositoryContract::class);
+});
+
+it('exists task byId/byEntity', function (): void {
+    $existsById = $this->taskRepository->existsById($this->taskEntity->getKey());
+    $existsByEntity = $this->taskRepository->existsByEntity($this->taskEntity);
+
+    expect($existsById)->toBe(true, message: 'Task byId is not exists')
+        ->and($existsByEntity)->toBe(true, message: 'Task byEntity is not exists');
 });
 
 it('find task byId/byEntity', function (): void {
@@ -50,6 +59,34 @@ it('add a new log to a task', function (): void {
     $taskLogEntity = $this->taskRepository->addLog($this->taskEntity, $taskLogRequest);
 
     expect($taskLogEntity)->toBeInstanceOf(TaskLog::class);
+});
+
+it('successfully change all task statuses', function (): void {
+    $team = createTask();
+
+    $this->taskRepository->changeStatusToQueue($team);
+    expect($team->status)->toBe(TaskStatusEnum::QUEUE);
+
+    $this->taskRepository->changeStatusToProcessing($team);
+    expect($team->status)->toBe(TaskStatusEnum::PROCESSING);
+
+    $this->taskRepository->changeStatusToSuccess($team);
+    expect($team->status)->toBe(TaskStatusEnum::SUCCESS);
+
+    $this->taskRepository->changeStatusToWarning($team);
+    expect($team->status)->toBe(TaskStatusEnum::WARNING);
+
+    $this->taskRepository->changeStatusToFailed($team);
+    expect($team->status)->toBe(TaskStatusEnum::FAILED);
+
+    $this->taskRepository->changeStatusToStopped($team);
+    expect($team->status)->toBe(TaskStatusEnum::STOPPED);
+
+    $this->taskRepository->changeStatusToBlocked($team);
+    expect($team->status)->toBe(TaskStatusEnum::BLOCKED);
+
+    $this->taskRepository->changeStatusToClosed($team);
+    expect($team->status)->toBe(TaskStatusEnum::CLOSED);
 });
 
 function createTask(): Task

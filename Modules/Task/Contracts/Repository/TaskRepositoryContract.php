@@ -12,6 +12,18 @@ use Modules\Task\Entities\TaskLog;
 
 interface TaskRepositoryContract
 {
+    public function data(): TaskDataRepositoryContract;
+
+    public function log(): TaskLogRepositoryContract;
+
+    // ---
+
+    public function existsBy(string|Task $task): bool;
+
+    public function existsById(string $taskId): bool;
+
+    public function existsByEntity(Task $task): bool;
+
     public function findBy(string|Task $task): Task;
 
     public function findById(string $taskId): Task;

@@ -12,6 +12,7 @@ use Modules\Task\Contracts\Data\Task\CreateTaskWithDataRequestContract;
 use Modules\Task\Contracts\Repository\TaskDataRepositoryContract;
 use Modules\Task\Contracts\Repository\TaskLogRepositoryContract;
 use Modules\Task\Contracts\Repository\TaskRepositoryContract;
+use Modules\Task\Contracts\Repository\Trait\HasStatus;
 use Modules\Task\Data\Task\CreateTaskDataRequest;
 use Modules\Task\Data\Task\CreateTaskRequest;
 use Modules\Task\Data\Task\CreateTaskWithDataRequest;
@@ -19,14 +20,52 @@ use Modules\Task\Entities\Task;
 use Modules\Task\Entities\TaskLog;
 use Modules\Task\Exceptions\Model\Task\TaskNotCreated;
 use Modules\Task\Exceptions\Model\Task\TaskNotFound;
+use Modules\Task\Repositories\Traits\HasStatus as HasStatusTrait;
 use Throwable;
 
-final readonly class TaskRepository extends BaseRepository implements TaskRepositoryContract
+final readonly class TaskRepository extends BaseRepository implements HasStatus, TaskRepositoryContract
 {
+    use HasStatusTrait;
+
     public function __construct(
         public TaskDataRepositoryContract $data,
         public TaskLogRepositoryContract $log,
     ) {
+    }
+
+    public function data(): TaskDataRepositoryContract
+    {
+        return $this->data;
+    }
+
+    public function log(): TaskLogRepositoryContract
+    {
+        return $this->log;
+    }
+
+    // ---
+
+    public function existsBy(string|Task $task): bool
+    {
+        if ($task instanceof Task) {
+            return $this->existsByEntity($task);
+        }
+
+        if (isUuid($task)) {
+            return $this->existsById($task);
+        }
+
+        return false;
+    }
+
+    public function existsById(string $taskId): bool
+    {
+        return Task::query()->whereKey($taskId)->exists();
+    }
+
+    public function existsByEntity(Task $task): bool
+    {
+        return $this->existsById($task->getKey());
     }
 
     public function findBy(string|Task $task): Task
@@ -49,7 +88,7 @@ final readonly class TaskRepository extends BaseRepository implements TaskReposi
 
     public function findByEntity(Task $task): Task
     {
-        return $task;
+        return $this->findById($task->getKey());
     }
 
     public function create(array|CreateTaskRequestContract $request): Task
@@ -78,7 +117,7 @@ final readonly class TaskRepository extends BaseRepository implements TaskReposi
                     ], $request->toArray()),
                 );
 
-                $this->data->create($task, $taskRequest);
+                $this->data()->create($task, $taskRequest);
 
                 return $task;
             });
@@ -89,6 +128,6 @@ final readonly class TaskRepository extends BaseRepository implements TaskReposi
 
     public function addLog(Task $task, array|AddTaskLogRequestContract $request): ?TaskLog
     {
-        return $this->log->add($task, $request);
+        return $this->log()->add($task, $request);
     }
 }
