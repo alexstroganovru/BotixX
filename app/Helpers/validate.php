@@ -55,9 +55,8 @@ if (! function_exists('validField')) {
     }
 }
 if (! function_exists('validPhone')) {
-    function validPhone(string $phone, string $isoCountry = null): string
+    function validPhone(string $phone, string $isoCountry = 'ru'): string
     {
-        ! $isoCountry && $isoCountry = (string) config('user.phoneIsoCountry', 'ru');
         return Propaganistas\LaravelPhone\PhoneNumber::make($phone, mb_strtoupper($isoCountry))->formatE164();
     }
 }
