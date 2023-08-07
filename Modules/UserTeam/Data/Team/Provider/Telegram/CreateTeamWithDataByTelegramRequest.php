@@ -34,8 +34,7 @@ final class CreateTeamWithDataByTelegramRequest extends BaseData implements Crea
 
         return new self(
             provider_id: (string) $chat->id,
-            title: $chat->title ?? $chat->username ? $chat->username :
-                implode(' ', array_filter([$chat->firstName, $chat->lastName])),
+            title: $chat->title ?? ($chat->username ?: implode(' ', array_filter([$chat->firstName, $chat->lastName]))),
             type: $type,
             language: $language,
             default_role: $type === TeamTypeEnum::P2P ? TeamParticipantRoleEnum::OWNER : TeamParticipantRoleEnum::USER,
