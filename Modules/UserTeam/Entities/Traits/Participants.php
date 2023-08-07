@@ -11,9 +11,9 @@ use Modules\UserTeam\Entities\Team\Participant\TeamParticipant;
 
 trait Participants
 {
-    public function owner(): Builder
+    public function owners(): Builder
     {
-        return $this->participant()->owner();
+        return $this->participantList()->owner();
     }
 
     public function admins(): Builder

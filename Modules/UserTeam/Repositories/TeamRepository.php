@@ -9,11 +9,12 @@ use DB;
 use Modules\UserTeam\Contracts\Data\Team\AddTeamLogRequestContract;
 use Modules\UserTeam\Contracts\Data\Team\CreateTeamRequestContract;
 use Modules\UserTeam\Contracts\Data\Team\CreateTeamWithDataRequestContract;
-use Modules\UserTeam\Contracts\Repository\Provider\HasTelegramProvider;
 use Modules\UserTeam\Contracts\Repository\TeamDataRepositoryContract;
 use Modules\UserTeam\Contracts\Repository\TeamLogRepositoryContract;
 use Modules\UserTeam\Contracts\Repository\TeamParticipantRepositoryContract;
 use Modules\UserTeam\Contracts\Repository\TeamRepositoryContract;
+use Modules\UserTeam\Contracts\Repository\Trait\HasProviders;
+use Modules\UserTeam\Contracts\Repository\Trait\HasStatus;
 use Modules\UserTeam\Data\Team\CreateTeamDataRequest;
 use Modules\UserTeam\Data\Team\CreateTeamRequest;
 use Modules\UserTeam\Data\Team\CreateTeamWithDataRequest;
@@ -21,12 +22,14 @@ use Modules\UserTeam\Entities\Team\Team;
 use Modules\UserTeam\Entities\Team\TeamLog;
 use Modules\UserTeam\Exceptions\Model\Team\TeamNotCreated;
 use Modules\UserTeam\Exceptions\Model\Team\TeamNotFound;
-use Modules\UserTeam\Repositories\Traits\Provider\HasProviders;
+use Modules\UserTeam\Repositories\Traits\HasProviders as HasProvidersTrait;
+use Modules\UserTeam\Repositories\Traits\HasStatus as HasStatusTrait;
 use Throwable;
 
-final readonly class TeamRepository extends BaseRepository implements HasTelegramProvider, TeamRepositoryContract
+final readonly class TeamRepository extends BaseRepository implements HasProviders, HasStatus, TeamRepositoryContract
 {
-    use HasProviders;
+    use HasProvidersTrait;
+    use HasStatusTrait;
 
     public function __construct(
         public TeamParticipantRepositoryContract $participant,
@@ -35,14 +38,46 @@ final readonly class TeamRepository extends BaseRepository implements HasTelegra
     ) {
     }
 
-    public function findBy(int|string|Team $team): Team
+    public function participant(): TeamParticipantRepositoryContract
+    {
+        return $this->participant;
+    }
+
+    public function data(): TeamDataRepositoryContract
+    {
+        return $this->data;
+    }
+
+    public function log(): TeamLogRepositoryContract
+    {
+        return $this->log;
+    }
+
+    // ---
+
+    public function existsBy(string|Team $team): bool
+    {
+        if ($team instanceof Team) {
+            return $this->existsByEntity($team);
+        }
+
+        return $this->existsById($team);
+    }
+
+    public function existsById(string $teamId): bool
+    {
+        return Team::query()->whereKey($teamId)->exists();
+    }
+
+    public function existsByEntity(Team $team): bool
+    {
+        return $this->existsById($team->getKey());
+    }
+
+    public function findBy(string|Team $team): Team
     {
         if ($team instanceof Team) {
             return $this->findByEntity($team);
-        }
-
-        if (self::class instanceof HasTelegramProvider && is_int($team)) {
-            return $this->findByTelegram($team);
         }
 
         return $this->findById($team);
@@ -55,7 +90,7 @@ final readonly class TeamRepository extends BaseRepository implements HasTelegra
 
     public function findByEntity(Team $team): Team
     {
-        return $team;
+        return $this->findById($team->getKey());
     }
 
     public function create(array|CreateTeamRequestContract $request): Team
@@ -78,7 +113,7 @@ final readonly class TeamRepository extends BaseRepository implements HasTelegra
             return DB::transaction(function () use ($request): Team {
                 $team = $this->create(CreateTeamRequest::from($request->toArray()));
 
-                $this->data->create($team, CreateTeamDataRequest::from($request));
+                $this->data()->create($team, CreateTeamDataRequest::from($request));
 
                 return $team;
             });
@@ -89,6 +124,6 @@ final readonly class TeamRepository extends BaseRepository implements HasTelegra
 
     public function addLog(Team $team, array|AddTeamLogRequestContract $request): ?TeamLog
     {
-        return $this->log->add($team, $request);
+        return $this->log()->add($team, $request);
     }
 }

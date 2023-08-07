@@ -4,11 +4,125 @@ declare(strict_types=1);
 
 namespace Modules\UserTeam\Contracts\Repository;
 
+use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Support\Collection;
 use Modules\User\Entities\User\User;
 use Modules\UserTeam\Entities\Team\Participant\TeamParticipant;
 use Modules\UserTeam\Entities\Team\Team;
+use Modules\UserTeam\Enums\Team\Participant\TeamParticipantRoleEnum;
 
 interface TeamParticipantRepositoryContract
 {
-    public function addNew(Team $team, User $user): TeamParticipant;
+    public function existsBy(Team $team, string|User|TeamParticipant $user): bool;
+
+    public function existsByUser(Team $team, string|User $user): bool;
+
+    public function existsByUserId(Team $team, string $userId): bool;
+
+    public function existsByUserEntity(Team $team, User $user): bool;
+
+    public function existsByParticipant(Team $team, string|TeamParticipant $participant): bool;
+
+    public function existsByParticipantId(Team $team, string $participantId): bool;
+
+    public function existsByParticipantEntity(Team $team, TeamParticipant $participant): bool;
+
+    public function findBy(Team $team, string|User|TeamParticipant $user): TeamParticipant;
+
+    public function findByUserId(Team $team, string $userId): TeamParticipant;
+
+    public function findByUserEntity(Team $team, User $user): TeamParticipant;
+
+    public function findByParticipantId(Team $team, string $participantId): TeamParticipant;
+
+    public function findByParticipantEntity(Team $team, TeamParticipant $participant): TeamParticipant;
+
+    public function attachUser(Team $team, User $user): TeamParticipant;
+
+    public function changeRoleBy(
+        Team $team,
+        User|TeamParticipant $user,
+        TeamParticipantRoleEnum $role = TeamParticipantRoleEnum::GUEST,
+    ): void;
+
+    public function changeRoleByUser(
+        Team $team,
+        User $user,
+        TeamParticipantRoleEnum $role = TeamParticipantRoleEnum::GUEST,
+    ): void;
+
+    public function changeRoleToOwnerByUser(Team $team, User $user): void;
+
+    public function changeRoleToAdminByUser(Team $team, User $user): void;
+
+    public function changeRoleToModeratorByUser(Team $team, User $user): void;
+
+    public function changeRoleToPromptEngineerByUser(Team $team, User $user): void;
+
+    public function changeRoleToUserByUser(Team $team, User $user): void;
+
+    public function changeRoleToGuestByUser(Team $team, User $user): void;
+
+    public function changeRoleToDefaultByUser(Team $team, User $user): void;
+
+    public function changeRoleByParticipant(
+        Team $team,
+        TeamParticipant $participant,
+        TeamParticipantRoleEnum $role = TeamParticipantRoleEnum::GUEST,
+    ): void;
+
+    public function changeRoleToOwnerByParticipant(Team $team, TeamParticipant $participant): void;
+
+    public function changeRoleToAdminByParticipant(Team $team, TeamParticipant $participant): void;
+
+    public function changeRoleToModeratorByParticipant(Team $team, TeamParticipant $participant): void;
+
+    public function changeRoleToPromptEngineerByParticipant(Team $team, TeamParticipant $participant): void;
+
+    public function changeRoleToUserByParticipant(Team $team, TeamParticipant $participant): void;
+
+    public function changeRoleToGuestByParticipant(Team $team, TeamParticipant $participant): void;
+
+    public function changeRoleToDefaultByParticipant(Team $team, TeamParticipant $participant): void;
+
+    public function syncRole(
+        Team $team,
+        string|array|Arrayable|Collection|TeamParticipant $entities,
+        TeamParticipantRoleEnum $role = TeamParticipantRoleEnum::GUEST,
+    ): void;
+
+    public function syncRoleToOwners(
+        Team $team,
+        string|array|Arrayable|Collection|TeamParticipant $entities,
+    ): void;
+
+    public function syncRoleToAdmins(
+        Team $team,
+        string|array|Arrayable|Collection|TeamParticipant $entities,
+    ): void;
+
+    public function syncRoleToModerators(
+        Team $team,
+        string|array|Arrayable|Collection|TeamParticipant $entities,
+    ): void;
+
+    public function syncRoleToPromptEngineers(
+        Team $team,
+        string|array|Arrayable|Collection|TeamParticipant $entities,
+    ): void;
+
+    public function syncRoleToUsers(
+        Team $team,
+        string|array|Arrayable|Collection|TeamParticipant $entities,
+    ): void;
+
+    public function syncRoleToGuests(
+        Team $team,
+        string|array|Arrayable|Collection|TeamParticipant $entities,
+    ): void;
+
+    public function syncRoleToDefaultRole(
+        Team $team,
+        string|array|Arrayable|Collection|TeamParticipant $entities,
+    ): void;
 }

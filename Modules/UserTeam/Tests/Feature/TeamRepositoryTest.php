@@ -7,6 +7,7 @@ use Modules\UserTeam\Data\Team\CreateTeamWithDataRequest;
 use Modules\UserTeam\Entities\Team\Team;
 use Modules\UserTeam\Entities\Team\TeamData;
 use Modules\UserTeam\Entities\Team\TeamLog;
+use Modules\UserTeam\Enums\Team\TeamStatusEnum;
 
 uses(Modules\UserTeam\Tests\TestCase::class);
 
@@ -18,7 +19,15 @@ beforeEach(function (): void {
     $this->teamRepository = app()->make(TeamRepositoryContract::class);
 });
 
-it('find team byId/byEntity', function (): void {
+it('exists team byId/byEntity/byTelegram', function (): void {
+    $existsById = $this->teamRepository->existsById($this->teamEntity->getKey());
+    $existsByEntity = $this->teamRepository->existsByEntity($this->teamEntity);
+
+    expect($existsById)->toBe(true, message: 'Team byId is not exists')
+        ->and($existsByEntity)->toBe(true, message: 'Team byEntity is not exists');
+});
+
+it('find team byId/byEntity/byTelegram', function (): void {
     $teamId = $this->teamEntity->getKey();
 
     $teamById = $this->teamRepository->findById($this->teamEntity->getKey());
@@ -50,6 +59,34 @@ it('add a new log to a team', function (): void {
     $teamLogEntity = $this->teamRepository->addLog($this->teamEntity, $teamLogRequest);
 
     expect($teamLogEntity)->toBeInstanceOf(TeamLog::class);
+});
+
+it('successfully change all team statuses', function (): void {
+    $team = createTeam();
+
+    $this->teamRepository->changeStatusToQueue($team);
+    expect($team->status)->toBe(TeamStatusEnum::QUEUE);
+
+    $this->teamRepository->changeStatusToProcessing($team);
+    expect($team->status)->toBe(TeamStatusEnum::PROCESSING);
+
+    $this->teamRepository->changeStatusToActive($team);
+    expect($team->status)->toBe(TeamStatusEnum::ACTIVE);
+
+    $this->teamRepository->changeStatusToPaused($team);
+    expect($team->status)->toBe(TeamStatusEnum::PAUSED);
+
+    $this->teamRepository->changeStatusToStopped($team);
+    expect($team->status)->toBe(TeamStatusEnum::STOPPED);
+
+    $this->teamRepository->changeStatusToFailed($team);
+    expect($team->status)->toBe(TeamStatusEnum::FAILED);
+
+    $this->teamRepository->changeStatusToBlocked($team);
+    expect($team->status)->toBe(TeamStatusEnum::BLOCKED);
+
+    $this->teamRepository->changeStatusToClosed($team);
+    expect($team->status)->toBe(TeamStatusEnum::CLOSED);
 });
 
 function createTeam(): Team

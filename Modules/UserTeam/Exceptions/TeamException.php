@@ -6,6 +6,6 @@ namespace Modules\UserTeam\Exceptions;
 
 use Exception;
 
-class UserTeamException extends Exception
+class TeamException extends Exception
 {
 }

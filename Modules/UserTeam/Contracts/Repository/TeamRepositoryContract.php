@@ -12,6 +12,20 @@ use Modules\UserTeam\Entities\Team\TeamLog;
 
 interface TeamRepositoryContract
 {
+    public function participant(): TeamParticipantRepositoryContract;
+
+    public function data(): TeamDataRepositoryContract;
+
+    public function log(): TeamLogRepositoryContract;
+
+    // ---
+
+    public function existsBy(string|Team $team): bool;
+
+    public function existsById(string $teamId): bool;
+
+    public function existsByEntity(Team $team): bool;
+
     public function findBy(string|Team $team): Team;
 
     public function findById(string $teamId): Team;

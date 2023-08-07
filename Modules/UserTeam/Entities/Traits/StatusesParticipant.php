@@ -52,9 +52,9 @@ trait StatusesParticipant
 
     protected static function bootStatusesParticipant(): void
     {
-        static::saved(function (TeamParticipant $participant): void {
+        static::saved(static function (TeamParticipant $participant): void {
             $participant->isDirty('status') &&
-            $this->statusList()->create(['status' => $participant->status]);
+            $participant->statusList()->create(['status' => $participant->status]);
         });
     }
 

@@ -9,12 +9,18 @@ use Modules\UserTeam\Enums\Team\TeamProviderEnum;
 
 uses(Modules\UserTeam\Tests\TestCase::class);
 
-uses()->group('module-team', 'repositories');
+uses()->group('module-team', 'repositories', 'telegram');
 
 beforeEach(function (): void {
     $this->teamEntity = createTeamByTelegram();
 
     $this->teamRepository = app()->make(TeamRepositoryContract::class);
+});
+
+it('exists team by Telegram', function (): void {
+    $result = $this->teamRepository->existsByTelegram($this->teamEntity->provider_id);
+
+    expect($result)->toBe(true, message: 'Team byTelegram is not exists');
 });
 
 it('find team by Telegram', function (): void {

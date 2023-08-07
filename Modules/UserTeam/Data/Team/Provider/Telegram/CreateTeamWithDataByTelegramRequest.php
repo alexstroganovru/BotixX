@@ -17,27 +17,28 @@ final class CreateTeamWithDataByTelegramRequest extends BaseData implements Crea
 {
     public readonly TeamProviderEnum $provider;
 
-    public readonly TeamParticipantRoleEnum $default_role;
-
     public function __construct(
         public readonly string $provider_id,
         public readonly ?string $title = null,
         public readonly TeamTypeEnum $type = TeamTypeEnum::P2P,
         public readonly LanguageEnum $language = LanguageEnum::EN,
+        public readonly TeamParticipantRoleEnum $default_role = TeamParticipantRoleEnum::USER,
         public readonly ?TeamConfigDataContract $config = null,
     ) {
         $this->provider = TeamProviderEnum::TELEGRAM_BOT;
-        $this->default_role = TeamParticipantRoleEnum::USER;
     }
 
     public static function fromTelegramChat(TelegramChat $chat, LanguageEnum $language = null): self
     {
+        $type = TeamTypeEnum::fromTelegramChatType($chat->type);
+
         return new self(
             provider_id: (string) $chat->id,
-            title: $chat->title ?? $chat->username ? '@'.$chat->username :
+            title: $chat->title ?? $chat->username ? $chat->username :
                 implode(' ', array_filter([$chat->firstName, $chat->lastName])),
-            type: TeamTypeEnum::fromTelegramChatType($chat->type),
+            type: $type,
             language: $language,
+            default_role: $type === TeamTypeEnum::P2P ? TeamParticipantRoleEnum::OWNER : TeamParticipantRoleEnum::USER,
         );
     }
 }
