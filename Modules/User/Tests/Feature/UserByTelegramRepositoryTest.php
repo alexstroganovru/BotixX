@@ -15,12 +15,18 @@ beforeEach(function (): void {
     $this->userRepository = app()->make(UserRepositoryContract::class);
 });
 
-it('find user byTelegramId', function (): void {
+it('exists user by Telegram', function (): void {
+    $exists = $this->userRepository->existsByTelegram($this->userEntity->telegram_id);
+
+    expect($exists)->toBe(true, message: 'User byTelegram is not exists');
+});
+
+it('find user by Telegram', function (): void {
     $userId = $this->userEntity->getKey();
 
     $userByTelegramId = $this->userRepository->findByTelegram($this->userEntity->telegram_id);
 
-    expect($userByTelegramId->getKey())->toBe($userId, message: 'User byTelegramId is not found');
+    expect($userByTelegramId->getKey())->toBe($userId, message: 'User by Telegram is not found');
 });
 
 it('create new user by Telegram', function (): void {
@@ -38,7 +44,7 @@ it('create new user with data by Telegram', function (): void {
     $userEntity = $this->userRepository->createWithDataByTelegram($userRequest);
 
     expect($userEntity)->toBeInstanceOf(User::class)
-        ->telegram_id->toBe($userRequest->telegram_id, message: 'Telegram is not the same');
+        ->telegram_id->toBe((string) $userRequest->telegram_id, message: 'Telegram is not the same');
 });
 
 function createUserByTelegramRequest(): CreateUserByTelegramRequest

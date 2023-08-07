@@ -8,9 +8,8 @@ use App\Repositories\BaseRepository;
 use DB;
 use Modules\User\Contracts\Data\User\CreateUserRequestContract;
 use Modules\User\Contracts\Data\User\CreateUserWithDataRequestContract;
-use Modules\User\Contracts\Repository\Provider\HasEmailProvider;
-use Modules\User\Contracts\Repository\Provider\HasPhoneProvider;
-use Modules\User\Contracts\Repository\Provider\HasTelegramProvider;
+use Modules\User\Contracts\Repository\Trait\HasProviders;
+use Modules\User\Contracts\Repository\Trait\HasStatus;
 use Modules\User\Contracts\Repository\UserDataRepositoryContract;
 use Modules\User\Contracts\Repository\UserRepositoryContract;
 use Modules\User\Data\User\CreateUserDataRequest;
@@ -19,16 +18,60 @@ use Modules\User\Data\User\CreateUserWithDataRequest;
 use Modules\User\Entities\User\User;
 use Modules\User\Exceptions\Model\User\UserNotCreated;
 use Modules\User\Exceptions\Model\User\UserNotFound;
-use Modules\User\Repositories\Traits\Provider\HasProviders;
+use Modules\User\Repositories\Traits\HasProviders as HasProvidersTrait;
+use Modules\User\Repositories\Traits\HasStatus as HasStatusTrait;
 use Throwable;
 
-final readonly class UserRepository extends BaseRepository implements HasEmailProvider, HasPhoneProvider, HasTelegramProvider, UserRepositoryContract
+final readonly class UserRepository extends BaseRepository implements HasProviders, HasStatus, UserRepositoryContract
 {
-    use HasProviders;
+    use HasProvidersTrait;
+    use HasStatusTrait;
 
     public function __construct(
         public UserDataRepositoryContract $data,
     ) {
+    }
+
+    public function data(): UserDataRepositoryContract
+    {
+        return $this->data;
+    }
+
+    // ---
+
+    public function existsBy(int|string|User $login): bool
+    {
+        if ($login instanceof User) {
+            return $this->existsByEntity($login);
+        }
+
+        if (self::class instanceof HasProviders) {
+            if (isPhone($login)) {
+                return $this->existsByPhone($login);
+            }
+            if (isEmail($login)) {
+                return $this->existsByEmail($login);
+            }
+            if (is_int($login)) {
+                return $this->existsByTelegram($login);
+            }
+        }
+
+        if (isUuid($login)) {
+            return $this->existsById($login);
+        }
+
+        return false;
+    }
+
+    public function existsById(string $userId): bool
+    {
+        return User::query()->whereKey($userId)->exists();
+    }
+
+    public function existsByEntity(User $user): bool
+    {
+        return $this->existsById($user->getKey());
     }
 
     public function findBy(int|string|User $login): User
@@ -37,16 +80,16 @@ final readonly class UserRepository extends BaseRepository implements HasEmailPr
             return $this->findByEntity($login);
         }
 
-        if (self::class instanceof HasPhoneProvider && isPhone($login)) {
-            return $this->findByPhone($login);
-        }
-
-        if (self::class instanceof HasEmailProvider && isEmail($login)) {
-            return $this->findByEmail($login);
-        }
-
-        if (self::class instanceof HasTelegramProvider && is_int($login)) {
-            return $this->findByTelegram($login);
+        if (self::class instanceof HasProviders) {
+            if (isPhone($login)) {
+                return $this->findByPhone($login);
+            }
+            if (isEmail($login)) {
+                return $this->findByEmail($login);
+            }
+            if (is_int($login)) {
+                return $this->findByTelegram($login);
+            }
         }
 
         if (isUuid($login)) {
@@ -63,7 +106,7 @@ final readonly class UserRepository extends BaseRepository implements HasEmailPr
 
     public function findByEntity(User $user): User
     {
-        return $user;
+        return $this->findById($user->getKey());
     }
 
     public function create(array|CreateUserRequestContract $request): User
@@ -86,7 +129,7 @@ final readonly class UserRepository extends BaseRepository implements HasEmailPr
             return DB::transaction(function () use ($request): User {
                 $user = $this->create(CreateUserRequest::from($request));
 
-                $this->data->create($user, CreateUserDataRequest::from($request));
+                $this->data()->create($user, CreateUserDataRequest::from($request));
 
                 return $user;
             });

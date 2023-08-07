@@ -15,7 +15,13 @@ beforeEach(function (): void {
     $this->userRepository = app()->make(UserRepositoryContract::class);
 });
 
-it('find user byEmail', function (): void {
+it('exists user by Email', function (): void {
+    $exists = $this->userRepository->existsByEmail($this->userEntity->email);
+
+    expect($exists)->toBe(true, message: 'User byEmail is not exists');
+});
+
+it('find user by Email', function (): void {
     $userId = $this->userEntity->getKey();
 
     $userByEmail = $this->userRepository->findByEmail($this->userEntity->email);

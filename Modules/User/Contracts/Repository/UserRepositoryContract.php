@@ -10,6 +10,16 @@ use Modules\User\Entities\User\User;
 
 interface UserRepositoryContract
 {
+    public function data(): UserDataRepositoryContract;
+
+    // ---
+
+    public function existsBy(int|string|User $login): bool;
+
+    public function existsById(string $userId): bool;
+
+    public function existsByEntity(User $user): bool;
+
     public function findBy(int|string|User $login): User;
 
     public function findById(string $userId): User;
