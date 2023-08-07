@@ -50,6 +50,6 @@ final readonly class BotWebhook implements BotWebhookContract
     {
         $request = AddBotLogRequest::from(['data' => $data]);
 
-        $this->repository->bot->addLog($this->bot, $request);
+        $this->repository->bot()->addLog($this->bot, $request);
     }
 }

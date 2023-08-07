@@ -12,6 +12,14 @@ use Modules\Bot\Entities\Bot\BotLog;
 
 interface BotRepositoryContract
 {
+    public function participant(): BotParticipantRepositoryContract;
+
+    public function data(): BotDataRepositoryContract;
+
+    public function log(): BotLogRepositoryContract;
+
+    // ---
+
     public static function getAllBotConfig(): array;
 
     public static function getAllBotConfigByArray(): array;
@@ -21,6 +29,16 @@ interface BotRepositoryContract
     public static function getCommandGroups(): array;
 
     public static function getSharedCommands(): array;
+
+    public function existsBy(int|string|Bot $bot): bool;
+
+    public function existsById(string $bot_id): bool;
+
+    public function existsByEntity(Bot $bot): bool;
+
+    public function existsBySlug(string $slug): bool;
+
+    public function existsByToken(string $token): bool;
 
     public function findBy(int|string|Bot $bot): Bot;
 

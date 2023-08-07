@@ -13,9 +13,23 @@ use Throwable;
 
 readonly class BotParticipantRepository extends BaseRepository implements BotParticipantRepositoryContract
 {
-    public function exists(Bot $bot, User $user): bool
+    public function existsBy(Bot $bot, string|User $user): bool
     {
-        return $bot->participantList()->where('user_id', $user->getKey())->exists();
+        if ($user instanceof User) {
+            return $this->existsByEntity($bot, $user);
+        }
+
+        return $this->existsById($bot, $user);
+    }
+
+    public function existsById(Bot $bot, string $userId): bool
+    {
+        return $bot->participantList()->where('user_id', $userId)->exists();
+    }
+
+    public function existsByEntity(Bot $bot, User $user): bool
+    {
+        return $this->existsById($bot, $user->getKey());
     }
 
     public function attach(Bot $bot, User $user): void

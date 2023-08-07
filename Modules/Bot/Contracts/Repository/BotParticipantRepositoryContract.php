@@ -9,7 +9,11 @@ use Modules\User\Entities\User\User;
 
 interface BotParticipantRepositoryContract
 {
-    public function exists(Bot $bot, User $user): bool;
+    public function existsBy(Bot $bot, string|User $user): bool;
+
+    public function existsById(Bot $bot, string $userId): bool;
+
+    public function existsByEntity(Bot $bot, User $user): bool;
 
     public function attach(Bot $bot, User $user): void;
 }

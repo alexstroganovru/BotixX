@@ -31,8 +31,8 @@ use Modules\User\Exceptions\Model\User\UserNotFound;
 use Modules\UserTeam\Data\Team\Provider\Telegram\CreateTeamWithDataByTelegramRequest;
 use Modules\UserTeam\Entities\Team\Team;
 use Modules\UserTeam\Enums\Team\Participant\TeamParticipantStatusEnum;
+use Modules\UserTeam\Enums\Team\TeamProviderEnum;
 use Modules\UserTeam\Enums\Team\TeamStatusEnum;
-use Modules\UserTeam\Exceptions\Model\Team\Participant\TeamParticipantNotFound;
 use Modules\UserTeam\Exceptions\Model\Team\TeamNotFound;
 use Telegram\Bot\Api as TelegramClient;
 use Telegram\Bot\Objects\Chat;
@@ -56,11 +56,20 @@ final class BotCommandHandler implements BotCommandHandlerContract
 
         $this->setUser($user);
 
-        $this->initTeam($user, $this->findOrCreateTeam());
+        $team = $this->repository->identificationAndAddParticipantIfNotFound($this->findOrCreateTeam(), $user);
+
+        $this->setTeam($team);
 
         $this->setLanguage(language: $this->team?->data?->language ?? $this->language);
 
         $this->checkAccess();
+    }
+
+    public function setTeam(Team $team): self
+    {
+        $this->team = $team;
+
+        return $this;
     }
 
     private function findOrCreateUser(): User
@@ -71,11 +80,11 @@ final class BotCommandHandler implements BotCommandHandlerContract
         $this->language = LanguageEnum::fromSlug($user->languageCode);
 
         try {
-            $userEntity = $this->repository->user->findByTelegram($user->id);
+            $userEntity = $this->repository->user()->findByTelegram($user->id);
         } catch (UserNotFound) {
             $request = CreateUserWithDataByTelegramRequest::fromTelegramUser($user);
 
-            $userEntity = $this->repository->user->createWithDataByTelegram($request);
+            $userEntity = $this->repository->user()->createWithDataByTelegram($request);
         }
 
         LinkingUserToBot::dispatch($this->bot, $userEntity);
@@ -89,27 +98,17 @@ final class BotCommandHandler implements BotCommandHandlerContract
         $chat = $this->commandData->getChat();
 
         try {
-            return $this->repository->team->findByTelegram($chat->id);
+            return $this->repository->team()->findByProvider(TeamProviderEnum::TELEGRAM_BOT, $chat->id);
         } catch (TeamNotFound) {
             $request = CreateTeamWithDataByTelegramRequest::fromTelegramChat($chat, language: $this->language);
 
-            $teamEntity = $this->repository->team->createWithDataByTelegram($request);
+            $teamEntity = $this->repository->team()->createWithDataByProvider(TeamProviderEnum::TELEGRAM_BOT, $request);
 
             ProcessingTeam::dispatch($this->bot, $teamEntity);
 
             ProcessingTeamParticipants::dispatch($this->bot, $teamEntity);
 
             return $teamEntity;
-        }
-    }
-
-    private function initTeam(User $user, Team $team): void
-    {
-        try {
-            $this->team = $this->repository->identification($team, $user);
-        } catch (TeamParticipantNotFound) {
-            $this->repository->team->participant->addNew($team, $user);
-            $this->team = $this->repository->identification($team, $user);
         }
     }
 

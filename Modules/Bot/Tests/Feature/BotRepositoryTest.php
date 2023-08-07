@@ -20,14 +20,30 @@ beforeEach(function (): void {
     $this->botRepository = app()->make(BotRepositoryContract::class);
 });
 
-it('find bot byId/byEntity', function (): void {
+it('exists bot byId/byEntity/bySlug/byToken', function (): void {
+    $existsById = $this->botRepository->existsById($this->botEntity->getKey());
+    $existsByEntity = $this->botRepository->existsByEntity($this->botEntity);
+    $existsBySlug = $this->botRepository->existsBySlug($this->botEntity->slug);
+    $existsByToken = $this->botRepository->existsByToken($this->botEntity->data->token);
+
+    expect($existsById)->toBe(true, message: 'Bot byId is not found')
+        ->and($existsByEntity)->toBe(true, message: 'Bot byEntity is not found')
+        ->and($existsBySlug)->toBe(true, message: 'Bot bySlug is not found')
+        ->and($existsByToken)->toBe(true, message: 'Bot byToken is not found');
+});
+
+it('find bot byId/byEntity/bySlug/byToken', function (): void {
     $botId = $this->botEntity->getKey();
 
     $botById = $this->botRepository->findById($this->botEntity->getKey());
     $botByEntity = $this->botRepository->findByEntity($this->botEntity);
+    $botBySlug = $this->botRepository->findBySlug($this->botEntity->slug);
+    $botByToken = $this->botRepository->findByToken($this->botEntity->data->token);
 
     expect($botById->getKey())->toBe($botId, message: 'Bot byId is not found')
-        ->and($botByEntity->getKey())->toBe($botId, message: 'Bot byEntity is not found');
+        ->and($botByEntity->getKey())->toBe($botId, message: 'Bot byEntity is not found')
+        ->and($botBySlug->getKey())->toBe($botId, message: 'Bot bySlug is not found')
+        ->and($botByToken->getKey())->toBe($botId, message: 'Bot byToken is not found');
 });
 
 it('create new bot', function (): void {

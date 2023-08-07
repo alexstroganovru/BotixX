@@ -22,11 +22,39 @@ abstract readonly class AbstractBotRepository extends BaseRepository implements 
     ) {
     }
 
+    public function bot(): BotRepositoryContract
+    {
+        return $this->bot;
+    }
+
+    public function user(): UserRepositoryContract
+    {
+        return $this->user;
+    }
+
+    public function team(): TeamRepositoryContract
+    {
+        return $this->team;
+    }
+
+    // ---
+
     public function identification(Team $team, User $user): Team
     {
         return $team->with([
             'participant' => static fn ($query) => $query->where('user_id', $user->getKey()),
             'data',
         ])->whereHas('participant')->firstOr(static fn () => throw new TeamParticipantNotFound());
+    }
+
+    public function identificationAndAddParticipantIfNotFound(Team $team, User $user): Team
+    {
+        try {
+            return $this->identification($team, $user);
+        } catch (TeamParticipantNotFound) {
+            $this->team()->participant()->attachUser($team, $user);
+
+            return $this->identification($team, $user);
+        }
     }
 }
