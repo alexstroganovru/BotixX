@@ -11,6 +11,7 @@ use Modules\Bot\Entities\Bot\Bot;
 use Modules\Bot\Exceptions\Service\Bot\Team\TeamBlocked;
 use Modules\Bot\Exceptions\Service\Bot\Team\TeamClosed;
 use Modules\Bot\Exceptions\Service\Bot\Team\TeamHasProblem;
+use Modules\Bot\Exceptions\Service\Bot\Team\TeamIsNew;
 use Modules\Bot\Exceptions\Service\Bot\Team\TeamIsProcessing;
 use Modules\Bot\Exceptions\Service\Bot\Team\TeamStatusNotInit;
 use Modules\Bot\Exceptions\Service\Bot\Team\TeamStopped;
@@ -20,19 +21,30 @@ use Modules\Bot\Exceptions\Service\Bot\TeamParticipant\TeamParticipantDemoted;
 use Modules\Bot\Exceptions\Service\Bot\TeamParticipant\TeamParticipantMuted;
 use Modules\Bot\Exceptions\Service\Bot\TeamParticipant\TeamParticipantRemoved;
 use Modules\Bot\Exceptions\Service\Bot\TeamParticipant\TeamParticipantStatusNotInit;
+use Modules\Bot\Exceptions\Service\Bot\User\UserBlocked;
+use Modules\Bot\Exceptions\Service\Bot\User\UserClosed;
+use Modules\Bot\Exceptions\Service\Bot\User\UserHasProblem;
+use Modules\Bot\Exceptions\Service\Bot\User\UserIsNew;
+use Modules\Bot\Exceptions\Service\Bot\User\UserIsProcessing;
+use Modules\Bot\Exceptions\Service\Bot\User\UserStatusNotInit;
+use Modules\Bot\Exceptions\Service\Bot\User\UserStopped;
+use Modules\Bot\Exceptions\Service\Bot\User\UserSuspended;
 use Modules\Bot\Jobs\Bot\LinkingUserToBot;
 use Modules\Bot\Jobs\Bot\ProcessingTeam;
 use Modules\Bot\Jobs\Bot\ProcessingTeamParticipants;
+use Modules\Bot\Jobs\Bot\ProcessingUser;
 use Modules\Bot\Services\Traits\HasLanguage;
 use Modules\Bot\Services\Traits\HasUser;
 use Modules\User\Data\User\Provider\Telegram\CreateUserWithDataByTelegramRequest;
 use Modules\User\Entities\User\User;
+use Modules\User\Enums\User\UserStatusEnum;
 use Modules\User\Exceptions\Model\User\UserNotFound;
 use Modules\UserTeam\Data\Team\Provider\Telegram\CreateTeamWithDataByTelegramRequest;
 use Modules\UserTeam\Entities\Team\Team;
 use Modules\UserTeam\Enums\Team\Participant\TeamParticipantStatusEnum;
 use Modules\UserTeam\Enums\Team\TeamProviderEnum;
 use Modules\UserTeam\Enums\Team\TeamStatusEnum;
+use Modules\UserTeam\Enums\Team\TeamTypeEnum;
 use Modules\UserTeam\Exceptions\Model\Team\TeamNotFound;
 use Telegram\Bot\Api as TelegramClient;
 use Telegram\Bot\Objects\Chat;
@@ -43,6 +55,8 @@ final class BotCommandHandler implements BotCommandHandlerContract
 {
     use HasLanguage;
     use HasUser;
+
+    private User $user;
 
     private Team $team;
 
@@ -88,6 +102,7 @@ final class BotCommandHandler implements BotCommandHandlerContract
         }
 
         LinkingUserToBot::dispatch($this->bot, $userEntity);
+        ProcessingUser::dispatch($this->bot, $userEntity);
 
         return $userEntity;
     }
@@ -114,8 +129,32 @@ final class BotCommandHandler implements BotCommandHandlerContract
 
     private function checkAccess(): void
     {
+        $this->checkAccessByUser();
         $this->checkAccessByTeam();
         $this->checkAccessByTeamParticipant();
+    }
+
+    private function checkAccessByUser(): void
+    {
+        if ($this->user->status === UserStatusEnum::ACTIVE) {
+            return;
+        }
+
+        if ($this->user->status === UserStatusEnum::NEW && $this->team->data->type !== TeamTypeEnum::P2P) {
+            return;
+        }
+
+        match ($this->user->status) {
+            UserStatusEnum::NEW => throw new UserIsNew(),
+            UserStatusEnum::QUEUE,
+            UserStatusEnum::PROCESSING => throw new UserIsProcessing(),
+            UserStatusEnum::PAUSED => throw new UserSuspended(),
+            UserStatusEnum::STOPPED => throw new UserStopped(),
+            UserStatusEnum::FAILED => throw new UserHasProblem(),
+            UserStatusEnum::BLOCKED => throw new UserBlocked(),
+            UserStatusEnum::CLOSED => throw new UserClosed(),
+            default => throw new UserStatusNotInit(),
+        };
     }
 
     private function checkAccessByTeam(): void
@@ -125,7 +164,7 @@ final class BotCommandHandler implements BotCommandHandlerContract
         }
 
         match ($this->team->status) {
-            TeamStatusEnum::NEW,
+            TeamStatusEnum::NEW => throw new TeamIsNew(),
             TeamStatusEnum::QUEUE,
             TeamStatusEnum::PROCESSING => throw new TeamIsProcessing(),
             TeamStatusEnum::PAUSED => throw new TeamSuspended(),

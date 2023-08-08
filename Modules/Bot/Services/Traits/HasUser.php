@@ -10,6 +10,8 @@ trait HasUser
 {
     public function setUser(User $user): self
     {
+        $this->user = $user;
+
         auth()->login($user);
 
         return $this;
