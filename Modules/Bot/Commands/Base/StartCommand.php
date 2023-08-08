@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace Modules\Bot\Commands\Base;
 
 use Modules\Bot\Commands\AbstractCommand;
-use Modules\Services\ExtServices\Messages\Telegram\Data\Message\Reply\ReplyMessageRequest;
-use Telegram\Bot\Objects\User;
+use Modules\Services\ExtServices\Messages\Telegram\Data\Message\DeleteMessageRequest;
+use Telegram\Bot\Objects\Message as TelegramMessage;
+use Telegram\Bot\Objects\User as TelegramUser;
 
 class StartCommand extends AbstractCommand
 {
@@ -20,9 +21,17 @@ class StartCommand extends AbstractCommand
     {
         $this->typing();
 
-        /** @var User $user */
-        $user = $this->getUpdate()->getMessage()->from;
+        /** @var TelegramMessage $message */
+        $message = $this->getUpdate()->getMessage();
 
-        $this->replyMessage(ReplyMessageRequest::from(['text' => "Hello {$user->username}! You initialed this bot"]));
+        /** @var TelegramUser $user */
+        $user = $message->from;
+
+        $this->deleteMessage(DeleteMessageRequest::from([
+            'chat_id' => $message->chat->id,
+            'message_id' => $message->messageId,
+        ]));
+
+        $this->replyMessage("Hello {$user->username}! You initialed this bot");
     }
 }

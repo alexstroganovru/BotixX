@@ -18,7 +18,12 @@ trait ChatMessageReply
 {
     public function replyMessage(string|ReplyMessageRequest $data): MessageObject
     {
-        is_string($data) && $data = new ReplyMessageRequest(text: $data);
+        $message = $this->getUpdate()->getMessage();
+
+        is_string($data) && $data = new ReplyMessageRequest(
+            text: $data,
+            message_thread_id: $message->message_thread_id ?? null
+        );
 
         return $this->replyWithMessage($data->toArray());
     }
