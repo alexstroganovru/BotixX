@@ -51,7 +51,7 @@ final class BotProcessHandler implements BotProcessHandlerContract
 
     public function processingTeamParticipants(Team $team): void
     {
-        $team->data->type !== TeamTypeEnum::P2P &&
+        $team->data->type !== TeamTypeEnum::PRIVATE &&
         $this->processingTeamAdmins($team);
         // TODO: If there are options for analyzing users
     }

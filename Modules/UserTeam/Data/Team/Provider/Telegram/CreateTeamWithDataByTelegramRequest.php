@@ -20,7 +20,7 @@ final class CreateTeamWithDataByTelegramRequest extends BaseData implements Crea
     public function __construct(
         public readonly string $provider_id,
         public readonly ?string $title = null,
-        public readonly TeamTypeEnum $type = TeamTypeEnum::P2P,
+        public readonly TeamTypeEnum $type = TeamTypeEnum::PRIVATE,
         public readonly LanguageEnum $language = LanguageEnum::EN,
         public readonly TeamParticipantRoleEnum $default_role = TeamParticipantRoleEnum::USER,
         public readonly ?TeamConfigDataContract $config = null,
@@ -37,7 +37,7 @@ final class CreateTeamWithDataByTelegramRequest extends BaseData implements Crea
             title: $chat->title ?? ($chat->username ?: implode(' ', array_filter([$chat->firstName, $chat->lastName]))),
             type: $type,
             language: $language,
-            default_role: $type === TeamTypeEnum::P2P ? TeamParticipantRoleEnum::OWNER : TeamParticipantRoleEnum::USER,
+            default_role: $type === TeamTypeEnum::PRIVATE ? TeamParticipantRoleEnum::OWNER : TeamParticipantRoleEnum::USER,
         );
     }
 }

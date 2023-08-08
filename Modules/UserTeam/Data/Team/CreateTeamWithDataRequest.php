@@ -18,7 +18,7 @@ class CreateTeamWithDataRequest extends BaseData implements CreateTeamWithDataRe
         public readonly TeamProviderEnum $provider,
         public readonly ?string $provider_id = null,
         public readonly ?string $title = null,
-        public readonly TeamTypeEnum $type = TeamTypeEnum::P2P,
+        public readonly TeamTypeEnum $type = TeamTypeEnum::PRIVATE,
         public readonly LanguageEnum $language = LanguageEnum::EN,
         public readonly TeamParticipantRoleEnum $default_role = TeamParticipantRoleEnum::GUEST,
         public readonly ?TeamConfigDataContract $config = null,

@@ -140,7 +140,7 @@ final class BotCommandHandler implements BotCommandHandlerContract
             return;
         }
 
-        if ($this->user->status === UserStatusEnum::NEW && $this->team->data->type !== TeamTypeEnum::P2P) {
+        if ($this->user->status === UserStatusEnum::NEW && $this->team->data->type !== TeamTypeEnum::PRIVATE) {
             return;
         }
 

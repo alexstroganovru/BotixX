@@ -49,7 +49,7 @@ return new class() extends Migration
 
             $table->foreignIdFor(User::class, 'user_id')->nullable()->constrained('users', 'uuid')->nullOnDelete();
 
-            $table->smallInteger('type')->default(TeamTypeEnum::P2P->value);
+            $table->smallInteger('type')->default(TeamTypeEnum::PRIVATE->value);
 
             $table->string('title')->nullable();
 
