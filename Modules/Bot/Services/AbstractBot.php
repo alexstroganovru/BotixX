@@ -36,7 +36,7 @@ abstract class AbstractBot
 
     public function webhook(): BotWebhookContract
     {
-        return new BotWebhook($this->bot, $this->client, $this->repository);
+        return new BotWebhook($this->bot, $this->client);
     }
 
     private function makeClient(): TelegramClient

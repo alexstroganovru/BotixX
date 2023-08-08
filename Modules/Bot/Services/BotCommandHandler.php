@@ -34,7 +34,6 @@ use Modules\Bot\Jobs\Bot\ProcessingTeam;
 use Modules\Bot\Jobs\Bot\ProcessingTeamParticipants;
 use Modules\Bot\Jobs\Bot\ProcessingUser;
 use Modules\Bot\Services\Traits\HasLanguage;
-use Modules\Bot\Services\Traits\HasUser;
 use Modules\User\Data\User\Provider\Telegram\CreateUserWithDataByTelegramRequest;
 use Modules\User\Entities\User\User;
 use Modules\User\Enums\User\UserStatusEnum;
@@ -46,6 +45,7 @@ use Modules\UserTeam\Enums\Team\TeamProviderEnum;
 use Modules\UserTeam\Enums\Team\TeamStatusEnum;
 use Modules\UserTeam\Enums\Team\TeamTypeEnum;
 use Modules\UserTeam\Exceptions\Model\Team\TeamNotFound;
+use Modules\UserTeam\Jobs\AddLogToTeam;
 use Telegram\Bot\Api as TelegramClient;
 use Telegram\Bot\Objects\Chat;
 use Telegram\Bot\Objects\Update;
@@ -54,7 +54,6 @@ use Telegram\Bot\Objects\User as TelegramUser;
 final class BotCommandHandler implements BotCommandHandlerContract
 {
     use HasLanguage;
-    use HasUser;
 
     private User $user;
 
@@ -66,15 +65,15 @@ final class BotCommandHandler implements BotCommandHandlerContract
         private readonly BaseBotRepositoryContract $repository,
         private readonly Update $commandData,
     ) {
-        $user = $this->findOrCreateUser();
+        $this->setUser($this->findOrCreateUser());
 
-        $this->setUser($user);
-
-        $team = $this->repository->identificationAndAddParticipantIfNotFound($this->findOrCreateTeam(), $user);
+        $team = $this->repository->identificationAndAddParticipantIfNotFound($this->findOrCreateTeam(), $this->user);
 
         $this->setTeam($team);
 
         $this->setLanguage(language: $this->team?->data?->language ?? $this->language);
+
+        AddLogToTeam::dispatch(team: $this->team, data: $this->commandData->toArray());
 
         $this->checkAccess();
     }
@@ -82,6 +81,15 @@ final class BotCommandHandler implements BotCommandHandlerContract
     public function setTeam(Team $team): self
     {
         $this->team = $team;
+
+        return $this;
+    }
+
+    public function setUser(User $user): self
+    {
+        $this->user = $user;
+
+        auth()->login($user);
 
         return $this;
     }
@@ -94,17 +102,17 @@ final class BotCommandHandler implements BotCommandHandlerContract
         $this->language = LanguageEnum::fromSlug($user->languageCode);
 
         try {
-            $userEntity = $this->repository->user()->findByTelegram($user->id);
+            return $this->repository->user()->findByTelegram($user->id);
         } catch (UserNotFound) {
             $request = CreateUserWithDataByTelegramRequest::fromTelegramUser($user);
 
             $userEntity = $this->repository->user()->createWithDataByTelegram($request);
+
+            LinkingUserToBot::dispatch($this->bot, $userEntity);
+            ProcessingUser::dispatch($this->bot, $userEntity);
+
+            return $userEntity;
         }
-
-        LinkingUserToBot::dispatch($this->bot, $userEntity);
-        ProcessingUser::dispatch($this->bot, $userEntity);
-
-        return $userEntity;
     }
 
     private function findOrCreateTeam(): Team
@@ -120,7 +128,6 @@ final class BotCommandHandler implements BotCommandHandlerContract
             $teamEntity = $this->repository->team()->createWithDataByProvider(TeamProviderEnum::TELEGRAM_BOT, $request);
 
             ProcessingTeam::dispatch($this->bot, $teamEntity);
-
             ProcessingTeamParticipants::dispatch($this->bot, $teamEntity);
 
             return $teamEntity;
