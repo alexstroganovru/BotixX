@@ -18,8 +18,7 @@ use Modules\UserTeam\Repositories\Traits\Participant\HasRoles;
 use Modules\UserTeam\Repositories\Traits\Participant\HasStatus as HasStatusTrait;
 use Throwable;
 
-final readonly class TeamParticipantRepository extends BaseRepository
-    implements HasParticipantStatus, TeamParticipantRepositoryContract
+final readonly class TeamParticipantRepository extends BaseRepository implements HasParticipantStatus, TeamParticipantRepositoryContract
 {
     use HasRoles;
     use HasStatusTrait;
