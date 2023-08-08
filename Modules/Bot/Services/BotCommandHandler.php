@@ -47,8 +47,8 @@ use Modules\UserTeam\Enums\Team\TeamTypeEnum;
 use Modules\UserTeam\Exceptions\Model\Team\TeamNotFound;
 use Modules\UserTeam\Jobs\AddLogToTeam;
 use Telegram\Bot\Api as TelegramClient;
-use Telegram\Bot\Objects\Chat;
-use Telegram\Bot\Objects\Update;
+use Telegram\Bot\Objects\Chat as TelegramChat;
+use Telegram\Bot\Objects\Update as TelegramCommandData;
 use Telegram\Bot\Objects\User as TelegramUser;
 
 final class BotCommandHandler implements BotCommandHandlerContract
@@ -63,7 +63,7 @@ final class BotCommandHandler implements BotCommandHandlerContract
         private readonly Bot $bot,
         private readonly TelegramClient $client,
         private readonly BaseBotRepositoryContract $repository,
-        private readonly Update $commandData,
+        private readonly TelegramCommandData $commandData,
     ) {
         $this->setUser($this->findOrCreateUser());
 
@@ -117,7 +117,7 @@ final class BotCommandHandler implements BotCommandHandlerContract
 
     private function findOrCreateTeam(): Team
     {
-        /** @var Chat $chat */
+        /** @var TelegramChat $chat */
         $chat = $this->commandData->getChat();
 
         try {
