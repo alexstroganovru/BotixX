@@ -75,7 +75,7 @@ return new class extends Migration
 
             $table->foreignIdFor(User::class, 'user_id')->nullable()
                 ->constrained('users', 'uuid')
-                ->nullOnDelete();
+                ->cascadeOnDelete();
 
             $table->timestamp('created_at')->useCurrent();
         });
