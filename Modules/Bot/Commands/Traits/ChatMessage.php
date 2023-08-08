@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Commands\Traits;
 
+use Modules\Services\ExtServices\Messages\Telegram\Contract\Data\DeleteMessageRequestContract;
 use Modules\Services\ExtServices\Messages\Telegram\Contract\Data\MessageRequestContract;
 use Modules\Services\ExtServices\Messages\Telegram\Data\Message\CopyMessageRequest;
 use Modules\Services\ExtServices\Messages\Telegram\Data\Message\ForwardMessageRequest;
@@ -108,5 +109,10 @@ trait ChatMessage
     public function sendDice(MessageRequestContract $data): MessageObject
     {
         // TODO: Implement sendDice() method for Telegram.
+    }
+
+    public function deleteMessage(DeleteMessageRequestContract $data): bool
+    {
+        return $this->getTelegram()->deleteMessage($data->toArray());
     }
 }

@@ -13,7 +13,6 @@ use Modules\Bot\Contracts\Repository\BotRepositoryContract;
 use Modules\Bot\Contracts\Service\BotCommandHandlerContract;
 use Modules\Bot\Contracts\Service\BotContract;
 use Modules\Bot\Services\BotManager;
-use Modules\Services\ExtServices\Messages\Telegram\Data\Message\Reply\ReplyMessageRequest;
 use Telegram\Bot\Commands\Command;
 use Throwable;
 
@@ -105,10 +104,6 @@ abstract class AbstractCommand extends Command implements CommandContract
     {
         $message = $this->getUpdate()->getMessage();
 
-        $this->replyMessage(ReplyMessageRequest::from([
-            'reply_to_message_id' => $message->messageId,
-            'message_thread_id' => $message->message_thread_id ?? null,
-            'text' => 'Sender: '.json_encode($message->from->toArray()),
-        ]));
+        $this->replyMessage('Sender: '.json_encode($message->from->toArray()));
     }
 }
