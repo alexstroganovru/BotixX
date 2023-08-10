@@ -35,6 +35,7 @@
         "nwidart/laravel-modules": "^10.0",
         "opcodesio/log-viewer": "^2.5",
         "openai-php/laravel": "^0.5.2",
+        "predis/predis": "^2.2",
         "propaganistas/laravel-phone": "^5.0",
         "spatie/laravel-data": "^3.7",
         "spatie/laravel-typescript-transformer": "^2.3",

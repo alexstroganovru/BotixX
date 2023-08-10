@@ -4,18 +4,24 @@ services:
     image: $REGISTRY/production/app:$CI_COMMIT_SHA
     container_name: ${CONTAINER_PREFIX}_app
     environment:
-      - APP_KEY=$APP_KEY
       - APP_NAME=$APP_NAME
+      - APP_KEY=$APP_KEY
       - APP_ENV=$APP_ENV
       - APP_URL=$APP_URL
       - APP_DEBUG=$APP_DEBUG
+      - LOG_CHANNEL=$LOG_CHANNEL
       - DB_CONNECTION=$DB_CONNECTION
       - DB_HOST=$DB_HOST
       - DB_PORT=$DB_PORT
       - DB_DATABASE=$DB_DATABASE
       - DB_USERNAME=$DB_USERNAME
       - DB_PASSWORD=$DB_PASSWORD
-      - LOG_CHANNEL=$LOG_CHANNEL
+      - REDIS_HOST=$REDIS_HOST
+      - REDIS_PORT=$REDIS_PORT
+      - REDIS_PREFIX=$REDIS_PREFIX
+      - REDIS_PASSWORD=$REDIS_PASSWORD
+      - CACHE_DRIVER=$CACHE_DRIVER
+      - SESSION_DRIVER=$SESSION_DRIVER
     volumes:
       - ./:/var/www
       - ./docker/php/conf.d/xdebug.ini:/usr/local/etc/php/conf.d/xdebug.ini
@@ -39,6 +45,14 @@ services:
       - $PATH_DATA:/var/lib/postgresql/data
     networks:
       - db-network
+  redis:
+    image: redis:alpine
+    container_name: botixx_redis
+    command: redis-server --appendonly yes --requirepass "${REDIS_PASSWORD}"
+    volumes:
+      - ./storage/docker/redis:/data
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
   webserver:
     image: nginx:1.25.1-alpine
     container_name: ${CONTAINER_PREFIX}_webserver

@@ -13,6 +13,7 @@ services:
     working_dir: /var/www
     depends_on:
       - db
+      - redis
     networks:
       - db-network
       - webserver-network
@@ -46,6 +47,16 @@ services:
       - "${APP_SSL_PORT:-443}:443"
     depends_on:
       - app
+    networks:
+      - webserver-network
+  redis:
+    image: redis:alpine
+    container_name: botixx_redis
+    volumes:
+      - ./storage/docker/redis:/data
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    command: redis-server --appendonly yes --requirepass "${REDIS_PASSWORD}"
     networks:
       - webserver-network
   supervisor:
