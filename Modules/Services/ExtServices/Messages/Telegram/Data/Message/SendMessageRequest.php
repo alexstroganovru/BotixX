@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Modules\Services\ExtServices\Messages\Telegram\Data\Message;
 
 use App\Data\BaseData;
-use Modules\Services\ExtServices\Messages\Telegram\Contract\Data\MessageRequestContract;
+use Modules\Bot\Contracts\Data\Job\Bot\Messaging\SendMessageRequestContract;
 
-final class SendMessageRequest extends BaseData implements MessageRequestContract
+final class SendMessageRequest extends BaseData implements SendMessageRequestContract
 {
     public function __construct(
         public readonly int|string $chat_id,

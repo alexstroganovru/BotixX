@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Services\ExtServices\Messages\Telegram\Data\Message;
 
 use App\Data\BaseData;
-use Modules\Services\ExtServices\Messages\Telegram\Contract\Data\DeleteMessageRequestContract;
+use Modules\Bot\Contracts\Data\Job\Bot\Messaging\DeleteMessageRequestContract;
 
 final class DeleteMessageRequest extends BaseData implements DeleteMessageRequestContract
 {
