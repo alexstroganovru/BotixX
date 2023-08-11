@@ -29,10 +29,10 @@ use Modules\Bot\Exceptions\Service\Bot\User\UserIsProcessing;
 use Modules\Bot\Exceptions\Service\Bot\User\UserStatusNotInit;
 use Modules\Bot\Exceptions\Service\Bot\User\UserStopped;
 use Modules\Bot\Exceptions\Service\Bot\User\UserSuspended;
-use Modules\Bot\Jobs\Bot\LinkingUserToBot;
-use Modules\Bot\Jobs\Bot\ProcessingTeam;
-use Modules\Bot\Jobs\Bot\ProcessingTeamParticipants;
-use Modules\Bot\Jobs\Bot\ProcessingUser;
+use Modules\Bot\Jobs\Bot\Processing\LinkingUserToBot;
+use Modules\Bot\Jobs\Bot\Processing\ProcessingTeam;
+use Modules\Bot\Jobs\Bot\Processing\ProcessingTeamParticipants;
+use Modules\Bot\Jobs\Bot\Processing\ProcessingUser;
 use Modules\Bot\Services\Traits\HasLanguage;
 use Modules\User\Data\User\Provider\Telegram\CreateUserWithDataByTelegramRequest;
 use Modules\User\Entities\User\User;
@@ -73,7 +73,7 @@ final class BotCommandHandler implements BotCommandHandlerContract
 
         $this->setLanguage(language: $this->team?->data?->language ?? $this->language);
 
-        AddLogToTeam::dispatch(team: $this->team, data: $this->commandData->toArray());
+        AddLogToTeam::dispatch($this->team, $this->commandData->toArray());
 
         $this->checkAccess();
     }
@@ -93,6 +93,8 @@ final class BotCommandHandler implements BotCommandHandlerContract
 
         return $this;
     }
+
+    // ---
 
     private function findOrCreateUser(): User
     {
@@ -143,11 +145,10 @@ final class BotCommandHandler implements BotCommandHandlerContract
 
     private function checkAccessByUser(): void
     {
-        if ($this->user->status === UserStatusEnum::ACTIVE) {
-            return;
-        }
-
-        if ($this->user->status === UserStatusEnum::NEW && $this->team->data->type !== TeamTypeEnum::PRIVATE) {
+        if ($this->user->status === UserStatusEnum::ACTIVE || (
+            $this->user->status === UserStatusEnum::NEW &&
+            $this->team->data->type !== TeamTypeEnum::PRIVATE
+        )) {
             return;
         }
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Bot\Services;
 
 use Modules\Bot\Contracts\Repository\BaseBotRepositoryContract;
+use Modules\Bot\Contracts\Service\BotActionsContract;
 use Modules\Bot\Contracts\Service\BotCommandHandlerContract;
 use Modules\Bot\Contracts\Service\BotProcessHandlerContract;
 use Modules\Bot\Contracts\Service\BotWebhookContract;
@@ -22,6 +23,16 @@ abstract class AbstractBot
         private readonly BaseBotRepositoryContract $repository,
     ) {
         $this->client = $this->makeClient();
+    }
+
+    public function getBotEntity(): Bot
+    {
+        return $this->bot;
+    }
+
+    public function actions(): BotActionsContract
+    {
+        return new BotActions($this->bot, $this->client, $this->repository);
     }
 
     public function processHandler(): BotProcessHandlerContract

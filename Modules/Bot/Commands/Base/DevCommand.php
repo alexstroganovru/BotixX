@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Modules\Bot\Commands\Base;
 
 use Modules\Bot\Commands\AbstractCommand;
-use Modules\Services\ExtServices\Messages\Telegram\Data\Message\Reply\ReplyMessageRequest;
 
 class DevCommand extends AbstractCommand
 {
@@ -17,6 +16,6 @@ class DevCommand extends AbstractCommand
 
     public function run(): void
     {
-        $this->typing()->replyMessage(ReplyMessageRequest::from(['text' => 'Developer - @alexstroganovdev']));
+        $this->typing()->replyMessage(__('Developer - @alexstroganovdev'));
     }
 }

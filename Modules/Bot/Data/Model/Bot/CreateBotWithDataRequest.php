@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Bot\Data\Model\Bot;
 
 use App\Data\BaseData;
-use Modules\Bot\Contracts\Data\Bot\CreateBotWithDataRequestContract;
+use Modules\Bot\Contracts\Data\Entity\Bot\CreateBotWithDataRequestContract;
 use Modules\Bot\Enums\Bot\BotProviderEnum;
 use Modules\Bot\Enums\Bot\BotTypeEnum;
 

@@ -6,7 +6,7 @@ namespace Modules\Bot\Repositories;
 
 use App\Repositories\BaseRepository;
 use DB;
-use Modules\Bot\Contracts\Data\Bot\AddBotLogRequestContract;
+use Modules\Bot\Contracts\Data\Entity\Bot\AddBotLogRequestContract;
 use Modules\Bot\Contracts\Repository\BotLogRepositoryContract;
 use Modules\Bot\Data\Model\Bot\AddBotLogRequest;
 use Modules\Bot\Entities\Bot\Bot;

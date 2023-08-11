@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace Modules\Bot\Commands\Base;
 
 use Modules\Bot\Commands\AbstractCommand;
-use Modules\Services\ExtServices\Messages\Telegram\Data\Message\DeleteMessageRequest;
-use Telegram\Bot\Objects\Message as TelegramMessage;
 use Telegram\Bot\Objects\User as TelegramUser;
 
 class StartCommand extends AbstractCommand
@@ -17,21 +15,15 @@ class StartCommand extends AbstractCommand
 
     protected string $description = 'Start/restart of the bot';
 
+    protected bool $removeReplyMessage = true;
+
     public function run(): void
     {
         $this->typing();
 
-        /** @var TelegramMessage $message */
-        $message = $this->getUpdate()->getMessage();
-
         /** @var TelegramUser $user */
-        $user = $message->from;
+        $user = $this->getUpdate()->getMessage()->from;
 
-        $this->deleteMessage(DeleteMessageRequest::from([
-            'chat_id' => $message->chat->id,
-            'message_id' => $message->messageId,
-        ]));
-
-        $this->replyMessage("Hello {$user->username}! You initialed this bot");
+        $this->replyMessage(__('Hello :username! You initialed this bot', ['username' => $user->username]));
     }
 }

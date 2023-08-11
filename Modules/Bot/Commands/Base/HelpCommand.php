@@ -6,7 +6,6 @@ namespace Modules\Bot\Commands\Base;
 
 use Exception;
 use Modules\Bot\Commands\AbstractCommand;
-use Modules\Services\ExtServices\Messages\Telegram\Data\Message\Reply\ReplyMessageRequest;
 use Throwable;
 
 class HelpCommand extends AbstractCommand
@@ -41,11 +40,11 @@ class HelpCommand extends AbstractCommand
 
     private function index(): void
     {
-        $this->replyMessage(ReplyMessageRequest::from(['text' => 'You have opened a page for help']));
+        $this->replyMessage(__("You have opened a page for help information's"));
     }
 
     private function inviting(): void
     {
-        $this->typing()->replyMessage(ReplyMessageRequest::from(['text' => 'Help::Inviting']));
+        $this->typing()->replyMessage(__('Help::Inviting bot'));
     }
 }

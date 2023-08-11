@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Bot\Data\Model\Bot;
 
 use App\Data\BaseData;
-use Modules\Bot\Contracts\Data\Bot\CreateBotDataRequestContract;
+use Modules\Bot\Contracts\Data\Entity\Bot\CreateBotDataRequestContract;
 
 final class CreateBotDataRequest extends BaseData implements CreateBotDataRequestContract
 {

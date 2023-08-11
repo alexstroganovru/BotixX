@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\Bot\Contracts\Data\Bot;
+namespace Modules\Bot\Contracts\Data\Entity\Bot;
 
 interface CreateBotWithDataRequestContract
 {

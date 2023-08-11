@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Contracts\Repository;
 
-use Modules\Bot\Contracts\Data\Bot\AddBotLogRequestContract;
+use Modules\Bot\Contracts\Data\Entity\Bot\AddBotLogRequestContract;
 use Modules\Bot\Entities\Bot\Bot;
 use Modules\Bot\Entities\Bot\BotLog;
 

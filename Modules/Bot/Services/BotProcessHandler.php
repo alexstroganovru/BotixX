@@ -7,6 +7,8 @@ namespace Modules\Bot\Services;
 use Modules\Bot\Contracts\Repository\BaseBotRepositoryContract;
 use Modules\Bot\Contracts\Service\BotProcessHandlerContract;
 use Modules\Bot\Entities\Bot\Bot;
+use Modules\Bot\Jobs\Bot\Messaging\SendMessageToBot;
+use Modules\Services\ExtServices\Messages\Telegram\Data\Message\SendMessageRequest;
 use Modules\User\Data\User\Provider\Telegram\CreateUserWithDataByTelegramRequest;
 use Modules\User\Entities\User\User;
 use Modules\User\Enums\User\UserStatusEnum;
@@ -18,12 +20,12 @@ use Modules\UserTeam\Enums\Team\TeamTypeEnum;
 use Telegram\Bot\Api as TelegramClient;
 use Telegram\Bot\Objects\ChatMember;
 
-final class BotProcessHandler implements BotProcessHandlerContract
+final readonly class BotProcessHandler implements BotProcessHandlerContract
 {
     public function __construct(
-        private readonly Bot $bot,
-        private readonly TelegramClient $client,
-        private readonly BaseBotRepositoryContract $repository,
+        private Bot $bot,
+        private TelegramClient $client,
+        private BaseBotRepositoryContract $repository,
     ) {
     }
 
@@ -42,11 +44,19 @@ final class BotProcessHandler implements BotProcessHandlerContract
 
     public function processingTeam(Team $team): void
     {
-        $chat = $this->client->getChat(['chat_id' => $team->provider_id]);
+        // TODO: Process the received chat data
+        // $chat = $this->client->getChat(['chat_id' => $team->provider_id]);
 
         $team->status === TeamStatusEnum::NEW &&
         $this->repository->team()->changeStatusToActive($team);
-        // TODO: Process the received chat data
+
+        SendMessageToBot::dispatch(
+            $this->bot,
+            SendMessageRequest::from([
+                'chat_id' => $team->provider_id,
+                'text' => __('Chat processing completed'),
+            ])
+        );
     }
 
     public function processingTeamParticipants(Team $team): void

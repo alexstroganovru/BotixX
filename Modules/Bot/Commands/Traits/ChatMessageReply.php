@@ -20,10 +20,10 @@ trait ChatMessageReply
     {
         $message = $this->getUpdate()->getMessage();
 
-        is_string($data) && $data = new ReplyMessageRequest(
-            text: $data,
-            message_thread_id: $message->message_thread_id ?? null
-        );
+        is_string($data) && $data = ReplyMessageRequest::from([
+            'text' => $data,
+            'message_thread_id' => $message->message_thread_id ?? null,
+        ]);
 
         return $this->replyWithMessage($data->toArray());
     }

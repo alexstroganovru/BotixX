@@ -20,9 +20,9 @@ final readonly class BotWebhook implements BotWebhookContract
 
     public function handle(): void
     {
-        $data = $this->client->commandsHandler(webhook: true);
+        $commandData = $this->client->commandsHandler(webhook: true);
 
-        AddLogToBot::dispatch(bot: $this->bot, data: (is_array($data) ? $data : $data->toArray()));
+        AddLogToBot::dispatch($this->bot, $commandData->toArray());
     }
 
     public function info(): WebhookInfoData
