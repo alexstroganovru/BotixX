@@ -40,7 +40,7 @@ class HelpCommand extends AbstractCommand
 
     private function index(): void
     {
-        $this->replyMessage(__("You have opened a page for help information's"));
+        $this->replyMessage(__('You have opened a page for help information\'s'));
     }
 
     private function inviting(): void

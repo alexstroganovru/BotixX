@@ -8,53 +8,53 @@ trait HandleErrorsTeam
 {
     public function handleTeamIsNew(): void
     {
-        $this->replyMessage('Chat is new');
+        $this->replyMessage(__('Chat is new'));
     }
 
     public function handleTeamIsProcessing(): void
     {
-        $this->replyMessage('Chat is processing');
+        $this->replyMessage(__('Chat is processing'));
     }
 
     public function handleTeamSuspended(): void
     {
-        $this->replyMessage('Chat is suspended');
+        $this->replyMessage(__('Chat is suspended'));
     }
 
     public function handleTeamStopped(): void
     {
-        $this->replyMessage('Chat is stopped');
+        $this->replyMessage(__('Chat is stopped'));
     }
 
     public function handleTeamHasProblem(): void
     {
-        $this->replyMessage('Chat has problem');
+        $this->replyMessage(__('An error occurred while working with the chat. I have temporarily suspended access. I\'ll check everything soon and give you access back'));
     }
 
     public function handleTeamBlocked(): void
     {
-        $this->replyMessage('Chat is blocked');
+        $this->replyMessage(__('Chat is blocked'));
     }
 
     public function handleTeamClosed(): void
     {
-        $this->replyMessage('Chat is closed');
+        $this->replyMessage(__('Chat is closed'));
     }
 
     // ---
 
     public function handleTeamParticipantMuted(): void
     {
-        $this->replyMessage('You can\'t write messages');
+        $this->replyMessage(__('You can\'t write messages'));
     }
 
     public function handleTeamParticipantDemoted(): void
     {
-        $this->replyMessage('You are demoted');
+        $this->replyMessage(__('You are demoted'));
     }
 
     public function handleTeamParticipantBanned(): void
     {
-        $this->replyMessage('You are blocked');
+        $this->replyMessage(__('You are blocked'));
     }
 }

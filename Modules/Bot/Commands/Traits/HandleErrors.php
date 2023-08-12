@@ -28,6 +28,6 @@ trait HandleErrors
     private function defaultError(Throwable $throwable): void
     {
         report($throwable);
-        $this->replyMessage('An unexpected error occurred. I\'m already learning how to fix it :)');
+        $this->replyMessage(__('An unexpected error occurred. I\'m already learning how to fix it :)'));
     }
 }

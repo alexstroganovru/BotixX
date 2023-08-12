@@ -8,7 +8,7 @@ trait HandleErrorsUser
 {
     private function handleUserIsNew(): void
     {
-        $message = __('Oh… This is your first time with me. '.
+        $message = __('Wow… This is your first time with me. '.
             'Wait… I will prepare myself to communicate with you. '.
             'It\'s no more than a couple of minutes');
 
@@ -17,31 +17,31 @@ trait HandleErrorsUser
 
     private function handleUserIsProcessing(): void
     {
-        $this->replyMessage('User is processing');
+        $this->replyMessage(__('I\'m still in the process... There is very little left'));
     }
 
     private function handleUserSuspended(): void
     {
-        $this->replyMessage('User is suspended');
+        $this->replyMessage(__('You have been temporarily suspended access to me'));
     }
 
     private function handleUserStopped(): void
     {
-        $this->replyMessage('User is stopped');
+        $this->replyMessage(__('Access to me has been stopped for you'));
     }
 
     private function handleUserHasProblem(): void
     {
-        $this->replyMessage('User has problem');
+        $this->replyMessage(__('During the work, an error occurred... Temporarily, access is suspended. I will fix everything as soon as possible and give you access again :)'));
     }
 
     private function handleUserBlocked(): void
     {
-        $this->replyMessage('User is blocked');
+        $this->replyMessage(__('Your account has been completely blocked from accessing me'));
     }
 
     private function handleUserClosed(): void
     {
-        $this->replyMessage('User is closed');
+        $this->replyMessage(__('User is closed'));
     }
 }
