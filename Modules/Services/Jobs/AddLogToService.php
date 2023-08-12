@@ -19,6 +19,12 @@ final class AddLogToService extends AbstractJob
 
     public function handle(ServiceRepositoryContract $repository): void
     {
-        $repository->addLog($this->service, AddServiceLogRequest::from(type: $this->type, data: $this->data));
+        $repository->addLog(
+            $this->service,
+            AddServiceLogRequest::from([
+                'type' => $this->type,
+                'data' => $this->data,
+            ])
+        );
     }
 }

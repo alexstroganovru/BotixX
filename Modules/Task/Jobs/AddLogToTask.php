@@ -19,6 +19,12 @@ final class AddLogToTask extends AbstractJob
 
     public function handle(TaskRepositoryContract $repository): void
     {
-        $repository->addLog($this->task, AddTaskLogRequest::from(type: $this->type, data: $this->data));
+        $repository->addLog(
+            $this->task,
+            AddTaskLogRequest::from([
+                'type' => $this->type,
+                'data' => $this->data,
+            ])
+        );
     }
 }

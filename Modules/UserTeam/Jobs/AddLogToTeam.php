@@ -19,6 +19,12 @@ final class AddLogToTeam extends AbstractJob
 
     public function handle(TeamRepositoryContract $repository): void
     {
-        $repository->addLog($this->team, AddTeamLogRequest::from(type: $this->type, data: $this->data));
+        $repository->addLog(
+            $this->team,
+            AddTeamLogRequest::from([
+                'type' => $this->type,
+                'data' => $this->data,
+            ])
+        );
     }
 }

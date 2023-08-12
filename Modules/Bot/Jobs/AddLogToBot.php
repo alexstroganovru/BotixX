@@ -19,6 +19,12 @@ final class AddLogToBot extends AbstractJob
 
     public function handle(BotRepositoryContract $repository): void
     {
-        $repository->addLog($this->bot, AddBotLogRequest::from(type: $this->type, data: $this->data));
+        $repository->addLog(
+            $this->bot,
+            AddBotLogRequest::from([
+                'type' => $this->type,
+                'data' => $this->data,
+            ])
+        );
     }
 }
