@@ -34,7 +34,7 @@ abstract class AbstractRepositoryProvider implements UserProviderRepositoryContr
 
                 $user->data()->create(CreateUserDataRequest::from($request)->toArray());
 
-                return $user;
+                return $user->fresh();
             });
         } catch (Throwable) {
             throw new UserNotCreated();
