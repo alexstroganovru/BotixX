@@ -115,7 +115,7 @@ final readonly class TeamRepository extends BaseRepository implements HasProvide
 
                 $this->data()->create($team, CreateTeamDataRequest::from($request));
 
-                return $team;
+                return $team->fresh();
             });
         } catch (Throwable) {
             throw new TeamNotCreated();
