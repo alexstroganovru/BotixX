@@ -25,41 +25,41 @@ trait ChatMessageReply
             'message_thread_id' => $message->message_thread_id ?? null,
         ]);
 
-        return $this->replyWithMessage($data->toArray());
+        return $this->replyWithMessage(array_merge($data->toArray(), ['reply_markup' => $data->reply_markup]));
     }
 
     public function replyPhoto(ReplyPhotoRequest $data): MessageObject
     {
-        return $this->replyWithPhoto($data->toArray());
+        return $this->replyWithPhoto(array_merge($data->toArray(), ['reply_markup' => $data->reply_markup]));
     }
 
     public function replyAudio(ReplyAudioRequest $data): MessageObject
     {
-        return $this->replyWithAudio($data->toArray());
+        return $this->replyWithAudio(array_merge($data->toArray(), ['reply_markup' => $data->reply_markup]));
     }
 
     public function replyVideo(ReplyVideoRequest $data): MessageObject
     {
-        return $this->replyWithAudio($data->toArray());
+        return $this->replyWithAudio(array_merge($data->toArray(), ['reply_markup' => $data->reply_markup]));
     }
 
     public function replyVoice(ReplyVoiceRequest $data): MessageObject
     {
-        return $this->replyWithVoice($data->toArray());
+        return $this->replyWithVoice(array_merge($data->toArray(), ['reply_markup' => $data->reply_markup]));
     }
 
     public function replyDocument(ReplyDocumentRequest $data): MessageObject
     {
-        return $this->replyWithDocument($data->toArray());
+        return $this->replyWithDocument(array_merge($data->toArray(), ['reply_markup' => $data->reply_markup]));
     }
 
     public function replySticker(ReplyStickerRequest $data): MessageObject
     {
-        return $this->replyWithSticker($data->toArray());
+        return $this->replyWithSticker(array_merge($data->toArray(), ['reply_markup' => $data->reply_markup]));
     }
 
     public function replyLocation(ReplyLocationRequest $data): MessageObject
     {
-        return $this->replyWithLocation($data->toArray());
+        return $this->replyWithLocation(array_merge($data->toArray(), ['reply_markup' => $data->reply_markup]));
     }
 }
