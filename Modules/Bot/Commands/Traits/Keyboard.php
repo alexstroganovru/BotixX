@@ -59,7 +59,7 @@ trait Keyboard
 
             $keyboard->row(
                 array_map(
-                    static fn ($button): TelegramButton => $button instanceof TelegramButton ?
+                    fn ($button): TelegramButton => $button instanceof TelegramButton ?
                         $button : $this->button($button),
                     array_filter($row)
                 )
