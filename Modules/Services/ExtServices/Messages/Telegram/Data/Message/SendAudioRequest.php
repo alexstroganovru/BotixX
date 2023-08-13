@@ -7,6 +7,7 @@ namespace Modules\Services\ExtServices\Messages\Telegram\Data\Message;
 use App\Data\BaseData;
 use Modules\Bot\Contracts\Data\Job\Bot\Messaging\MessageRequestContract;
 use Telegram\Bot\FileUpload\InputFile;
+use Telegram\Bot\Keyboard\Keyboard as TelegramKeyboard;
 
 final class SendAudioRequest extends BaseData implements MessageRequestContract
 {
@@ -25,7 +26,7 @@ final class SendAudioRequest extends BaseData implements MessageRequestContract
         public readonly ?bool $disable_notification = null,
         public readonly ?bool $protect_content = null,
         public readonly ?bool $allow_sending_without_reply = null,
-        public readonly ?string $reply_markup = null,
+        public readonly ?TelegramKeyboard $reply_markup = null,
     ) {
     }
 }

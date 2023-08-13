@@ -6,6 +6,7 @@ namespace Modules\Services\ExtServices\Messages\Telegram\Data\Message;
 
 use App\Data\BaseData;
 use Modules\Bot\Contracts\Data\Job\Bot\Messaging\SendMessageRequestContract;
+use Telegram\Bot\Keyboard\Keyboard as TelegramKeyboard;
 
 final class SendMessageRequest extends BaseData implements SendMessageRequestContract
 {
@@ -19,7 +20,7 @@ final class SendMessageRequest extends BaseData implements SendMessageRequestCon
         public readonly ?bool $disable_notification = null,
         public readonly ?bool $allow_sending_without_reply = null,
         public readonly ?bool $protect_content = null,
-        public readonly ?array $reply_markup = null,
+        public readonly ?TelegramKeyboard $reply_markup = null,
     ) {
     }
 }
