@@ -6,7 +6,6 @@ namespace Modules\Bot\Commands\Base;
 
 use Modules\Bot\Commands\AbstractCommand;
 use Modules\Services\ExtServices\Messages\Telegram\Data\Message\Reply\ReplyMessageRequest;
-use Telegram\Bot\Keyboard\Keyboard as TelegramKeyboard;
 use Telegram\Bot\Objects\User as TelegramUser;
 
 class StartCommand extends AbstractCommand
@@ -33,7 +32,7 @@ class StartCommand extends AbstractCommand
             'message_thread_id' => $message->message_thread_id ?? null,
             'reply_markup' => $this->inlineKeyboard([
                 [
-                    TelegramKeyboard::button(['text' => __('-- [ S - T - A - R - T ] --'), 'callback_data' => '!/chats']),
+                    ['text' => __('-- [ S - T - A - R - T ] --'), 'callback_data' => '!/chats'],
                 ],
             ]),
         ]));

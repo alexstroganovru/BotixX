@@ -11,6 +11,20 @@ use Telegram\Bot\Keyboard\Keyboard as TelegramKeyboard;
 
 trait Keyboard
 {
+    public function emptyKeyboard(bool $isInline = false): TelegramKeyboard
+    {
+        $keyboard = TelegramKeyboard::make();
+
+        $isInline && $keyboard->inline();
+
+        return $keyboard;
+    }
+
+    public function emptyInlineKeyboard(): TelegramKeyboard
+    {
+        return $this->emptyKeyboard(isInline: true);
+    }
+
     public function keyboard(array $buttons, bool $isInline = false): TelegramKeyboard
     {
         return $this->makeKeyboard($buttons, $isInline);
@@ -38,14 +52,18 @@ trait Keyboard
 
     private function makeKeyboard(array $buttons, bool $isInline = false): TelegramKeyboard
     {
-        $keyboard = TelegramKeyboard::make();
-
-        $isInline && $keyboard->inline();
+        $keyboard = $this->emptyKeyboard($isInline);
 
         foreach (array_filter($buttons) as $row) {
             ! is_array($row) && throw new InvalidArgumentException('Row must be an array');
 
-            $keyboard->row(array_filter($row));
+            $keyboard->row(
+                array_map(
+                    static fn ($button): TelegramButton => $button instanceof TelegramButton ?
+                        $button : $this->button($button),
+                    array_filter($row)
+                )
+            );
         }
 
         return $keyboard;
