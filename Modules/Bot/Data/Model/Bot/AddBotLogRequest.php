@@ -11,7 +11,7 @@ use Modules\Bot\Enums\Bot\BotLogTypeEnum;
 final class AddBotLogRequest extends BaseData implements AddBotLogRequestContract
 {
     public function __construct(
-        public readonly ?BotLogTypeEnum $type = BotLogTypeEnum::DEFAULT,
+        public readonly BotLogTypeEnum $type = BotLogTypeEnum::DEFAULT,
         public readonly array $data = [],
     ) {
     }

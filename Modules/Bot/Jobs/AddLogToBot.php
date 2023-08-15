@@ -13,7 +13,7 @@ final class AddLogToBot extends AbstractJob
     public function __construct(
         public readonly Bot $bot,
         public readonly array $data,
-        public readonly ?BotLogTypeEnum $type = BotLogTypeEnum::DEFAULT,
+        public readonly BotLogTypeEnum $type = BotLogTypeEnum::DEFAULT,
     ) {
     }
 
