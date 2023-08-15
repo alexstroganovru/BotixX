@@ -13,7 +13,7 @@ final class AddLogToTeam extends AbstractJob
     public function __construct(
         public readonly Team $team,
         public readonly array $data,
-        public readonly ?TeamLogTypeEnum $type = TeamLogTypeEnum::DEFAULT,
+        public readonly TeamLogTypeEnum $type = TeamLogTypeEnum::DEFAULT,
     ) {
     }
 
