@@ -11,7 +11,7 @@ use Modules\Task\Enums\Task\TaskLogTypeEnum;
 final class AddTaskLogRequest extends BaseData implements AddTaskLogRequestContract
 {
     public function __construct(
-        public readonly ?TaskLogTypeEnum $type = TaskLogTypeEnum::DEFAULT,
+        public readonly TaskLogTypeEnum $type = TaskLogTypeEnum::DEFAULT,
         public readonly array $data = [],
     ) {
     }

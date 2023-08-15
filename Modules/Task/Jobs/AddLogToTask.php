@@ -13,7 +13,7 @@ final class AddLogToTask extends AbstractJob
     public function __construct(
         public readonly Task $task,
         public readonly array $data,
-        public readonly ?TaskLogTypeEnum $type = TaskLogTypeEnum::DEFAULT,
+        public readonly TaskLogTypeEnum $type = TaskLogTypeEnum::DEFAULT,
     ) {
     }
 
