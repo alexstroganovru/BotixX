@@ -8,6 +8,8 @@ use Modules\Bot\Contracts\Repository\BaseBotRepositoryContract;
 use Modules\Bot\Contracts\Service\BotProcessHandlerContract;
 use Modules\Bot\Entities\Bot\Bot;
 use Modules\Bot\Jobs\Bot\Messaging\SendMessageToBot;
+use Modules\Bot\Jobs\Bot\Processing\ProcessingTeamAdmins;
+use Modules\Bot\Messages\Alert\Team\TeamProcessedMessage;
 use Modules\Services\ExtServices\Messages\Telegram\Data\Message\SendMessageRequest;
 use Modules\User\Data\User\Provider\Telegram\CreateUserWithDataByTelegramRequest;
 use Modules\User\Entities\User\User;
@@ -52,21 +54,20 @@ final readonly class BotProcessHandler implements BotProcessHandlerContract
 
         SendMessageToBot::dispatch(
             $this->bot,
-            SendMessageRequest::from([
+            SendMessageRequest::from(array_merge([
                 'chat_id' => $team->provider_id,
-                'text' => __('Chat processing completed'),
-            ])
+            ], (new TeamProcessedMessage())->toArray()))
         );
     }
 
     public function processingTeamParticipants(Team $team): void
     {
         $team->data->type !== TeamTypeEnum::PRIVATE &&
-        $this->processingTeamAdmins($team);
+        ProcessingTeamAdmins::dispatch($this->bot, $team);
         // TODO: If there are options for analyzing users
     }
 
-    private function processingTeamAdmins(Team $team): void
+    public function processingTeamAdmins(Team $team): void
     {
         $telegramAdmins = $this->client->getChatAdministrators(['chat_id' => $team->provider_id]);
 
