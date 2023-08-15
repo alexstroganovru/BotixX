@@ -8,6 +8,7 @@ use App\Enums\LanguageEnum;
 use Modules\Bot\Contracts\Repository\BaseBotRepositoryContract;
 use Modules\Bot\Contracts\Service\BotCommandHandlerContract;
 use Modules\Bot\Entities\Bot\Bot;
+use Modules\Bot\Exceptions\BotCommandHandlerNotInitException;
 use Modules\Bot\Exceptions\Service\Bot\Team\TeamBlocked;
 use Modules\Bot\Exceptions\Service\Bot\Team\TeamClosed;
 use Modules\Bot\Exceptions\Service\Bot\Team\TeamHasProblem;
@@ -59,23 +60,13 @@ final class BotCommandHandler implements BotCommandHandlerContract
 
     private Team $team;
 
+    private readonly TelegramCommandData $commandData;
+
     public function __construct(
         private readonly Bot $bot,
         private readonly TelegramClient $client,
         private readonly BaseBotRepositoryContract $repository,
-        private readonly TelegramCommandData $commandData,
     ) {
-        $this->setUser($this->findOrCreateUser());
-
-        $team = $this->repository->identificationAndAddParticipantIfNotFound($this->findOrCreateTeam(), $this->user);
-
-        $this->setTeam($team);
-
-        $this->setLanguage(language: $this->team?->data?->language ?? $this->language);
-
-        AddLogToTeam::dispatch($this->team, $this->commandData->toArray());
-
-        $this->checkAccess();
     }
 
     public function setTeam(Team $team): self
@@ -85,6 +76,11 @@ final class BotCommandHandler implements BotCommandHandlerContract
         return $this;
     }
 
+    public function getTeam(): Team
+    {
+        return $this->checkInit()->team;
+    }
+
     public function setUser(User $user): self
     {
         $this->user = $user;
@@ -92,6 +88,28 @@ final class BotCommandHandler implements BotCommandHandlerContract
         auth()->login($user);
 
         return $this;
+    }
+
+    public function getUser(): User
+    {
+        return $this->checkInit()->user;
+    }
+
+    // ---
+
+    public function init(TelegramCommandData $commandData): void
+    {
+        $this->setUser($this->findOrCreateUser());
+
+        $team = $this->repository->identificationAndAddParticipantIfNotFound($this->findOrCreateTeam(), $this->user);
+
+        $this->setTeam($team);
+
+        $this->setLanguage(language: $this->team?->data?->language ?? $this->language);
+
+        AddLogToTeam::dispatch($this->team, $commandData->toArray());
+
+        $this->checkAccess();
     }
 
     // ---
@@ -134,6 +152,13 @@ final class BotCommandHandler implements BotCommandHandlerContract
 
             return $teamEntity;
         }
+    }
+
+    private function checkInit(): self
+    {
+        ! $this->commandData && throw new BotCommandHandlerNotInitException();
+
+        return $this;
     }
 
     private function checkAccess(): void

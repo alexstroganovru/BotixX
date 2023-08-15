@@ -12,7 +12,6 @@ use Modules\Bot\Contracts\Service\BotWebhookContract;
 use Modules\Bot\Entities\Bot\Bot;
 use Telegram\Bot\Api as TelegramClient;
 use Telegram\Bot\Laravel\Facades\Telegram;
-use Telegram\Bot\Objects\Update;
 
 abstract class AbstractBot
 {
@@ -40,9 +39,9 @@ abstract class AbstractBot
         return new BotProcessHandler($this->bot, $this->client, $this->repository);
     }
 
-    public function commandHandler(Update $data): BotCommandHandlerContract
+    public function commandHandler(): BotCommandHandlerContract
     {
-        return new BotCommandHandler($this->bot, $this->client, $this->repository, $data);
+        return new BotCommandHandler($this->bot, $this->client, $this->repository);
     }
 
     public function webhook(): BotWebhookContract
@@ -54,9 +53,7 @@ abstract class AbstractBot
     {
         $telegram = new TelegramClient(token: $this->bot->config->token);
 
-        $commands = Telegram::parseBotCommands($this->bot->config->commands ?? []);
-
-        $telegram->addCommands($commands);
+        $telegram->addCommands(Telegram::parseBotCommands($this->bot->config->commands ?? []));
 
         return $telegram;
     }
