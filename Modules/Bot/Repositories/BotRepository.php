@@ -8,10 +8,8 @@ use App\Repositories\BaseRepository;
 use DB;
 use Illuminate\Database\Eloquent\Builder;
 use Modules\Bot\Commands\AI\MidJourney\InitMidJourneyCommand;
-use Modules\Bot\Commands\Base\ChatsCommand;
 use Modules\Bot\Commands\Base\DevCommand;
 use Modules\Bot\Commands\Base\HelpCommand;
-use Modules\Bot\Commands\Base\StartCommand;
 use Modules\Bot\Contracts\Data\Entity\Bot\AddBotLogRequestContract;
 use Modules\Bot\Contracts\Data\Entity\Bot\CreateBotRequestContract;
 use Modules\Bot\Contracts\Data\Entity\Bot\CreateBotWithDataRequestContract;
@@ -61,8 +59,6 @@ readonly class BotRepository extends BaseRepository implements BotRepositoryCont
     public static function getCommands(): array
     {
         return [
-            StartCommand::class,
-            ChatsCommand::class,
             HelpCommand::class,
             DevCommand::class,
         ];
