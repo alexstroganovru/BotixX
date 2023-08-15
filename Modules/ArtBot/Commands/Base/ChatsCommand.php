@@ -2,20 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Modules\Bot\Commands\Base;
+namespace Modules\ArtBot\Commands\Base;
 
+use Modules\ArtBot\Messages\Chats\StartChatsMessage;
 use Modules\Bot\Commands\AbstractCommand;
 
 class ChatsCommand extends AbstractCommand
 {
     protected string $name = 'chats';
 
-    protected array $aliases = ['channels', 'groups', 'teams'];
-
     protected string $description = 'Shows chats that the user can manage';
+
+    protected bool $removeReplyMessage = true;
 
     public function run(): void
     {
-        $this->typing()->replyMessage(__('You have opened chats that you can manage'));
+        $this->typing()->sendMessage(new StartChatsMessage());
     }
 }

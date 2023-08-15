@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\ArtBot\Services;
 
+use Modules\ArtBot\Commands\Base\ChatsCommand;
+use Modules\ArtBot\Commands\Base\StartCommand;
 use Modules\Bot\Entities\Bot\Bot;
 use Modules\Bot\Enums\Bot\BotTypeEnum;
 use Modules\Bot\Services\Providers\AbstractTelegramBotConfig;
@@ -23,7 +25,8 @@ final class ArtBotConfig extends AbstractTelegramBotConfig
     public function commands(): array
     {
         return [
-            'midJourney',
+            StartCommand::class,
+            ChatsCommand::class,
         ];
     }
 }
