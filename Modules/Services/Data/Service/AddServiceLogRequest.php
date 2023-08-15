@@ -11,7 +11,7 @@ use Modules\Services\Enums\Service\ServiceLogTypeEnum;
 final class AddServiceLogRequest extends BaseData implements AddServiceLogRequestContract
 {
     public function __construct(
-        public readonly ?ServiceLogTypeEnum $type = ServiceLogTypeEnum::DEFAULT,
+        public readonly ServiceLogTypeEnum $type = ServiceLogTypeEnum::DEFAULT,
         public readonly array $data = [],
     ) {
     }

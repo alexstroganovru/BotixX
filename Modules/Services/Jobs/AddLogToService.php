@@ -13,7 +13,7 @@ final class AddLogToService extends AbstractJob
     public function __construct(
         public readonly Service $service,
         public readonly array $data,
-        public readonly ?ServiceLogTypeEnum $type = ServiceLogTypeEnum::DEFAULT,
+        public readonly ServiceLogTypeEnum $type = ServiceLogTypeEnum::DEFAULT,
     ) {
     }
 
