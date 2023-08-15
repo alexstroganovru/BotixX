@@ -1,0 +1,73 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Modules\Bot\Messages;
+
+use Modules\Bot\Commands\Traits\Keyboard;
+use Modules\Bot\Contracts\Message\TextMessageContract;
+use Telegram\Bot\Keyboard\Keyboard as TelegramKeyboard;
+
+abstract class AbstractTextMessage extends AbstractMessage implements TextMessageContract
+{
+    use Keyboard;
+
+    public string $text;
+
+    public array $buttons = [];
+
+    private array $replace = [];
+
+    private bool $keyboardInline = true;
+
+    public function setText(string $text): self
+    {
+        $this->text = $text;
+
+        return $this;
+    }
+
+    public function setButtons(array $buttons): self
+    {
+        $this->buttons = $buttons;
+
+        return $this;
+    }
+
+    public function setReplace(array $replace): self
+    {
+        $this->replace = $replace;
+
+        return $this;
+    }
+
+    public function setKeyboardInline(bool $isInline = true): self
+    {
+        $this->keyboardInline = $isInline;
+
+        return $this;
+    }
+
+    public function getText(): string
+    {
+        return $this->text;
+    }
+
+    public function getTextToLanguage(): string
+    {
+        return __($this->getText(), $this->replace);
+    }
+
+    public function getKeyboard(): ?TelegramKeyboard
+    {
+        return ! empty($this->buttons) ? $this->keyboard($this->buttons, $this->keyboardInline) : null;
+    }
+
+    public function toArray(): array
+    {
+        return [
+            'text' => $this->getTextToLanguage(),
+            'reply_markup' => $this->getKeyboard(),
+        ];
+    }
+}

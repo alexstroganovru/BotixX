@@ -16,4 +16,6 @@ interface BotProcessHandlerContract
     public function processingTeam(Team $team): void;
 
     public function processingTeamParticipants(Team $team): void;
+
+    public function processingTeamAdmins(Team $team): void;
 }

@@ -4,8 +4,14 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Exceptions\Service\Bot\Team;
 
+use Modules\Bot\Contracts\Exception\ToTelegramException;
 use Modules\Bot\Exceptions\BotException;
+use Modules\Bot\Messages\Base\DefaultMessage;
 
-final class TeamSuspended extends BotException
+final class TeamSuspended extends BotException implements ToTelegramException
 {
+    public function getMessageToTelegram(): DefaultMessage
+    {
+        return new DefaultMessage(text: 'bot.team.suspended');
+    }
 }

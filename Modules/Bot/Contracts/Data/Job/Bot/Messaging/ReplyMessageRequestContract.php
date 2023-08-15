@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Contracts\Data\Job\Bot\Messaging;
 
-interface ReplyMessageRequestContract
+interface ReplyMessageRequestContract extends MessageRequestContract
 {
-    public function toArray(): array;
 }

@@ -5,76 +5,93 @@ declare(strict_types=1);
 namespace Modules\Bot\Commands;
 
 use Modules\Bot\Commands\Traits\ChatActions;
-use Modules\Bot\Commands\Traits\ChatMessageReply;
-use Modules\Bot\Commands\Traits\HandleErrors;
-use Modules\Bot\Commands\Traits\Keyboard;
+use Modules\Bot\Commands\Traits\ChatMessages;
 use Modules\Bot\Contracts\Command\CommandContract;
+use Modules\Bot\Contracts\Exception\ToTelegramException;
+use Modules\Bot\Contracts\Message\MessageContract;
 use Modules\Bot\Contracts\Repository\BotRepositoryContract;
-use Modules\Bot\Contracts\Service\BotCommandHandlerContract;
 use Modules\Bot\Contracts\Service\BotContract;
-use Modules\Bot\Jobs\Bot\Messaging\DeleteMessageToBot;
+use Modules\Bot\Messages\Alert\FatalErrorMessageAlertMessage;
+use Modules\Bot\Messages\Base\DefaultMessage;
 use Modules\Bot\Services\BotManager;
-use Modules\Services\ExtServices\Messages\Telegram\Data\Message\DeleteMessageRequest;
 use Telegram\Bot\Commands\Command;
+use Telegram\Bot\Objects\Chat as TelegramChat;
 use Telegram\Bot\Objects\Message as TelegramMessage;
+use Telegram\Bot\Objects\User as TelegramUser;
 use Throwable;
 
 abstract class AbstractCommand extends Command implements CommandContract
 {
     use ChatActions;
-    use ChatMessageReply;
-    use HandleErrors;
-    use Keyboard;
+    use ChatMessages;
 
     protected bool $removeReplyMessage = false;
 
-    private bool $run = true;
-
-    private BotContract $botService;
-
-    private BotCommandHandlerContract $botCommandHandler;
+    protected BotContract $botService;
 
     public function handle(): void
     {
-        $this->beforeHandle();
-
         try {
-            $this->run && $this->run();
-        } catch (Throwable $e) {
-            $this->defaultError($e);
-        }
+            $this->beforeHandle();
 
-        $this->afterHandle();
+            $this->run();
+
+            $this->afterHandle();
+        } catch (Throwable $e) {
+            $this->errorHandle($e);
+        }
     }
 
     public function beforeHandle(): void
     {
         $this->botService = $this->makeBotService();
 
-        try {
-            $this->botCommandHandler = $this->botService->commandHandler(data: $this->getUpdate());
-        } catch (Throwable $e) {
-            $this->handleInitError($e);
-        }
+        $this->botService->commandHandler()->init($this->getUpdate());
     }
 
     public function afterHandle(): void
     {
-        $this->removeReplyMessage && $this->removeReplyMessage();
+        $this->removeReplyMessage && $this->deleteMessage();
     }
 
-    private function removeReplyMessage(): void
+    public function errorHandle(string|MessageContract|Throwable $throwable): void
     {
-        /** @var TelegramMessage $message */
-        $message = $this->getUpdate()->getMessage();
+        is_string($throwable) && $throwable = new DefaultMessage(text: $throwable);
 
-        DeleteMessageToBot::dispatch(
-            $this->botService->getBotEntity(),
-            DeleteMessageRequest::from([
-                'chat_id' => $message->chat->id,
-                'message_id' => $message->messageId,
-            ])
-        );
+        if ($throwable instanceof MessageContract) {
+            $this->sendMessage($throwable);
+            return;
+        }
+
+        $classMethodName = 'handle'.class_basename($throwable);
+        if (method_exists(self::class, $classMethodName)) {
+            $this->{$classMethodName}();
+            return;
+        }
+
+        if ($throwable instanceof ToTelegramException) {
+            $this->sendMessage($throwable->getMessageToTelegram());
+            return;
+        }
+
+        report($throwable);
+
+        $this->sendMessage(new FatalErrorMessageAlertMessage());
+    }
+
+    protected function getMessage(): TelegramMessage
+    {
+        return $this->getUpdate()->getMessage();
+    }
+
+    protected function getUser(): TelegramUser
+    {
+        return $this->getMessage()->from;
+    }
+
+    protected function getChat(): TelegramChat
+    {
+        return $this->getMessage()->chat;
     }
 
     private function makeBotService(): BotContract

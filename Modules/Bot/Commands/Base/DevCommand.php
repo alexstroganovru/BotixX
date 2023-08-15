@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Bot\Commands\Base;
 
 use Modules\Bot\Commands\AbstractCommand;
+use Modules\Bot\Messages\Base\DevMessage;
 
 class DevCommand extends AbstractCommand
 {
@@ -14,8 +15,10 @@ class DevCommand extends AbstractCommand
 
     protected string $description = 'Shows information about the developer';
 
+    protected bool $removeReplyMessage = true;
+
     public function run(): void
     {
-        $this->typing()->replyMessage(__('Developer - @alexstroganovdev'));
+        $this->typing()->sendMessage(new DevMessage());
     }
 }

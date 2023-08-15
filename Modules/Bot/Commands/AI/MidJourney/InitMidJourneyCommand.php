@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Modules\Bot\Commands\AI\MidJourney;
 
 use Modules\Bot\Commands\AbstractCommand;
-use Modules\Services\ExtServices\Messages\Telegram\Data\Message\Reply\ReplyMessageRequest;
 
 class InitMidJourneyCommand extends AbstractCommand
 {
@@ -20,13 +19,5 @@ class InitMidJourneyCommand extends AbstractCommand
     public function run(): void
     {
         $arguments = $this->getArguments();
-
-        // TODO: Add DataRequest
-
-        $this->replyMessage(
-            ReplyMessageRequest::from([
-                'text' => $this->getDescription(),
-            ]),
-        );
     }
 }

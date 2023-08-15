@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Commands\Base;
 
-use Exception;
 use Modules\Bot\Commands\AbstractCommand;
-use Throwable;
+use Modules\Bot\Messages\Base\HelpIndexMessage;
+use Modules\Bot\Messages\Base\HelpInvitingMessage;
 
 class HelpCommand extends AbstractCommand
 {
@@ -18,33 +18,14 @@ class HelpCommand extends AbstractCommand
 
     public function run(): void
     {
-        try {
-            $theme = $this->argument('theme');
-
-            ! $theme && throw new Exception();
-        } catch (Throwable) {
-            $this->index();
-            return;
-        }
-
-        $this->factory($theme);
+        $this->typing()->factory($this->argument('theme', 'index'));
     }
 
     private function factory(string $command): void
     {
         match ($command) {
-            'inviting' => $this->inviting(),
-            default => $this->index(),
+            'inviting' => $this->sendMessage(new HelpInvitingMessage()),
+            default => $this->sendMessage(new HelpIndexMessage()),
         };
-    }
-
-    private function index(): void
-    {
-        $this->replyMessage(__('You have opened a page for help information\'s'));
-    }
-
-    private function inviting(): void
-    {
-        $this->typing()->replyMessage(__('Help::Inviting bot'));
     }
 }

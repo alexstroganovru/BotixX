@@ -42,35 +42,52 @@ trait Keyboard
 
     public function button(ButtonData $attributes): TelegramButton
     {
-        return $this->makeButton($attributes);
+        return $this->makeKeyboardButton($attributes);
     }
 
     public function inlineButton(ButtonData $attributes): TelegramButton
     {
-        return $this->makeButton($attributes);
+        return $this->makeKeyboardButton($attributes);
     }
 
     private function makeKeyboard(array $buttons, bool $isInline = false): TelegramKeyboard
     {
         $keyboard = $this->emptyKeyboard($isInline);
 
-        foreach (array_filter($buttons) as $row) {
-            ! is_array($row) && throw new InvalidArgumentException('Row must be an array');
+        try {
+            foreach (array_filter($buttons) as $row) {
+                ! is_array($row) && throw new InvalidArgumentException();
 
-            $keyboard->row(
-                array_map(
-                    fn ($button): TelegramButton => $button instanceof TelegramButton ?
-                        $button : $this->button($button),
-                    array_filter($row)
-                )
-            );
+                $keyboard->row($this->generateKeyboardRow($row));
+            }
+        } catch (InvalidArgumentException) {
+            $keyboard->row($this->generateKeyboardRow($buttons));
         }
 
         return $keyboard;
     }
 
-    private function makeButton(ButtonData $attributes): TelegramButton
+    private function generateKeyboardRow(array $row): array
+    {
+        return array_map(
+            fn (array|string|TelegramButton $button): TelegramButton => $this->generateKeyboardButton($button),
+            array_filter($row)
+        );
+    }
+
+    private function makeKeyboardButton(ButtonData $attributes): TelegramButton
     {
         return TelegramKeyboard::button(array_filter($attributes->toArray()));
+    }
+
+    private function generateKeyboardButton(array|string|TelegramButton $button): TelegramButton
+    {
+        if ($button instanceof TelegramButton) {
+            return $button;
+        }
+
+        is_string($button) && $button = ['text' => $button];
+
+        return $this->makeKeyboardButton(ButtonData::from(array_merge($button, ['text' => __($button['text'])])));
     }
 }
