@@ -76,7 +76,7 @@ class Service extends BaseModel implements HasLog
     public function getConfigAttribute(): ?CreateServiceSettingRequestContract
     {
         return Cache::remember(
-            'service.'.$this->getKey().'config',
+            'service.'.$this->getKey().'.config',
             self::CACHE_SETTING_TIME,
             fn (): ?CreateServiceSettingRequestContract => $this->data?->setting,
         );
