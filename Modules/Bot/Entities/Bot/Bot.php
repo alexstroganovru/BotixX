@@ -84,7 +84,7 @@ class Bot extends BaseModel implements HasLog
         }
 
         return Cache::remember(
-            'bot.'.$this->getKey().'config',
+            'bot.'.$this->getKey().'.config',
             self::CACHE_SETTING_TIME,
             fn (): ?BotConfigContract => $configClassname::fromModel($this),
         );
