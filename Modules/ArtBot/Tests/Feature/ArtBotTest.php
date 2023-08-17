@@ -1,7 +1,9 @@
 <?php
 
+use Illuminate\Support\Facades\Queue;
 use Modules\ArtBot\Database\Seeders\ArtBotDatabaseSeeder;
 use Modules\Bot\Entities\Bot\Bot;
+use Modules\Bot\Jobs\AddLogToBot;
 
 uses(Modules\Bot\Tests\TestCase::class);
 
@@ -14,6 +16,10 @@ beforeEach(function (): void {
 });
 
 it('Check ArtBot telegram webhook', function (): void {
+    Queue::fake();
+
     $this->post($this->artbot->config->webhook_url)
         ->assertSuccessful()->assertContent('ok');
+
+    Queue::assertPushed(AddLogToBot::class);
 });
