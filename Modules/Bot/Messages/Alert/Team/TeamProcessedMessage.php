@@ -9,7 +9,7 @@ use Modules\Bot\Messages\AbstractAlertMessage;
 class TeamProcessedMessage extends AbstractAlertMessage
 {
     public function __construct(
-        public string $text = 'bot.team.init',
+        public string $text = 'bot.team.processed',
     ) {
     }
 }
