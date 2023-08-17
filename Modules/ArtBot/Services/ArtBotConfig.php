@@ -12,21 +12,21 @@ use Modules\Bot\Services\Providers\AbstractTelegramBotConfig;
 
 final class ArtBotConfig extends AbstractTelegramBotConfig
 {
+    protected array $default_commands = [
+        StartCommand::class,
+        ChatsCommand::class,
+    ];
+
     public static function fromModel(Bot $bot): self
     {
-        return new self(token: $bot->data->token);
+        return new self(
+            token: $bot->data->token,
+            commands: ($bot->data->commands ?? []),
+        );
     }
 
     public function getType(): BotTypeEnum
     {
         return BotTypeEnum::ART_BOT;
-    }
-
-    public function commands(): array
-    {
-        return [
-            StartCommand::class,
-            ChatsCommand::class,
-        ];
     }
 }
