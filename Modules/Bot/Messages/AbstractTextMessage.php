@@ -12,7 +12,7 @@ abstract class AbstractTextMessage extends AbstractMessage implements TextMessag
 {
     use Keyboard;
 
-    public string $text;
+    public string $text = 'bot.command.notFound';
 
     public array $buttons = [];
 

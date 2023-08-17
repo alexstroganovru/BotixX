@@ -1,6 +1,7 @@
 {
   "bot.developer": "Developer - @alexstroganovdev",
   "bot.error.fatal": "An unexpected error occurred. I'm already learning how to fix it :)",
+  "bot.command.notFound": "Command not found",
   "bot.user.init": "Wow… This is your first time with me. Wait… I will prepare myself to communicate with you. It's no more than a couple of minutes",
   "bot.user.processing": "I'm still in the process... There is very little left",
   "bot.user.suspended": "You have been temporarily suspended access to me",
