@@ -60,7 +60,7 @@ final class BotCommandHandler implements BotCommandHandlerContract
 
     private Team $team;
 
-    private readonly TelegramCommandData $commandData;
+    private TelegramCommandData $commandData;
 
     public function __construct(
         private readonly Bot $bot,
@@ -99,6 +99,8 @@ final class BotCommandHandler implements BotCommandHandlerContract
 
     public function init(TelegramCommandData $commandData): void
     {
+        $this->commandData = $commandData;
+
         $this->setUser($this->findOrCreateUser());
 
         $team = $this->repository->identificationAndAddParticipantIfNotFound($this->findOrCreateTeam(), $this->user);
@@ -107,7 +109,7 @@ final class BotCommandHandler implements BotCommandHandlerContract
 
         $this->setLanguage(language: $this->team?->data?->language ?? $this->language);
 
-        AddLogToTeam::dispatch($this->team, $commandData->toArray());
+        AddLogToTeam::dispatch($this->team, $this->commandData->toArray());
 
         $this->checkAccess();
     }
