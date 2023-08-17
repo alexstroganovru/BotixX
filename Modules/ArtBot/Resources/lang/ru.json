@@ -1,4 +1,4 @@
 {
-  "artBot.message.start.group.text": "Привет, @:username! Вы инициализировали этого бота",
-  "artBot.message.start.group.btn1": "[ Н - А - Ч - А - Т - Ь ]"
+  "artBot.message.start.group.text": "Привет это групповой чат",
+  "artBot.message.start.private.text": "Привет это приватный чат"
 }
