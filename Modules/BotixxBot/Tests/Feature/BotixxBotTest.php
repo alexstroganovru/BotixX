@@ -1,6 +1,8 @@
 <?php
 
+use Illuminate\Support\Facades\Queue;
 use Modules\Bot\Entities\Bot\Bot;
+use Modules\Bot\Jobs\AddLogToBot;
 use Modules\BotixxBot\Database\Seeders\BotixxBotDatabaseSeeder;
 
 uses(Modules\Bot\Tests\TestCase::class);
@@ -14,6 +16,10 @@ beforeEach(function (): void {
 });
 
 it('Check BotixX telegram webhook', function (): void {
+    Queue::fake();
+
     $this->post($this->botixx->config->webhook_url)
         ->assertSuccessful()->assertContent('ok');
+
+    Queue::assertPushed(AddLogToBot::class);
 });
