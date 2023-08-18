@@ -42,7 +42,6 @@ use Modules\User\Exceptions\Model\User\UserNotFound;
 use Modules\UserTeam\Data\Team\Provider\Telegram\CreateTeamWithDataByTelegramRequest;
 use Modules\UserTeam\Entities\Team\Team;
 use Modules\UserTeam\Enums\Team\Participant\TeamParticipantStatusEnum;
-use Modules\UserTeam\Enums\Team\TeamProviderEnum;
 use Modules\UserTeam\Enums\Team\TeamStatusEnum;
 use Modules\UserTeam\Enums\Team\TeamTypeEnum;
 use Modules\UserTeam\Exceptions\Model\Team\TeamNotFound;
@@ -143,11 +142,11 @@ final class BotCommandHandler implements BotCommandHandlerContract
         $chat = $this->commandData->getChat();
 
         try {
-            return $this->repository->team()->findByProvider(TeamProviderEnum::TELEGRAM_BOT, $chat->id);
+            return $this->repository->team()->findByTelegram($chat->id);
         } catch (TeamNotFound) {
             $request = CreateTeamWithDataByTelegramRequest::fromTelegramChat($chat, language: $this->language);
 
-            $teamEntity = $this->repository->team()->createWithDataByProvider(TeamProviderEnum::TELEGRAM_BOT, $request);
+            $teamEntity = $this->repository->team()->createWithDataByTelegram($request);
 
             ProcessingTeam::dispatch($this->bot, $teamEntity);
             ProcessingTeamParticipants::dispatch($this->bot, $teamEntity);
