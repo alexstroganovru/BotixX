@@ -21,8 +21,8 @@ enum TeamParticipantRoleEnum: int
         return match ($slug) {
             'super-admin' => self::SUPER_ADMIN,
             'owner' => self::OWNER,
-            'admin' => self::ADMIN,
-            'moderator' => self::MODERATOR,
+            'admin', 'administrator' => self::ADMIN,
+            'moder', 'moderator' => self::MODERATOR,
             'prompt', 'prompt-engineer' => self::PROMPT_ENGINEER,
             'user' => self::USER,
             'guest' => self::GUEST,
