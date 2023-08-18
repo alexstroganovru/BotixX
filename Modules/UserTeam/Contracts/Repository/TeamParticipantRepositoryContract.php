@@ -37,13 +37,23 @@ interface TeamParticipantRepositoryContract
 
     public function findByParticipantEntity(Team $team, TeamParticipant $participant): TeamParticipant;
 
+    public function getByRole(Team $team, string|array|Collection|TeamParticipantRoleEnum $role): Collection;
+
+    public function getByRoleString(Team $team, string $role): Collection;
+
+    public function getByRoleEnum(Team $team, TeamParticipantRoleEnum $role): Collection;
+
+    public function getByRoleArray(Team $team, array $roles): Collection;
+
+    public function getByRoleCollection(Team $team, Collection $roles): Collection;
+
     public function attachUser(Team $team, User $user): TeamParticipant;
 
     public function detachUser(Team $team, User $user): void;
 
     public function changeRoleBy(
         Team $team,
-        User|TeamParticipant $user,
+        array|Collection|User|TeamParticipant $user,
         TeamParticipantRoleEnum $role = TeamParticipantRoleEnum::GUEST,
     ): void;
 
