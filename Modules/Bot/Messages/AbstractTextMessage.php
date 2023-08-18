@@ -21,8 +21,6 @@ abstract class AbstractTextMessage extends AbstractMessage implements TextMessag
 
     private array $replace = [];
 
-    private bool $keyboardInline = true;
-
     public function setText(string $text): self
     {
         $this->text = $text;
