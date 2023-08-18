@@ -25,9 +25,9 @@ final class CreateUserWithDataByTelegramRequest extends BaseData implements Crea
         return new self(
             telegram_id: $user->id,
             username: $user->username,
-            name: $user->firstName,
-            lastname: $user->lastName,
-            language: LanguageEnum::fromSlug($user->languageCode),
+            name: $user->first_name,
+            lastname: $user->last_name,
+            language: LanguageEnum::fromSlug($user->language_code),
         );
     }
 }
