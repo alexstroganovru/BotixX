@@ -10,7 +10,7 @@ enum LanguageEnum: int
 
     case RU = 1;
 
-    public static function fromSlug(string $slug): self
+    public static function fromSlug(string $slug = null): self
     {
         return match ($slug) {
             'ru' => self::RU,
