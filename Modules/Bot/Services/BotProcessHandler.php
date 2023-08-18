@@ -78,7 +78,7 @@ final readonly class BotProcessHandler implements BotProcessHandlerContract
 
         $admins = $this->repository->team()->participant()
             ->getByRole($team, [TeamParticipantRoleEnum::ADMIN, TeamParticipantRoleEnum::OWNER])
-            ->whereNotIn('id', $adminIDs);
+            ->whereNotIn('uuid', $adminIDs);
 
         $this->repository->team()->participant()->changeRoleByCollection($team, $admins, $team->data->default_role);
     }
