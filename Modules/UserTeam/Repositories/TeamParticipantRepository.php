@@ -12,6 +12,7 @@ use Modules\UserTeam\Contracts\Repository\Trait\HasParticipantStatus;
 use Modules\UserTeam\Entities\Team\Participant\TeamParticipant;
 use Modules\UserTeam\Entities\Team\Team;
 use Modules\UserTeam\Exceptions\Model\Team\Participant\TeamParticipantNotCreated;
+use Modules\UserTeam\Exceptions\Model\Team\Participant\TeamParticipantNotDetach;
 use Modules\UserTeam\Exceptions\Model\Team\Participant\TeamParticipantNotFound;
 use Modules\UserTeam\Exceptions\Model\Team\Participant\TeamParticipantUserAlreadyAttach;
 use Modules\UserTeam\Repositories\Traits\Participant\HasRoles;
@@ -136,6 +137,19 @@ final readonly class TeamParticipantRepository extends BaseRepository implements
         } catch (Throwable $e) {
             report($e);
             throw new TeamParticipantNotCreated();
+        }
+    }
+
+    public function detachUser(Team $team, User $user): void
+    {
+        ! $this->existsByUserEntity($team, $user) && throw new TeamParticipantNotFound();
+
+        try {
+            DB::transaction(static fn () => $team->participant()
+                ->where('user_id', $user->getKey())->firstOrFail()->delete());
+        } catch (Throwable $e) {
+            report($e);
+            throw new TeamParticipantNotDetach();
         }
     }
 }

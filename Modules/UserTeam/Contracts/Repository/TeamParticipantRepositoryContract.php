@@ -39,6 +39,8 @@ interface TeamParticipantRepositoryContract
 
     public function attachUser(Team $team, User $user): TeamParticipant;
 
+    public function detachUser(Team $team, User $user): void;
+
     public function changeRoleBy(
         Team $team,
         User|TeamParticipant $user,

@@ -132,6 +132,14 @@ it('Not Re-Attach user to the team', function (): void {
     $this->teamParticipanRepository->attachUser($team, $team->participant->user);
 })->throws(TeamParticipantUserAlreadyAttach::class);
 
+it('Detach the user to the team', function (): void {
+    $team = createTeamWithParticipant($this->user);
+
+    $this->teamParticipanRepository->detachUser($team, $this->user);
+
+    expect($team->participantList)->toBeEmpty();
+});
+
 function createTeamWithParticipant(User $user = null): Team
 {
     $team = Team::factory()->has(TeamData::factory(), 'data')->create(makeTeam());
