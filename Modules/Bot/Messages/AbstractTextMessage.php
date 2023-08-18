@@ -6,6 +6,7 @@ namespace Modules\Bot\Messages;
 
 use Modules\Bot\Commands\Traits\Keyboard;
 use Modules\Bot\Contracts\Message\TextMessageContract;
+use Modules\Bot\Data\Command\KeyboardConfig;
 use Telegram\Bot\Keyboard\Keyboard as TelegramKeyboard;
 
 abstract class AbstractTextMessage extends AbstractMessage implements TextMessageContract
@@ -15,6 +16,8 @@ abstract class AbstractTextMessage extends AbstractMessage implements TextMessag
     public string $text = 'bot.command.notFound';
 
     public array $buttons = [];
+
+    public KeyboardConfig $keyboardConfig;
 
     private array $replace = [];
 
@@ -41,13 +44,6 @@ abstract class AbstractTextMessage extends AbstractMessage implements TextMessag
         return $this;
     }
 
-    public function setKeyboardInline(bool $isInline = true): self
-    {
-        $this->keyboardInline = $isInline;
-
-        return $this;
-    }
-
     public function getText(): string
     {
         return $this->text;
@@ -60,7 +56,12 @@ abstract class AbstractTextMessage extends AbstractMessage implements TextMessag
 
     public function getKeyboard(): ?TelegramKeyboard
     {
-        return ! empty($this->buttons) ? $this->keyboard($this->buttons, $this->keyboardInline) : null;
+        return ! empty($this->buttons) ? $this->keyboard($this->buttons, $this->getKeyboardConfig()) : null;
+    }
+
+    public function getKeyboardConfig(): KeyboardConfig
+    {
+        return $this->keyboardConfig ?? new KeyboardConfig();
     }
 
     public function toArray(): array

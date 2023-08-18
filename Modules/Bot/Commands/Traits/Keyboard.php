@@ -4,35 +4,50 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Commands\Traits;
 
-use InvalidArgumentException;
 use Modules\Bot\Data\Command\ButtonData;
+use Modules\Bot\Data\Command\KeyboardConfig;
 use Telegram\Bot\Keyboard\Button as TelegramButton;
 use Telegram\Bot\Keyboard\Keyboard as TelegramKeyboard;
 
 trait Keyboard
 {
-    public function emptyKeyboard(bool $isInline = false): TelegramKeyboard
+    public function keyboard(array $buttons, KeyboardConfig $config = new KeyboardConfig()): TelegramKeyboard
+    {
+        return $this->makeKeyboard($buttons, $config);
+    }
+
+    public function emptyKeyboard(KeyboardConfig $config): TelegramKeyboard
     {
         $keyboard = TelegramKeyboard::make();
 
-        $isInline && $keyboard->inline();
+        $config->isInline && $keyboard->inline();
+
+        $keyboard->setResizeKeyboard($config->resizeKeyboard);
+        $keyboard->setOneTimeKeyboard($config->isOneTime);
+        $keyboard->setIsPersistent($config->isPersistent);
+        $keyboard->setSelective($config->selective);
 
         return $keyboard;
     }
 
-    public function emptyInlineKeyboard(): TelegramKeyboard
+    public function interfaceKeyboard(array $buttons, bool $isOneTime = false): TelegramKeyboard
     {
-        return $this->emptyKeyboard(isInline: true);
+        return $this->keyboard($buttons, new KeyboardConfig(isInline: false, isOneTime: $isOneTime));
     }
 
-    public function keyboard(array $buttons, bool $isInline = false): TelegramKeyboard
+    public function interfaceOneTimeKeyboard(array $buttons): TelegramKeyboard
     {
-        return $this->makeKeyboard($buttons, $isInline);
+        return $this->interfaceKeyboard($buttons, isOneTime: true);
     }
 
-    public function inlineKeyboard(array $buttons): TelegramKeyboard
+    public function inlineKeyboard(array $buttons, bool $isOneTime = false): TelegramKeyboard
     {
-        return $this->makeKeyboard($buttons, isInline: true);
+        return $this->keyboard($buttons, new KeyboardConfig(isOneTime: $isOneTime));
+    }
+
+    public function inlineOneTimeKeyboard(array $buttons): TelegramKeyboard
+    {
+        return $this->inlineKeyboard($buttons, isOneTime: true);
     }
 
     public function removeKeyboard(): TelegramKeyboard
@@ -50,18 +65,19 @@ trait Keyboard
         return $this->makeKeyboardButton($attributes);
     }
 
-    private function makeKeyboard(array $buttons, bool $isInline = false): TelegramKeyboard
+    private function makeKeyboard(array $buttons, KeyboardConfig $config): TelegramKeyboard
     {
-        $keyboard = $this->emptyKeyboard($isInline);
+        $keyboard = $this->emptyKeyboard($config);
 
-        try {
-            foreach (array_filter($buttons) as $row) {
-                ! is_array($row) && throw new InvalidArgumentException();
+        if (! array_is_list($buttons)) {
+            $keyboard->row([$this->generateKeyboardButton($buttons)]);
 
-                $keyboard->row($this->generateKeyboardRow($row));
-            }
-        } catch (InvalidArgumentException) {
-            $keyboard->row($this->generateKeyboardRow($buttons));
+            return $keyboard;
+        }
+
+        foreach (array_filter($buttons) as $row) {
+            array_is_list($row) ? $keyboard->row($this->generateKeyboardRow($row)) :
+                $keyboard->row([$this->generateKeyboardButton($row)]);
         }
 
         return $keyboard;
@@ -70,24 +86,22 @@ trait Keyboard
     private function generateKeyboardRow(array $row): array
     {
         return array_map(
-            fn (array|string|TelegramButton $button): TelegramButton => $this->generateKeyboardButton($button),
+            fn (string|array|ButtonData $button): array => $this->generateKeyboardButton($button),
             array_filter($row)
         );
     }
 
-    private function makeKeyboardButton(ButtonData $attributes): TelegramButton
+    private function makeKeyboardButton(ButtonData $data): TelegramButton
     {
-        return TelegramKeyboard::button(array_filter($attributes->toArray()));
+        return TelegramKeyboard::button(array_filter($data->toArray()));
     }
 
-    private function generateKeyboardButton(array|string|TelegramButton $button): TelegramButton
+    private function generateKeyboardButton(string|array|ButtonData $button): array
     {
-        if ($button instanceof TelegramButton) {
-            return $button;
-        }
-
         is_string($button) && $button = ['text' => $button];
 
-        return $this->makeKeyboardButton(ButtonData::from(array_merge($button, ['text' => __($button['text'])])));
+        is_array($button) && $button = ButtonData::from(array_merge($button, ['text' => __($button['text'])]));
+
+        return $this->makeKeyboardButton($button)->toArray();
     }
 }
