@@ -60,6 +60,10 @@ it('find team participant User\Participant byId/byEntity', function (): void {
         ->and($teamUserByEntity->getKey())->toBe($teamParticipant, message: 'Team User byEntity is not found');
 });
 
+it('get team participants by Role array\Collection', function (): void {
+    // TODO: make test for getByRole() method in TeamParticipantRepository
+})->skip();
+
 it('successfully change all team participant statuses', function (): void {
     $participant = createTeamWithParticipant($this->user)->participant;
 
