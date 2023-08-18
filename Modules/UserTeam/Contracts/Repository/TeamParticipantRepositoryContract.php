@@ -97,6 +97,46 @@ interface TeamParticipantRepositoryContract
 
     public function changeRoleToDefaultByParticipant(Team $team, TeamParticipant $participant): void;
 
+    public function changeRoleByArray(
+        Team $team,
+        array $users,
+        TeamParticipantRoleEnum $role = TeamParticipantRoleEnum::GUEST,
+    ): void;
+
+    public function changeRoleToOwnerByArray(Team $team, array $users): void;
+
+    public function changeRoleToAdminByArray(Team $team, array $users): void;
+
+    public function changeRoleToModeratorByArray(Team $team, array $users): void;
+
+    public function changeRoleToPromptEngineerByArray(Team $team, array $users): void;
+
+    public function changeRoleToUserByArray(Team $team, array $users): void;
+
+    public function changeRoleToGuestByArray(Team $team, array $users): void;
+
+    public function changeRoleToDefaultByArray(Team $team, array $users): void;
+
+    public function changeRoleByCollection(
+        Team $team,
+        Collection $users,
+        TeamParticipantRoleEnum $role = TeamParticipantRoleEnum::GUEST,
+    ): void;
+
+    public function changeRoleToOwnerByCollection(Team $team, Collection $users): void;
+
+    public function changeRoleToAdminByCollection(Team $team, Collection $users): void;
+
+    public function changeRoleToModeratorByCollection(Team $team, Collection $users): void;
+
+    public function changeRoleToPromptEngineerByCollection(Team $team, Collection $users): void;
+
+    public function changeRoleToUserByCollection(Team $team, Collection $users): void;
+
+    public function changeRoleToGuestByCollection(Team $team, Collection $users): void;
+
+    public function changeRoleToDefaultByCollection(Team $team, Collection $users): void;
+
     public function syncRole(
         Team $team,
         string|array|Arrayable|Collection|TeamParticipant $entities,

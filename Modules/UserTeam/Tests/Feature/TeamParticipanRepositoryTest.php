@@ -116,6 +116,78 @@ it('successfully change all team participant roles', function (): void {
 
     $this->teamParticipanRepository->changeRoleToOwnerByParticipant($team, $participant);
     expect($participant->fresh()->role)->toBe(TeamParticipantRoleEnum::OWNER);
+
+    $this->teamParticipanRepository->changeRoleToGuestByArray($team, [$user]);
+    expect($participant->fresh()->role)->toBe(TeamParticipantRoleEnum::GUEST);
+
+    $this->teamParticipanRepository->changeRoleToUserByArray($team, [$user]);
+    expect($participant->fresh()->role)->toBe(TeamParticipantRoleEnum::USER);
+
+    $this->teamParticipanRepository->changeRoleToPromptEngineerByArray($team, [$user]);
+    expect($participant->fresh()->role)->toBe(TeamParticipantRoleEnum::PROMPT_ENGINEER);
+
+    $this->teamParticipanRepository->changeRoleToModeratorByArray($team, [$user]);
+    expect($participant->fresh()->role)->toBe(TeamParticipantRoleEnum::MODERATOR);
+
+    $this->teamParticipanRepository->changeRoleToAdminByArray($team, [$user]);
+    expect($participant->fresh()->role)->toBe(TeamParticipantRoleEnum::ADMIN);
+
+    $this->teamParticipanRepository->changeRoleToOwnerByArray($team, [$user]);
+    expect($participant->fresh()->role)->toBe(TeamParticipantRoleEnum::OWNER);
+
+    $this->teamParticipanRepository->changeRoleToGuestByArray($team, [$participant]);
+    expect($participant->fresh()->role)->toBe(TeamParticipantRoleEnum::GUEST);
+
+    $this->teamParticipanRepository->changeRoleToUserByArray($team, [$participant]);
+    expect($participant->fresh()->role)->toBe(TeamParticipantRoleEnum::USER);
+
+    $this->teamParticipanRepository->changeRoleToPromptEngineerByArray($team, [$participant]);
+    expect($participant->fresh()->role)->toBe(TeamParticipantRoleEnum::PROMPT_ENGINEER);
+
+    $this->teamParticipanRepository->changeRoleToModeratorByArray($team, [$participant]);
+    expect($participant->fresh()->role)->toBe(TeamParticipantRoleEnum::MODERATOR);
+
+    $this->teamParticipanRepository->changeRoleToAdminByArray($team, [$participant]);
+    expect($participant->fresh()->role)->toBe(TeamParticipantRoleEnum::ADMIN);
+
+    $this->teamParticipanRepository->changeRoleToOwnerByArray($team, [$participant]);
+    expect($participant->fresh()->role)->toBe(TeamParticipantRoleEnum::OWNER);
+
+    $this->teamParticipanRepository->changeRoleToGuestByCollection($team, collect([$user]));
+    expect($participant->fresh()->role)->toBe(TeamParticipantRoleEnum::GUEST);
+
+    $this->teamParticipanRepository->changeRoleToUserByCollection($team, collect([$user]));
+    expect($participant->fresh()->role)->toBe(TeamParticipantRoleEnum::USER);
+
+    $this->teamParticipanRepository->changeRoleToPromptEngineerByCollection($team, collect([$user]));
+    expect($participant->fresh()->role)->toBe(TeamParticipantRoleEnum::PROMPT_ENGINEER);
+
+    $this->teamParticipanRepository->changeRoleToModeratorByCollection($team, collect([$user]));
+    expect($participant->fresh()->role)->toBe(TeamParticipantRoleEnum::MODERATOR);
+
+    $this->teamParticipanRepository->changeRoleToAdminByCollection($team, collect([$user]));
+    expect($participant->fresh()->role)->toBe(TeamParticipantRoleEnum::ADMIN);
+
+    $this->teamParticipanRepository->changeRoleToOwnerByCollection($team, collect([$user]));
+    expect($participant->fresh()->role)->toBe(TeamParticipantRoleEnum::OWNER);
+
+    $this->teamParticipanRepository->changeRoleToGuestByCollection($team, collect([$participant]));
+    expect($participant->fresh()->role)->toBe(TeamParticipantRoleEnum::GUEST);
+
+    $this->teamParticipanRepository->changeRoleToUserByCollection($team, collect([$participant]));
+    expect($participant->fresh()->role)->toBe(TeamParticipantRoleEnum::USER);
+
+    $this->teamParticipanRepository->changeRoleToPromptEngineerByCollection($team, collect([$participant]));
+    expect($participant->fresh()->role)->toBe(TeamParticipantRoleEnum::PROMPT_ENGINEER);
+
+    $this->teamParticipanRepository->changeRoleToModeratorByCollection($team, collect([$participant]));
+    expect($participant->fresh()->role)->toBe(TeamParticipantRoleEnum::MODERATOR);
+
+    $this->teamParticipanRepository->changeRoleToAdminByCollection($team, collect([$participant]));
+    expect($participant->fresh()->role)->toBe(TeamParticipantRoleEnum::ADMIN);
+
+    $this->teamParticipanRepository->changeRoleToOwnerByCollection($team, collect([$participant]));
+    expect($participant->fresh()->role)->toBe(TeamParticipantRoleEnum::OWNER);
 });
 
 it('Attach a new user to the team', function (): void {
