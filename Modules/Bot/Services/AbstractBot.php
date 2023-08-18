@@ -11,7 +11,6 @@ use Modules\Bot\Contracts\Service\BotProcessHandlerContract;
 use Modules\Bot\Contracts\Service\BotWebhookContract;
 use Modules\Bot\Entities\Bot\Bot;
 use Telegram\Bot\Api as TelegramClient;
-use Telegram\Bot\Laravel\Facades\Telegram;
 
 abstract class AbstractBot
 {
@@ -53,7 +52,11 @@ abstract class AbstractBot
     {
         $telegram = new TelegramClient(token: $this->bot->config->token);
 
-        $telegram->addCommands(Telegram::parseBotCommands($this->bot->config->commands ?? []));
+        if (! empty($commands = $this->bot->config->commands ?? [])) {
+            foreach ($commands as $command) {
+                $telegram->addCommand($command);
+            }
+        }
 
         return $telegram;
     }
