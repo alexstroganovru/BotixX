@@ -19,8 +19,6 @@ final class BindServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->repositories();
-
-        $this->services();
     }
 
     private function repositories(): void
@@ -29,9 +27,5 @@ final class BindServiceProvider extends ServiceProvider
         $this->app->bind(BotLogRepositoryContract::class, BotLogRepository::class);
         $this->app->bind(BotDataRepositoryContract::class, BotDataRepository::class);
         $this->app->bind(BotRepositoryContract::class, BotRepository::class);
-    }
-
-    private function services(): void
-    {
     }
 }
