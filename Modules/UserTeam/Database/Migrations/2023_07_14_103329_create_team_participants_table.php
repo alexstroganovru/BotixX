@@ -31,7 +31,10 @@ return new class() extends Migration
         Schema::create('team_participant_statuses', static function (Blueprint $table): void {
             $table->uuid();
 
-            $table->foreignIdFor(TeamParticipant::class, 'participant_id')->constrained('team_participants', 'uuid')->cascadeOnUpdate()->cascadeOnDelete();
+            $table->foreignIdFor(TeamParticipant::class, 'participant_id')
+                ->constrained('team_participants', 'uuid')
+                ->cascadeOnUpdate()
+                ->cascadeOnDelete();
 
             $table->foreignIdFor(User::class, 'user_id')->nullable()->constrained('users', 'uuid')->nullOnDelete();
 

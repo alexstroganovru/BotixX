@@ -33,7 +33,10 @@ return new class() extends Migration
         Schema::create('team_statuses', static function (Blueprint $table): void {
             $table->uuid();
 
-            $table->foreignIdFor(Team::class, 'team_id')->constrained('teams', 'uuid')->cascadeOnUpdate()->cascadeOnDelete();
+            $table->foreignIdFor(Team::class, 'team_id')
+                ->constrained('teams', 'uuid')
+                ->cascadeOnUpdate()
+                ->cascadeOnDelete();
 
             $table->foreignIdFor(User::class, 'user_id')->nullable()->constrained('users', 'uuid')->nullOnDelete();
 
@@ -45,7 +48,10 @@ return new class() extends Migration
         Schema::create('team_data', static function (Blueprint $table): void {
             $table->uuid();
 
-            $table->foreignIdFor(Team::class, 'team_id')->constrained('teams', 'uuid')->cascadeOnUpdate()->cascadeOnDelete();
+            $table->foreignIdFor(Team::class, 'team_id')
+                ->constrained('teams', 'uuid')
+                ->cascadeOnUpdate()
+                ->cascadeOnDelete();
 
             $table->foreignIdFor(User::class, 'user_id')->nullable()->constrained('users', 'uuid')->nullOnDelete();
 
