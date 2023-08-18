@@ -43,4 +43,13 @@ enum TeamParticipantRoleEnum: int
             default => throw new InvalidArgumentException(),
         };
     }
+
+    public static function fromTelegramStatus(string $status): self
+    {
+        return match ($status) {
+            'creator' => self::OWNER,
+            'administrator' => self::ADMIN,
+            default => throw new InvalidArgumentException(),
+        };
+    }
 }

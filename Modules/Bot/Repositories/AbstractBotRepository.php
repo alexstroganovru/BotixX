@@ -41,10 +41,13 @@ abstract readonly class AbstractBotRepository extends BaseRepository implements 
 
     public function identification(Team $team, User $user): Team
     {
-        return Team::query()->whereHas('participant')->with([
-            'participant' => static fn ($query) => $query->where('user_id', $user->getKey()),
-            'data',
-        ])->findOr($team->getKey(), static fn () => throw new TeamParticipantNotFound());
+        return Team::query()
+            ->with([
+                'participant' => static fn ($query) => $query->where('user_id', $user->getKey()),
+                'data',
+            ])
+            ->whereHas('participant', static fn ($query) => $query->where('user_id', $user->getKey()))
+            ->findOr($team->getKey(), static fn () => throw new TeamParticipantNotFound());
     }
 
     public function identificationAndAddParticipantIfNotFound(Team $team, User $user): Team

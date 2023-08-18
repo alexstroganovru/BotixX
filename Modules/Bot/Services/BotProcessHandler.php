@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Services;
 
+use InvalidArgumentException;
 use Modules\Bot\Contracts\Repository\BaseBotRepositoryContract;
 use Modules\Bot\Contracts\Service\BotProcessHandlerContract;
 use Modules\Bot\Entities\Bot\Bot;
@@ -17,6 +18,7 @@ use Modules\User\Enums\User\UserStatusEnum;
 use Modules\User\Exceptions\Model\User\UserNotFound;
 use Modules\UserTeam\Entities\Team\Participant\TeamParticipant;
 use Modules\UserTeam\Entities\Team\Team;
+use Modules\UserTeam\Enums\Team\Participant\TeamParticipantRoleEnum;
 use Modules\UserTeam\Enums\Team\TeamStatusEnum;
 use Modules\UserTeam\Enums\Team\TeamTypeEnum;
 use Telegram\Bot\Api as TelegramClient;
@@ -69,12 +71,16 @@ final readonly class BotProcessHandler implements BotProcessHandlerContract
 
     public function processingTeamAdmins(Team $team): void
     {
-        $telegramAdmins = $this->client->getChatAdministrators(['chat_id' => $team->provider_id]);
+        $adminIDs = collect($this->client->getChatAdministrators(['chat_id' => $team->provider_id]))
+            ->map(fn (ChatMember $chatMember): TeamParticipant => $this->processingTeamParticipant($team, $chatMember))
+            ->map(static fn (TeamParticipant $participant): string => $participant->getKey())
+            ->toArray();
 
-        $admins = collect($telegramAdmins)->map(fn (ChatMember $chatMember): TeamParticipant => $this
-            ->processingTeamParticipant($team, $chatMember));
+        $admins = $this->repository->team()->participant()
+            ->getByRole($team, [TeamParticipantRoleEnum::ADMIN, TeamParticipantRoleEnum::OWNER])
+            ->whereNotIn('id', $adminIDs);
 
-        $this->repository->team()->participant()->syncRoleToAdmins($team, $admins);
+        $this->repository->team()->participant()->changeRoleByCollection($team, $admins, $team->data->default_role);
     }
 
     private function processingTeamParticipant(Team $team, ChatMember $chatMember): TeamParticipant
@@ -82,12 +88,22 @@ final readonly class BotProcessHandler implements BotProcessHandlerContract
         $request = CreateUserWithDataByTelegramRequest::fromTelegramUser($chatMember->user);
 
         try {
+            $role = TeamParticipantRoleEnum::fromTelegramStatus($chatMember->status);
+        } catch (InvalidArgumentException) {
+            $role = null;
+        }
+        try {
             $user = $this->repository->user()->findByTelegram($request->telegram_id);
         } catch (UserNotFound) {
             $user = $this->repository->user()->createWithDataByTelegram($request);
         }
 
         $team = $this->repository->identificationAndAddParticipantIfNotFound($team, $user);
+
+        ! $role && $role = $team->data->default_role ?? TeamParticipantRoleEnum::GUEST;
+
+        $team->participant->role !== $role &&
+        $this->repository->team()->participant()->changeRoleByUser($team, $user, $role);
 
         return $team->participant;
     }
