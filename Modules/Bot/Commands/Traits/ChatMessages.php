@@ -62,9 +62,10 @@ trait ChatMessages
     {
         is_string($message) && $message = new DefaultMessage(text: $message);
 
-        return array_merge([
+        return [
             'chat_id' => $this->getChat()->id,
             'message_thread_id' => $this->getMessage()->message_thread_id,
-        ], $message->toArray());
+            ...$message->toArray(),
+        ];
     }
 }

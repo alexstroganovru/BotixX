@@ -24,7 +24,7 @@ trait Messaging
 {
     public function sendMessage(SendMessageRequestContract $request): TelegramMessage
     {
-        return $this->client->sendMessage($request->toArray());
+        return $this->client->sendMessage($this->prepareRequest($request));
     }
 
     public function replyMessage(ReplyMessageRequestContract $request): TelegramMessage
@@ -122,5 +122,13 @@ trait Messaging
     public function sendDice(MessageRequestContract $request): TelegramMessage
     {
         // TODO: Implement sendDice() method for Telegram.
+    }
+
+    private function prepareRequest(MessageRequestContract $request): array
+    {
+        return array_filter([
+            ...$request->toArray(),
+            'reply_markup' => $request->reply_markup,
+        ]);
     }
 }
