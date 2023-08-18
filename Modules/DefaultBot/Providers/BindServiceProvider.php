@@ -14,17 +14,11 @@ final class BindServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->repositories();
-
-        $this->services();
     }
 
     private function repositories(): void
     {
         $this->app->bind(DefaultBotRepositoryContract::class, DefaultBotRepository::class);
         $this->app->bind(BaseBotRepositoryContract::class, DefaultBotRepository::class);
-    }
-
-    private function services(): void
-    {
     }
 }
