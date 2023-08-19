@@ -1,7 +1,9 @@
 {
-  "artBot.message.start.group.text": "Hello this is group chat",
-  "artBot.message.start.private.text": "Hello this is private chat",
-  "artBot.message.start.private.buttons.chats": "\uD83D\uDCAC  Show all my chats",
-  "artBot.message.start.private.buttons.help": "ℹ\uFE0F  Needed help",
-  "artBot.message.start.private.buttons.settings": "⚙\uFE0F  Settings"
+  "artBot.start.group.text": "Hello this is group chat",
+  "artBot.start.private.text": "Hello this is private chat",
+  "artBot.start.private.buttons.chats": "\uD83D\uDCAC  Show all my chats",
+  "artBot.start.private.buttons.help": "ℹ\uFE0F  Needed help",
+  "artBot.start.private.buttons.settings": "⚙\uFE0F  Settings",
+  "artBot.chats.list.text": "",
+  "artBot.settings.list.text": ""
 }

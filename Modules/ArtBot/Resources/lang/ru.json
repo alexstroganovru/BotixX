@@ -1,7 +1,9 @@
 {
-  "artBot.message.start.group.text": "Привет это групповой чат",
-  "artBot.message.start.private.text": "Привет это приватный чат",
-  "artBot.message.start.private.buttons.chats": "\uD83D\uDCAC Покажи все мои чаты",
-  "artBot.message.start.private.buttons.help": "ℹ\uFE0F Нужная помощь",
-  "artBot.message.start.private.buttons.settings": "⚙\uFE0F Настройки"
+  "artBot.start.group.text": "Привет это групповой чат",
+  "artBot.start.private.text": "Привет это приватный чат",
+  "artBot.start.private.buttons.chats": "\uD83D\uDCAC Покажи все мои чаты",
+  "artBot.start.private.buttons.help": "ℹ\uFE0F Нужна помощь",
+  "artBot.start.private.buttons.settings": "⚙\uFE0F Настройки",
+  "artBot.chats.list.text": "",
+  "artBot.settings.list.text": ""
 }
