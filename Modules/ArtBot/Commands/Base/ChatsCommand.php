@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace Modules\ArtBot\Commands\Base;
 
-use Modules\ArtBot\Messages\Chats\StartChatsMessage;
+use Modules\ArtBot\Messages\Chats\ListChatsMessage;
 use Modules\Bot\Commands\AbstractCommand;
+use Modules\Bot\Contracts\Command\CommandForPrivate;
 
-class ChatsCommand extends AbstractCommand
+class ChatsCommand extends AbstractCommand implements CommandForPrivate
 {
     protected string $name = 'chats';
 
@@ -15,8 +16,10 @@ class ChatsCommand extends AbstractCommand
 
     protected bool $removeReplyMessage = true;
 
-    public function run(): void
+    public function runToPrivate(): void
     {
-        $this->typing()->sendMessage(new StartChatsMessage());
+        $buttons = []; // TODO: add buttons
+
+        $this->typing()->sendMessage(new ListChatsMessage(buttons: $buttons));
     }
 }

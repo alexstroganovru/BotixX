@@ -6,10 +6,11 @@ namespace Modules\ArtBot\Messages\Chats;
 
 use Modules\Bot\Messages\AbstractTextMessage;
 
-final class StartChatsMessage extends AbstractTextMessage
+final class ListChatsMessage extends AbstractTextMessage
 {
     public function __construct(
-        public string $text = 'bot.chats.list',
+        public string $text = 'artBot.chats.list.text',
+        public array $buttons = [],
     ) {
     }
 }

@@ -4,32 +4,29 @@ declare(strict_types=1);
 
 namespace Modules\ArtBot\Commands\Base;
 
-use Modules\ArtBot\Messages\Start\StartChannelMessage;
 use Modules\ArtBot\Messages\Start\StartGroupMessage;
 use Modules\ArtBot\Messages\Start\StartPrivateMessage;
 use Modules\Bot\Commands\AbstractCommand;
-use Modules\Bot\Exceptions\Command\BotChatTypeNotInit;
-use Modules\UserTeam\Enums\Team\TeamTypeEnum;
+use Modules\Bot\Contracts\Command\CommandForGroup;
+use Modules\Bot\Contracts\Command\CommandForPrivate;
 
-class StartCommand extends AbstractCommand
+class StartCommand extends AbstractCommand implements CommandForGroup, CommandForPrivate
 {
     protected string $name = 'start';
 
-    protected array $aliases = ['restart'];
+    protected array $aliases = ['s', 'restart'];
 
     protected string $description = 'Start/restart of the bot';
 
     protected bool $removeReplyMessage = true;
 
-    public function run(): void
+    public function runToPrivate(): void
     {
-        $this->typing();
+        $this->typing()->sendMessage(new StartPrivateMessage());
+    }
 
-        match (TeamTypeEnum::fromTelegramChatType($this->getChat()->type)) {
-            TeamTypeEnum::PRIVATE => $this->sendMessage(new StartPrivateMessage()),
-            TeamTypeEnum::CHANNEL => $this->sendMessage(new StartChannelMessage()),
-            TeamTypeEnum::GROUP => $this->sendMessage(new StartGroupMessage()),
-            default => throw new BotChatTypeNotInit(),
-        };
+    public function runToGroup(): void
+    {
+        $this->typing()->sendMessage(new StartGroupMessage());
     }
 }

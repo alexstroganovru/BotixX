@@ -9,7 +9,7 @@ use Modules\Bot\Messages\AbstractTextMessage;
 class StartGroupMessage extends AbstractTextMessage
 {
     public function __construct(
-        public string $text = 'artBot.message.start.group.text',
+        public string $text = 'artBot.start.group.text',
         public array $buttons = [],
     ) {
     }
