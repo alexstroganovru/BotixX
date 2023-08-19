@@ -68,6 +68,13 @@ final class BotCommandHandler implements BotCommandHandlerContract
     ) {
     }
 
+    public function setCommandData(TelegramCommandData $commandData): self
+    {
+        $this->commandData = $commandData;
+
+        return $this;
+    }
+
     public function setTeam(Team $team): self
     {
         $this->team = $team;
@@ -98,7 +105,7 @@ final class BotCommandHandler implements BotCommandHandlerContract
 
     public function init(TelegramCommandData $commandData): void
     {
-        $this->commandData = $commandData;
+        $this->setCommandData($commandData);
 
         $this->setUser($this->findOrCreateUser());
 
