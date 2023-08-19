@@ -26,9 +26,9 @@ trait Participants
         return $this->participantList()->moderator();
     }
 
-    public function prompt_engineers(): Builder
+    public function promptEngineers(): Builder
     {
-        return $this->participantList()->prompt_engineer();
+        return $this->participantList()->promptEngineer();
     }
 
     public function users(): Builder
