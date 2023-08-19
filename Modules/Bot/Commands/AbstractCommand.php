@@ -7,13 +7,17 @@ namespace Modules\Bot\Commands;
 use Modules\Bot\Commands\Traits\ChatActions;
 use Modules\Bot\Commands\Traits\ChatMessages;
 use Modules\Bot\Contracts\Command\CommandContract;
+use Modules\Bot\Contracts\Command\CommandForChannel;
+use Modules\Bot\Contracts\Command\CommandForGroup;
+use Modules\Bot\Contracts\Command\CommandForPrivate;
 use Modules\Bot\Contracts\Exception\ToTelegramException;
 use Modules\Bot\Contracts\Message\MessageContract;
 use Modules\Bot\Contracts\Repository\BotRepositoryContract;
 use Modules\Bot\Contracts\Service\BotContract;
-use Modules\Bot\Messages\Alert\FatalErrorMessageAlertMessage;
+use Modules\Bot\Messages\Alert\FatalErrorAlert;
 use Modules\Bot\Messages\Base\DefaultMessage;
 use Modules\Bot\Services\BotManager;
+use Modules\UserTeam\Enums\Team\TeamTypeEnum;
 use Telegram\Bot\Commands\Command;
 use Telegram\Bot\Objects\Chat as TelegramChat;
 use Telegram\Bot\Objects\Message as TelegramMessage;
@@ -34,7 +38,7 @@ abstract class AbstractCommand extends Command implements CommandContract
         try {
             $this->beforeHandle();
 
-            $this->run();
+            $this->runHandle();
 
             $this->afterHandle();
         } catch (Throwable $e) {
@@ -42,11 +46,38 @@ abstract class AbstractCommand extends Command implements CommandContract
         }
     }
 
+    public function run(): void
+    {
+    }
+
     public function beforeHandle(): void
     {
         $this->botService = $this->makeBotService();
 
         $this->botService->commandHandler()->init($this->getUpdate());
+    }
+
+    public function runHandle(): void
+    {
+        $type = TeamTypeEnum::fromTelegramChatType($this->getChat()->type);
+
+        if ($this instanceof CommandForPrivate && $type === TeamTypeEnum::PRIVATE) {
+            $this->runToPrivate();
+            return;
+        }
+
+        if ($this instanceof CommandForChannel && $type === TeamTypeEnum::CHANNEL) {
+            $this->runToChannel();
+            return;
+        }
+
+        $types = [TeamTypeEnum::GROUP, TeamTypeEnum::CHANNEL];
+        if ($this instanceof CommandForGroup && in_array($type, $types, true)) {
+            $this->runToGroup();
+            return;
+        }
+
+        $this->run();
     }
 
     public function afterHandle(): void
@@ -76,7 +107,7 @@ abstract class AbstractCommand extends Command implements CommandContract
 
         report($throwable);
 
-        $this->sendMessage(new FatalErrorMessageAlertMessage());
+        $this->sendMessage(new FatalErrorAlert());
     }
 
     protected function getMessage(): TelegramMessage
