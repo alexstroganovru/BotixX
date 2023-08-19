@@ -6,10 +6,10 @@ namespace Modules\Bot\Messages\Alert\Team;
 
 use Modules\Bot\Messages\AbstractAlertMessage;
 
-class TeamProcessedMessage extends AbstractAlertMessage
+class InitNewTeamAlert extends AbstractAlertMessage
 {
     public function __construct(
-        public string $text = 'bot.team.processed',
+        public string $text = 'bot.team.init',
     ) {
     }
 }

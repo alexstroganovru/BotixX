@@ -10,7 +10,7 @@ use Modules\Bot\Contracts\Service\BotProcessHandlerContract;
 use Modules\Bot\Entities\Bot\Bot;
 use Modules\Bot\Jobs\Bot\Messaging\SendMessageToBot;
 use Modules\Bot\Jobs\Bot\Processing\ProcessingTeamAdmins;
-use Modules\Bot\Messages\Alert\Team\TeamProcessedMessage;
+use Modules\Bot\Messages\Alert\Team\TeamProcessedAlert;
 use Modules\Services\ExtServices\Messages\Telegram\Data\Message\SendMessageRequest;
 use Modules\User\Data\User\Provider\Telegram\CreateUserWithDataByTelegramRequest;
 use Modules\User\Entities\User\User;
@@ -58,7 +58,7 @@ final readonly class BotProcessHandler implements BotProcessHandlerContract
             $this->bot,
             SendMessageRequest::from(array_merge([
                 'chat_id' => $team->provider_id,
-            ], (new TeamProcessedMessage())->toArray()))
+            ], (new TeamProcessedAlert())->toArray()))
         );
     }
 
