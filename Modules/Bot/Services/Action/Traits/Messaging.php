@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\Bot\Services\Traits\Actions;
+namespace Modules\Bot\Services\Action\Traits;
 
 use Modules\Bot\Contracts\Data\Job\Bot\Messaging\CopyMessageRequestContract;
 use Modules\Bot\Contracts\Data\Job\Bot\Messaging\DeleteMessageRequestContract;

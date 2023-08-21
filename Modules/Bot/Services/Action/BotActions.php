@@ -2,17 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\Bot\Services;
+namespace Modules\Bot\Services\Action;
 
 use Modules\Bot\Contracts\Repository\BaseBotRepositoryContract;
 use Modules\Bot\Contracts\Service\BotActionsContract;
 use Modules\Bot\Entities\Bot\Bot;
-use Modules\Bot\Services\Traits\Actions;
 use Telegram\Bot\Api as TelegramClient;
 
 final readonly class BotActions implements BotActionsContract
 {
-    use Actions\Messaging;
+    use Traits\Messaging;
 
     public function __construct(
         private Bot $bot,
