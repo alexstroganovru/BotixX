@@ -11,6 +11,8 @@ use Modules\Bot\Contracts\Service\BotProcessHandlerContract;
 use Modules\Bot\Contracts\Service\BotWebhookContract;
 use Modules\Bot\Entities\Bot\Bot;
 use Modules\Bot\Repositories\BotRepository;
+use Modules\Bot\Services\Action\BotActions;
+use Modules\Bot\Services\Command\BotCommandHandler;
 use Telegram\Bot\Api as TelegramClient;
 
 abstract class AbstractBot
