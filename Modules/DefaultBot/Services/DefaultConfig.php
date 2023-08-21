@@ -6,9 +6,9 @@ namespace Modules\DefaultBot\Services;
 
 use Modules\Bot\Entities\Bot\Bot;
 use Modules\Bot\Enums\Bot\BotTypeEnum;
-use Modules\Bot\Services\Providers\AbstractTelegramBotConfig;
+use Modules\Bot\Services\Config\AbstractBotConfigForTelegram;
 
-final class DefaultConfig extends AbstractTelegramBotConfig
+final class DefaultConfig extends AbstractBotConfigForTelegram
 {
     public static function fromModel(Bot $bot): self
     {

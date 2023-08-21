@@ -19,6 +19,7 @@ use Modules\Task\Entities\Task;
 use Modules\User\Database\factories\UserFactory;
 use Modules\User\Entities\Traits\Statuses;
 use Modules\UserTeam\Entities\Team\Participant\TeamParticipant;
+use Modules\UserTeam\Enums\Team\Participant\TeamParticipantRoleEnum;
 
 class User extends Authenticatable
 {

@@ -2,13 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\Bot\Services\Providers;
+namespace Modules\Bot\Services\Config;
 
 use Modules\Bot\Enums\Bot\BotProviderEnum;
 use Modules\Bot\Enums\Bot\BotTypeEnum;
-use Modules\Bot\Services\AbstractBotConfig;
 
-abstract class AbstractTelegramBotConfig extends AbstractBotConfig
+abstract class AbstractBotConfigForTelegram extends AbstractBotConfig
 {
     protected array $default_commands = [];
 
