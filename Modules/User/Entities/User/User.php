@@ -111,6 +111,11 @@ class User extends Authenticatable
         return $this->through('teamParticipantList')->has('participant_list')->latest();
     }
 
+    public function ownTeamList(): HasManyThrough
+    {
+        return $this->teamList()->where('team_participants.role', TeamParticipantRoleEnum::OWNER);
+    }
+
     protected static function newFactory(): UserFactory
     {
         return UserFactory::new();

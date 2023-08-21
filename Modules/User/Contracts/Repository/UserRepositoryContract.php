@@ -12,6 +12,8 @@ interface UserRepositoryContract
 {
     public function data(): UserDataRepositoryContract;
 
+    public function team(): UserTeamRepositoryContract;
+
     // ---
 
     public function existsBy(int|string|User $login): bool;

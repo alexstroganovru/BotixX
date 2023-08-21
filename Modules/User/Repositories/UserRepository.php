@@ -12,6 +12,7 @@ use Modules\User\Contracts\Repository\Trait\HasProviders;
 use Modules\User\Contracts\Repository\Trait\HasStatus;
 use Modules\User\Contracts\Repository\UserDataRepositoryContract;
 use Modules\User\Contracts\Repository\UserRepositoryContract;
+use Modules\User\Contracts\Repository\UserTeamRepositoryContract;
 use Modules\User\Data\User\CreateUserDataRequest;
 use Modules\User\Data\User\CreateUserRequest;
 use Modules\User\Data\User\CreateUserWithDataRequest;
@@ -29,12 +30,18 @@ final readonly class UserRepository extends BaseRepository implements HasProvide
 
     public function __construct(
         public UserDataRepositoryContract $data,
+        public UserTeamRepositoryContract $team,
     ) {
     }
 
     public function data(): UserDataRepositoryContract
     {
         return $this->data;
+    }
+
+    public function team(): UserTeamRepositoryContract
+    {
+        return $this->team;
     }
 
     // ---
