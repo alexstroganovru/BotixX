@@ -10,7 +10,6 @@ use Illuminate\Database\Eloquent\Builder;
 use Modules\Bot\Commands\AI\MidJourney\MidJourneyAutoCommand;
 use Modules\Bot\Commands\AI\MidJourney\MidJourneyCommand;
 use Modules\Bot\Commands\AI\MidJourney\MidJourneyInitCommand;
-use Modules\Bot\Commands\AI\OpenAi\GPT\OpenAiGptCommand;
 use Modules\Bot\Commands\AI\OpenAi\GPT\v3\OpenAiGpt3AutoCommand;
 use Modules\Bot\Commands\AI\OpenAi\GPT\v3\OpenAiGpt3Command;
 use Modules\Bot\Commands\AI\OpenAi\GPT\v3\OpenAiGpt3InitCommand;
@@ -77,7 +76,9 @@ readonly class BotRepository extends BaseRepository implements BotRepositoryCont
     {
         return [
             'midJourney' => [
-                InitMidJourneyCommand::class,
+                MidJourneyCommand::class,
+                MidJourneyInitCommand::class,
+                MidJourneyAutoCommand::class,
             ],
         ];
     }
