@@ -14,7 +14,7 @@ class StartCommand extends AbstractCommand implements CommandForGroup, CommandFo
 {
     protected string $name = 'start';
 
-    protected array $aliases = ['s', 'restart'];
+    protected array $aliases = ['s', 'restart', 'rs'];
 
     protected string $description = 'Start/restart of the bot';
 
