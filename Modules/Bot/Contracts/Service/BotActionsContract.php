@@ -22,4 +22,6 @@ interface BotActionsContract
     public function copyMessage(CopyMessageRequestContract $request): TelegramMessage;
 
     public function deleteMessage(DeleteMessageRequestContract $request): bool;
+
+    public function getMenuCommands(): array;
 }

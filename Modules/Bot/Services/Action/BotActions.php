@@ -11,6 +11,7 @@ use Telegram\Bot\Api as TelegramClient;
 
 final readonly class BotActions implements BotActionsContract
 {
+    use Traits\MenuCommands;
     use Traits\Messaging;
 
     public function __construct(
