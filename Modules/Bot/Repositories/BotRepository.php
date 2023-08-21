@@ -7,7 +7,16 @@ namespace Modules\Bot\Repositories;
 use App\Repositories\BaseRepository;
 use DB;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Bot\Commands\AI\MidJourney\InitMidJourneyCommand;
+use Modules\Bot\Commands\AI\MidJourney\MidJourneyAutoCommand;
+use Modules\Bot\Commands\AI\MidJourney\MidJourneyCommand;
+use Modules\Bot\Commands\AI\MidJourney\MidJourneyInitCommand;
+use Modules\Bot\Commands\AI\OpenAi\GPT\OpenAiGptCommand;
+use Modules\Bot\Commands\AI\OpenAi\GPT\v3\OpenAiGpt3AutoCommand;
+use Modules\Bot\Commands\AI\OpenAi\GPT\v3\OpenAiGpt3Command;
+use Modules\Bot\Commands\AI\OpenAi\GPT\v3\OpenAiGpt3InitCommand;
+use Modules\Bot\Commands\AI\OpenAi\GPT\v4\OpenAiGpt4AutoCommand;
+use Modules\Bot\Commands\AI\OpenAi\GPT\v4\OpenAiGpt4Command;
+use Modules\Bot\Commands\AI\OpenAi\GPT\v4\OpenAiGpt4InitCommand;
 use Modules\Bot\Commands\Base\DevCommand;
 use Modules\Bot\Commands\Base\HelpCommand;
 use Modules\Bot\Contracts\Data\Entity\Bot\AddBotLogRequestContract;
@@ -56,15 +65,15 @@ readonly class BotRepository extends BaseRepository implements BotRepositoryCont
 
     // ---
 
-    public static function getCommands(): array
+    public static function getCommandList(): array
     {
         return [
             HelpCommand::class,
-            DevCommand::class,
+            'dev',
         ];
     }
 
-    public static function getCommandGroups(): array
+    public static function getGroupCommandList(): array
     {
         return [
             'midJourney' => [
@@ -73,11 +82,25 @@ readonly class BotRepository extends BaseRepository implements BotRepositoryCont
         ];
     }
 
-    public static function getSharedCommands(): array
+    public static function getGroupCommand(string $command, bool $cache = true): ?array
+    {
+        $groupCommands = $cache ? config('telegram.command_groups') : self::getGroupCommandList();
+
+        return $groupCommands[$command] ?? null;
+    }
+
+    public static function getSharedCommandList(): array
     {
         return [
             'dev' => DevCommand::class,
         ];
+    }
+
+    public static function getSharedCommand(string $command, bool $cache = true): ?string
+    {
+        $sharedCommands = $cache ? config('telegram.shared_commands') : self::getSharedCommandList();
+
+        return $sharedCommands[$command] ?? null;
     }
 
     // ---

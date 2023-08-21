@@ -24,11 +24,15 @@ interface BotRepositoryContract
 
     public static function getAllBotConfigByArray(): array;
 
-    public static function getCommands(): array;
+    public static function getCommandList(): array;
 
-    public static function getCommandGroups(): array;
+    public static function getGroupCommandList(): array;
 
-    public static function getSharedCommands(): array;
+    public static function getGroupCommand(string $command, bool $cache = true): ?array;
+
+    public static function getSharedCommandList(): array;
+
+    public static function getSharedCommand(string $command, bool $cache = true): ?string;
 
     public function existsBy(int|string|Bot $bot): bool;
 

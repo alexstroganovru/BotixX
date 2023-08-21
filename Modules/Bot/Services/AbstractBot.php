@@ -10,6 +10,7 @@ use Modules\Bot\Contracts\Service\BotCommandHandlerContract;
 use Modules\Bot\Contracts\Service\BotProcessHandlerContract;
 use Modules\Bot\Contracts\Service\BotWebhookContract;
 use Modules\Bot\Entities\Bot\Bot;
+use Modules\Bot\Repositories\BotRepository;
 use Telegram\Bot\Api as TelegramClient;
 
 abstract class AbstractBot
@@ -52,12 +53,31 @@ abstract class AbstractBot
     {
         $telegram = new TelegramClient(token: $this->bot->config->token);
 
-        if (! empty($commands = $this->bot->config->commands ?? [])) {
-            foreach ($commands as $command) {
-                $telegram->addCommand($command);
-            }
-        }
+        $commands = $this->makeCommandsData();
+
+        ! empty($commands) && $telegram->addCommands($commands);
 
         return $telegram;
+    }
+
+    private function makeCommandsData(): array
+    {
+        $commands = [];
+
+        foreach (array_merge(BotRepository::getCommandList(), $this->bot->config->commands ?? []) as $command) {
+            if (! class_exists($command)) {
+                $sharedCommand = BotRepository::getSharedCommand($command);
+                ! empty($sharedCommand) && $commands[] = $sharedCommand;
+
+                $groupCommand = BotRepository::getGroupCommand($command);
+                is_array($groupCommand) && $commands = [...$commands, ...$groupCommand];
+
+                continue;
+            }
+
+            $commands[] = $command;
+        }
+
+        return $commands;
     }
 }
