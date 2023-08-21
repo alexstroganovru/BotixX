@@ -10,7 +10,8 @@ use Modules\Bot\Contracts\Service\BotProcessHandlerContract;
 use Modules\Bot\Entities\Bot\Bot;
 use Modules\Bot\Jobs\Bot\Messaging\SendMessageToBot;
 use Modules\Bot\Jobs\Bot\Processing\ProcessingTeamAdmins;
-use Modules\Bot\Messages\Alert\Team\TeamProcessedAlert;
+use Modules\Bot\Messages\Alert\Team\TeamGroupProcessedAlert;
+use Modules\Bot\Messages\Alert\Team\TeamPrivateProcessedAlert;
 use Modules\Services\ExtServices\Messages\Telegram\Data\Message\SendMessageRequest;
 use Modules\User\Data\User\Provider\Telegram\CreateUserWithDataByTelegramRequest;
 use Modules\User\Entities\User\User;
@@ -21,6 +22,7 @@ use Modules\UserTeam\Entities\Team\Team;
 use Modules\UserTeam\Enums\Team\Participant\TeamParticipantRoleEnum;
 use Modules\UserTeam\Enums\Team\TeamStatusEnum;
 use Modules\UserTeam\Enums\Team\TeamTypeEnum;
+use Modules\UserTeam\Exceptions\TeamTypeNotInit;
 use Telegram\Bot\Api as TelegramClient;
 use Telegram\Bot\Objects\ChatMember;
 
@@ -54,11 +56,15 @@ final readonly class BotProcessHandler implements BotProcessHandlerContract
         $team->status === TeamStatusEnum::NEW &&
         $this->repository->team()->changeStatusToActive($team);
 
+        $message = match ($team->type) {
+            TeamTypeEnum::GROUP => (new TeamGroupProcessedAlert())->toArray(),
+            TeamTypeEnum::PRIVATE => (new TeamPrivateProcessedAlert())->toArray(),
+            default => throw new TeamTypeNotInit()
+        };
+
         SendMessageToBot::dispatch(
             $this->bot,
-            SendMessageRequest::from(array_merge([
-                'chat_id' => $team->provider_id,
-            ], (new TeamProcessedAlert())->toArray()))
+            SendMessageRequest::from(array_merge($message, ['chat_id' => $team->provider_id]))
         );
     }
 

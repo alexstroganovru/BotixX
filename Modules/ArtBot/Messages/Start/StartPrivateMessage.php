@@ -7,7 +7,7 @@ namespace Modules\ArtBot\Messages\Start;
 use Modules\Bot\Data\Command\KeyboardConfig;
 use Modules\Bot\Messages\AbstractTextMessage;
 
-final class StartPrivateMessage extends AbstractTextMessage
+class StartPrivateMessage extends AbstractTextMessage
 {
     public function __construct(
         public string $text = 'artBot.start.private.text',

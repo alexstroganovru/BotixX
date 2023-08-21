@@ -10,7 +10,6 @@ class StartGroupMessage extends AbstractTextMessage
 {
     public function __construct(
         public string $text = 'artBot.start.group.text',
-        public array $buttons = [],
     ) {
     }
 }
