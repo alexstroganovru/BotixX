@@ -4,13 +4,12 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Messages\Alert\Team;
 
-use Modules\ArtBot\Messages\Start\StartGroupMessage;
+use Modules\Bot\Messages\AbstractAlertMessage;
 
-class TeamGroupProcessedAlert extends StartGroupMessage
+class TeamGroupProcessedAlert extends AbstractAlertMessage
 {
     public function __construct(
         public string $text = 'bot.team.processed',
     ) {
-        parent::__construct(text: $this->text);
     }
 }
