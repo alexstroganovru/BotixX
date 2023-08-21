@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\Bot\Services\Traits;
+namespace Modules\Bot\Services\Command\Traits;
 
 use App\Enums\LanguageEnum;
 

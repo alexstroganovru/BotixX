@@ -54,7 +54,9 @@ abstract class AbstractCommand extends Command implements CommandContract
     {
         $this->botService = $this->makeBotService();
 
-        $this->botService->commandHandler()->init($this->getUpdate());
+        $commandService = $this->botService->commandHandler();
+
+        method_exists($commandService, 'init') && $commandService->init($this->getUpdate());
     }
 
     public function runHandle(): void

@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\Bot\Services;
+namespace Modules\Bot\Services\Command;
 
 use App\Enums\LanguageEnum;
+use Illuminate\Support\Collection;
 use Modules\Bot\Contracts\Repository\BaseBotRepositoryContract;
 use Modules\Bot\Contracts\Service\BotCommandHandlerContract;
 use Modules\Bot\Entities\Bot\Bot;
@@ -34,7 +35,8 @@ use Modules\Bot\Jobs\Bot\Processing\LinkingUserToBot;
 use Modules\Bot\Jobs\Bot\Processing\ProcessingTeam;
 use Modules\Bot\Jobs\Bot\Processing\ProcessingTeamParticipants;
 use Modules\Bot\Jobs\Bot\Processing\ProcessingUser;
-use Modules\Bot\Services\Traits\HasLanguage;
+use Modules\Bot\Services\Command\Traits\HasCommandData;
+use Modules\Bot\Services\Command\Traits\HasLanguage;
 use Modules\User\Data\User\Provider\Telegram\CreateUserWithDataByTelegramRequest;
 use Modules\User\Entities\User\User;
 use Modules\User\Enums\User\UserStatusEnum;
@@ -45,34 +47,24 @@ use Modules\UserTeam\Enums\Team\Participant\TeamParticipantStatusEnum;
 use Modules\UserTeam\Enums\Team\TeamStatusEnum;
 use Modules\UserTeam\Enums\Team\TeamTypeEnum;
 use Modules\UserTeam\Exceptions\Model\Team\TeamNotFound;
-use Modules\UserTeam\Jobs\AddLogToTeam;
 use Telegram\Bot\Api as TelegramClient;
 use Telegram\Bot\Objects\Chat as TelegramChat;
-use Telegram\Bot\Objects\Update as TelegramCommandData;
 use Telegram\Bot\Objects\User as TelegramUser;
 
 final class BotCommandHandler implements BotCommandHandlerContract
 {
+    use HasCommandData;
     use HasLanguage;
 
     private User $user;
 
     private Team $team;
 
-    private TelegramCommandData $commandData;
-
     public function __construct(
         private readonly Bot $bot,
         private readonly TelegramClient $client,
         private readonly BaseBotRepositoryContract $repository,
     ) {
-    }
-
-    public function setCommandData(TelegramCommandData $commandData): self
-    {
-        $this->commandData = $commandData;
-
-        return $this;
     }
 
     public function setTeam(Team $team): self
@@ -99,25 +91,6 @@ final class BotCommandHandler implements BotCommandHandlerContract
     public function getUser(): User
     {
         return $this->checkInit()->user;
-    }
-
-    // ---
-
-    public function init(TelegramCommandData $commandData): void
-    {
-        $this->setCommandData($commandData);
-
-        $this->setUser($this->findOrCreateUser());
-
-        $team = $this->repository->identificationAndAddParticipantIfNotFound($this->findOrCreateTeam(), $this->user);
-
-        $this->setTeam($team);
-
-        $this->setLanguage(language: $this->team?->data?->language ?? $this->language);
-
-        AddLogToTeam::dispatch($this->team, $this->commandData->toArray());
-
-        $this->checkAccess();
     }
 
     // ---
@@ -164,7 +137,7 @@ final class BotCommandHandler implements BotCommandHandlerContract
 
     private function checkInit(): self
     {
-        ! $this->commandData && throw new BotCommandHandlerNotInitException();
+        ! $this->getCommandData() && throw new BotCommandHandlerNotInitException();
 
         return $this;
     }
