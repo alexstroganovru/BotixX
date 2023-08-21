@@ -80,6 +80,16 @@ readonly class BotRepository extends BaseRepository implements BotRepositoryCont
                 MidJourneyInitCommand::class,
                 MidJourneyAutoCommand::class,
             ],
+            'gpt3' => [
+                OpenAiGpt3Command::class,
+                OpenAiGpt3InitCommand::class,
+                OpenAiGpt3AutoCommand::class,
+            ],
+            'gtp4' => [
+                OpenAiGpt4Command::class,
+                OpenAiGpt4InitCommand::class,
+                OpenAiGpt4AutoCommand::class,
+            ],
         ];
     }
 
