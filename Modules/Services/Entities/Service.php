@@ -15,7 +15,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Cache;
 use Modules\Services\Contracts\Data\Service\CreateServiceSettingRequestContract;
 use Modules\Services\Database\factories\ServiceFactory;
-use Modules\Services\Entities\Traits\Statuses;
 use Modules\Services\Enums\Service\ServiceProviderEnum;
 use Modules\Task\Entities\Task;
 
@@ -25,7 +24,7 @@ class Service extends BaseModel implements HasLog
     use HasFactory;
     use HasUser;
     use SoftDeletes;
-    use Statuses;
+    use Traits\Statuses;
 
     public const CACHE_SETTING_TIME = (60 * 15);
 

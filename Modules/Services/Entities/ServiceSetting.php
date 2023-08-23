@@ -12,14 +12,13 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Cache;
 use Modules\Services\Contracts\Data\Service\ServiceConfigDataContract;
 use Modules\Services\Database\factories\ServiceSettingFactory;
-use Modules\Services\Entities\Traits\StatusesSetting;
 
 class ServiceSetting extends BaseModel
 {
     use HasFactory;
     use HasUser;
     use SoftDeletes;
-    use StatusesSetting;
+    use Traits\StatusesSetting;
 
     public const CACHE_SETTING_TIME = (60 * 15);
 
