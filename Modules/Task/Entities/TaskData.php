@@ -9,14 +9,13 @@ use App\Models\Traits\CreatedAt;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Modules\Services\Enums\Service\ServiceProviderEnum;
 use Modules\Task\Database\factories\TaskDataFactory;
-use Modules\Task\Entities\Traits\Accesses;
 use Modules\Task\Enums\Task\TaskAccessEnum;
 
 class TaskData extends BaseModel
 {
-    use Accesses;
     use CreatedAt;
     use HasFactory;
+    use Traits\Accesses;
 
     protected $fillable = ['access', 'provider', 'action'];
 

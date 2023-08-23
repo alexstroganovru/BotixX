@@ -17,7 +17,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Services\Entities\Service;
 use Modules\Services\Entities\ServiceSetting;
 use Modules\Task\Database\factories\TaskFactory;
-use Modules\Task\Entities\Traits\Statuses;
 
 class Task extends BaseModel implements HasLog
 {
@@ -25,7 +24,7 @@ class Task extends BaseModel implements HasLog
     use HasFactory;
     use HasUser;
     use SoftDeletes;
-    use Statuses;
+    use Traits\Statuses;
 
     public const MORPH_ALIAS = 'task';
 
