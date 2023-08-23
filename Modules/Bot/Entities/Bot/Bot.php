@@ -8,6 +8,7 @@ use App\Contracts\Model\HasLog;
 use App\Models\BaseModel;
 use App\Models\Traits\HasAlias;
 use App\Models\Traits\HasUser;
+use App\Models\Traits\Slug;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -20,13 +21,13 @@ use Modules\Bot\Entities\Traits\Statuses;
 use Modules\Bot\Entities\Traits\Types;
 use Modules\Bot\Enums\Bot\BotProviderEnum;
 use Modules\User\Entities\User\User;
-use Str;
 
 class Bot extends BaseModel implements HasLog
 {
     use HasAlias;
     use HasFactory;
     use HasUser;
+    use Slug;
     use SoftDeletes;
     use Statuses;
     use Types;
@@ -90,23 +91,18 @@ class Bot extends BaseModel implements HasLog
         );
     }
 
+    /*
+     * REMOVE IF LOOK
     protected static function boot(): void
     {
         parent::boot();
 
-        self::creating(static function (self $model): void {
-            // TODO: Add a check so that the slug does not repeat
-            ! isset($model->slug) &&
-            $model->slug = Str::password(length: 5, numbers: false, symbols: false);
-        });
-        /*
-         * REMOVE IF LOOK
         self::saving(static function (self $model): void {
             // TODO: An incomprehensible error when appends adds fields to the query when adding
             unset($model->config);
         });
-        */
     }
+    */
 
     protected static function newFactory(): BotFactory
     {
