@@ -34,7 +34,7 @@ final readonly class TeamParticipantRepository extends BaseRepository implements
             return $this->existsByParticipantEntity($team, $user);
         }
 
-        return $team->participantList()->whereKey($user)->orWhere('user_id', $user)->exists();
+        return $team->participant()->whereKey($user)->orWhere('user_id', $user)->exists();
     }
 
     public function existsByUser(Team $team, string|User $user): bool
@@ -52,7 +52,7 @@ final readonly class TeamParticipantRepository extends BaseRepository implements
 
     public function existsByUserId(Team $team, string $userId): bool
     {
-        return $team->participantList()->where('user_id', $userId)->exists();
+        return $team->participant()->where('user_id', $userId)->exists();
     }
 
     public function existsByUserEntity(Team $team, User $user): bool
@@ -75,7 +75,7 @@ final readonly class TeamParticipantRepository extends BaseRepository implements
 
     public function existsByParticipantId(Team $team, string $participantId): bool
     {
-        return $team->participantList()->whereKey($participantId)->exists();
+        return $team->participant()->whereKey($participantId)->exists();
     }
 
     public function existsByParticipantEntity(Team $team, TeamParticipant $participant): bool
@@ -102,7 +102,7 @@ final readonly class TeamParticipantRepository extends BaseRepository implements
 
     public function findByUserId(Team $team, string $userId): TeamParticipant
     {
-        return $team->participantList()->where('user_id', $userId)
+        return $team->participant()->where('user_id', $userId)
             ->firstOr(static fn () => throw new TeamParticipantNotFound());
     }
 
@@ -113,7 +113,7 @@ final readonly class TeamParticipantRepository extends BaseRepository implements
 
     public function findByParticipantId(Team $team, string $participantId): TeamParticipant
     {
-        return $team->participantList()->whereKey($participantId)
+        return $team->participant()->whereKey($participantId)
             ->firstOr(static fn () => throw new TeamParticipantNotFound());
     }
 
