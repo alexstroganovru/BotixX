@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\ArtBot\Commands\Base;
+namespace Modules\ArtBot\Commands\Chats;
 
+use Modules\ArtBot\Messages\Chats\ListChatsEmptyAlert;
 use Modules\ArtBot\Messages\Chats\ListChatsMessage;
 use Modules\Bot\Commands\AbstractCommand;
 use Modules\Bot\Contracts\Command\CommandForPrivate;
@@ -22,6 +23,7 @@ class ChatsCommand extends AbstractCommand implements CommandForPrivate
 
         $teams = $this->botService->commandHandler()->getUserTeams();
 
-        $this->sendMessage(new ListChatsMessage(list: $teams));
+        $teams->isEmpty() ? $this->sendMessage(new ListChatsEmptyAlert()) :
+            $this->sendMessage(new ListChatsMessage(list: $teams));
     }
 }

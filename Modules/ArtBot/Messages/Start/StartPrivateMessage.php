@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Modules\ArtBot\Messages\Start;
 
-use Modules\ArtBot\Messages\AbstractArtBotMessage;
+use Modules\ArtBot\Messages\AbstractArtBotMessageWithMenu;
 use Modules\Bot\Data\Command\KeyboardConfig;
 use Modules\Bot\Enums\Message\KeyboardTypeEnum;
 
-class StartPrivateMessage extends AbstractArtBotMessage
+class StartPrivateMessage extends AbstractArtBotMessageWithMenu
 {
     public function __construct(
         public string $text = 'artBot.start.private.text',

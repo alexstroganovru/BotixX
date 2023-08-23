@@ -4,6 +4,8 @@
   "artBot.start.private.buttons.chats": "\uD83D\uDCAC  Show all my chats",
   "artBot.start.private.buttons.help": "ℹ\uFE0F  Needed help",
   "artBot.start.private.buttons.settings": "⚙\uFE0F  Settings",
-  "artBot.chats.list.text": "",
-  "artBot.settings.list.text": ""
+  "artBot.chats.list.text": "Список чатов",
+  "artBot.chats.list.text.alert.isEmpty": "Список чатов пуст",
+  "artBot.chats.personal": "Ваш личный чат",
+  "artBot.settings.list.text": "Settings"
 }
