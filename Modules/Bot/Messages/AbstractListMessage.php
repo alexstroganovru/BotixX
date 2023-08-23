@@ -9,7 +9,7 @@ use Illuminate\Support\Collection;
 use Modules\Bot\Contracts\Message\ListMessageContract;
 use Modules\Bot\Data\Command\ButtonData;
 
-abstract class AbstractListMessage extends AbstractTextMessage implements ListMessageContract
+abstract class AbstractListMessage extends AbstractTextMessageWithMenu implements ListMessageContract
 {
     public Collection $list;
 

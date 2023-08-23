@@ -8,4 +8,5 @@ use Modules\Bot\Contracts\Message\MessageContract;
 
 abstract class AbstractMessage implements MessageContract
 {
+    abstract public function toArray(): array;
 }
