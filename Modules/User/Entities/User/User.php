@@ -99,12 +99,26 @@ class User extends Authenticatable
 
     public function team(): HasOneThrough
     {
-        return $this->through('teamParticipantList')->has('participant')->latest();
+        return $this->hasOneThrough(
+            Team::class,
+            TeamParticipant::class,
+            'user_id',
+            'uuid',
+            'uuid',
+            'team_id'
+        )->latest();
     }
 
     public function teamList(): HasManyThrough
     {
-        return $this->through('teamParticipantList')->has('participant_list')->latest();
+        return $this->hasManyThrough(
+            Team::class,
+            TeamParticipant::class,
+            'user_id',
+            'uuid',
+            'uuid',
+            'team_id'
+        )->latest();
     }
 
     public function ownTeamList(): HasManyThrough
