@@ -14,6 +14,11 @@ trait Slug
 
     protected int|string $fieldByGenerationSlug = 5;
 
+    public function getSlug(): string
+    {
+        return $this->{$this->getSlugFieldName()};
+    }
+
     public function canMassChangeSlug(): bool
     {
         return $this->canMassChangeSlug;
@@ -39,7 +44,7 @@ trait Slug
         });
     }
 
-    public function generateUniqueSlug(): string
+    private function generateUniqueSlug(): string
     {
         if (is_int($this->fieldByGenerationSlug)) {
             return $this->autogenerateUniqueSlug();
@@ -55,7 +60,7 @@ trait Slug
         return $slug;
     }
 
-    public function autogenerateUniqueSlug(): string
+    private function autogenerateUniqueSlug(): string
     {
         $slug = $this->generateSlug((int) $this->fieldByGenerationSlug);
 
