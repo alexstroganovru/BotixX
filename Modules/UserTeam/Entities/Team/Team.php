@@ -24,8 +24,7 @@ class Team extends BaseModel implements HasLog
     use HasAlias;
     use HasFactory;
     use HasUser;
-    use Participants;
-    use Roles;
+    use Slug;
     use SoftDeletes;
     use Traits\Participants;
     use Traits\Roles;
