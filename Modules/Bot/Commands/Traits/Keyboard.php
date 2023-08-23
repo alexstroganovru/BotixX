@@ -6,6 +6,7 @@ namespace Modules\Bot\Commands\Traits;
 
 use Modules\Bot\Data\Command\ButtonData;
 use Modules\Bot\Data\Command\KeyboardConfig;
+use Modules\Bot\Enums\Message\KeyboardTypeEnum;
 use Telegram\Bot\Keyboard\Button as TelegramButton;
 use Telegram\Bot\Keyboard\Keyboard as TelegramKeyboard;
 
@@ -13,14 +14,14 @@ trait Keyboard
 {
     public function keyboard(array $buttons, KeyboardConfig $config = new KeyboardConfig()): TelegramKeyboard
     {
-        return $this->makeKeyboard($buttons, $config);
+        return $this->generateKeyboard($buttons, $config);
     }
 
     public function emptyKeyboard(KeyboardConfig $config): TelegramKeyboard
     {
         $keyboard = TelegramKeyboard::make();
 
-        $config->isInline && $keyboard->inline();
+        $config->type->addListToTheText() && $keyboard->inline();
 
         $keyboard->setResizeKeyboard($config->resizeKeyboard);
         $keyboard->setOneTimeKeyboard($config->isOneTime);
@@ -32,7 +33,7 @@ trait Keyboard
 
     public function interfaceKeyboard(array $buttons, bool $isOneTime = false): TelegramKeyboard
     {
-        return $this->keyboard($buttons, new KeyboardConfig(isInline: false, isOneTime: $isOneTime));
+        return $this->keyboard($buttons, new KeyboardConfig(type: KeyboardTypeEnum::APP, isOneTime: $isOneTime));
     }
 
     public function interfaceOneTimeKeyboard(array $buttons): TelegramKeyboard
@@ -57,51 +58,66 @@ trait Keyboard
 
     public function button(ButtonData $attributes): TelegramButton
     {
-        return $this->makeKeyboardButton($attributes);
+        return $this->generateKeyboardButton($attributes);
     }
 
     public function inlineButton(ButtonData $attributes): TelegramButton
     {
-        return $this->makeKeyboardButton($attributes);
+        return $this->generateKeyboardButton($attributes);
     }
 
-    private function makeKeyboard(array $buttons, KeyboardConfig $config): TelegramKeyboard
+    protected function generateKeyboardList(array $buttons): array
+    {
+        return array_map(
+            fn (string|array|ButtonData $button): ButtonData => $this->generateButtonData($button),
+            array_filter($buttons)
+        );
+    }
+
+    protected function generateButtonData(string|array|ButtonData $data): ButtonData
+    {
+        if ($data instanceof ButtonData) {
+            return $data;
+        }
+
+        is_string($data) && $data = ['text' => $data];
+
+        return ButtonData::from(array_merge($data, ['text' => __($data['text'])]));
+    }
+
+    private function generateKeyboard(array $buttons, KeyboardConfig $config): TelegramKeyboard
     {
         $keyboard = $this->emptyKeyboard($config);
 
         if (! array_is_list($buttons)) {
-            $keyboard->row([$this->generateKeyboardButton($buttons)]);
+            $keyboard->row([$this->makeKeyboardButton($buttons)]);
 
             return $keyboard;
         }
 
         foreach (array_filter($buttons) as $row) {
-            array_is_list($row) ? $keyboard->row($this->generateKeyboardRow($row)) :
-                $keyboard->row([$this->generateKeyboardButton($row)]);
+            array_is_list($row) ? $keyboard->row($this->makeKeyboardRow($row)) :
+                $keyboard->row([$this->makeKeyboardButton($row)]);
         }
 
         return $keyboard;
     }
 
-    private function generateKeyboardRow(array $row): array
+    private function makeKeyboardRow(array $row): array
     {
         return array_map(
-            fn (string|array|ButtonData $button): array => $this->generateKeyboardButton($button),
+            fn (string|array|ButtonData $button): array => $this->makeKeyboardButton($button),
             array_filter($row)
         );
     }
 
-    private function makeKeyboardButton(ButtonData $data): TelegramButton
+    private function generateKeyboardButton(string|array|ButtonData $data): TelegramButton
     {
-        return TelegramKeyboard::button(array_filter($data->toArray()));
+        return TelegramKeyboard::button(array_filter($this->generateButtonData($data)->toArray()));
     }
 
-    private function generateKeyboardButton(string|array|ButtonData $button): array
+    private function makeKeyboardButton(string|array|ButtonData $button): array
     {
-        is_string($button) && $button = ['text' => $button];
-
-        is_array($button) && $button = ButtonData::from(array_merge($button, ['text' => __($button['text'])]));
-
-        return $this->makeKeyboardButton($button)->toArray();
+        return $this->generateKeyboardButton($button)->toArray();
     }
 }
