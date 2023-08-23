@@ -23,9 +23,7 @@ class SettingsCommand extends AbstractCommand implements CommandForGroup, Comman
 
     public function runToPrivate(): void
     {
-        $buttons = []; // TODO: add buttons
-
-        $this->typing()->sendMessage(new ListSettingsMessage(buttons: $buttons));
+        $this->typing()->sendMessage(new ListSettingsMessage());
     }
 
     public function runToGroup(): void

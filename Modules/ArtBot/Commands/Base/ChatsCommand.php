@@ -18,8 +18,10 @@ class ChatsCommand extends AbstractCommand implements CommandForPrivate
 
     public function runToPrivate(): void
     {
-        $buttons = []; // TODO: add buttons
+        $this->typing();
 
-        $this->typing()->sendMessage(new ListChatsMessage(buttons: $buttons));
+        $teams = $this->botService->commandHandler()->getUserTeams();
+
+        $this->sendMessage(new ListChatsMessage(list: $teams));
     }
 }
