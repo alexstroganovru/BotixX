@@ -13,6 +13,6 @@ final readonly class UserTeamRepository extends BaseRepository implements UserTe
 {
     public function getAvailableForManagement(User $user): Collection
     {
-        return $user->ownTeamList()->with('data')->get();
+        return $user->ownTeamList()->with('data')->oldest()->get();
     }
 }
