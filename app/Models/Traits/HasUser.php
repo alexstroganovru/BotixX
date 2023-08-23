@@ -7,9 +7,9 @@ use Modules\User\Entities\User\User;
 
 trait HasUser
 {
-    public bool $canMassChangeUserId = false;
+    protected bool $canMassChangeUserId = false;
 
-    public string $userIdFieldName = 'user_id';
+    protected string $userIdFieldName = 'user_id';
 
     public function canMassChangeUserId(): bool
     {

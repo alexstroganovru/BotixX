@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 trait HasParent
 {
-    public string $parentIdFieldName = 'parent_id';
+    protected string $parentIdFieldName = 'parent_id';
 
     public function getParentIdFieldName(): string
     {
