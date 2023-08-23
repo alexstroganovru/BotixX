@@ -17,8 +17,9 @@ use Modules\Bot\Entities\Bot\Bot;
 use Modules\Services\Entities\Service;
 use Modules\Task\Entities\Task;
 use Modules\User\Database\factories\UserFactory;
-use Modules\User\Entities\Traits\Statuses;
+use Modules\User\Entities\Traits;
 use Modules\UserTeam\Entities\Team\Participant\TeamParticipant;
+use Modules\UserTeam\Entities\Team\Team;
 use Modules\UserTeam\Enums\Team\Participant\TeamParticipantRoleEnum;
 
 class User extends Authenticatable
@@ -28,7 +29,7 @@ class User extends Authenticatable
     use HasFactory;
     use Notifiable;
     use SoftDeletes;
-    use Statuses;
+    use Traits\Statuses;
     use Uuid;
 
     public const MORPH_ALIAS = 'user';
@@ -94,11 +95,6 @@ class User extends Authenticatable
     public function task(): HasOne
     {
         return $this->taskList()->one();
-    }
-
-    public function teamParticipantList(): HasMany
-    {
-        return $this->hasMany(TeamParticipant::class, 'user_id');
     }
 
     public function team(): HasOneThrough

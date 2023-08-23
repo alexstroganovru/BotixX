@@ -9,14 +9,14 @@ use App\Models\Traits\CreatedAt;
 use App\Models\Traits\Language;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Modules\User\Database\factories\UserDataFactory;
-use Modules\User\Entities\Traits\Names;
+use Modules\User\Entities\Traits;
 
 class UserData extends BaseModel
 {
     use CreatedAt;
     use HasFactory;
     use Language;
-    use Names;
+    use Traits\Names;
 
     protected $fillable = [
         'username',
