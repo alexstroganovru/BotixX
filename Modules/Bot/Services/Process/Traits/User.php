@@ -2,20 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\Bot\Services;
+namespace Modules\Bot\Services\Process\Traits;
 
 use InvalidArgumentException;
-use Modules\Bot\Contracts\Repository\BaseBotRepositoryContract;
-use Modules\Bot\Contracts\Service\BotProcessHandlerContract;
-use Modules\Bot\Entities\Bot\Bot;
 use Modules\Bot\Jobs\Bot\Messaging\SendMessageToBot;
 use Modules\Bot\Jobs\Bot\Processing\ProcessingTeamAdmins;
 use Modules\Bot\Messages\Alert\Team\TeamGroupProcessedAlert;
 use Modules\Bot\Messages\Alert\Team\TeamPrivateProcessedAlert;
 use Modules\Services\ExtServices\Messages\Telegram\Data\Message\SendMessageRequest;
 use Modules\User\Data\User\Provider\Telegram\CreateUserWithDataByTelegramRequest;
-use Modules\User\Entities\User\User;
-use Modules\User\Enums\User\UserStatusEnum;
 use Modules\User\Exceptions\Model\User\UserNotFound;
 use Modules\UserTeam\Entities\Team\Participant\TeamParticipant;
 use Modules\UserTeam\Entities\Team\Team;
@@ -23,31 +18,10 @@ use Modules\UserTeam\Enums\Team\Participant\TeamParticipantRoleEnum;
 use Modules\UserTeam\Enums\Team\TeamStatusEnum;
 use Modules\UserTeam\Enums\Team\TeamTypeEnum;
 use Modules\UserTeam\Exceptions\TeamTypeNotInit;
-use Telegram\Bot\Api as TelegramClient;
 use Telegram\Bot\Objects\ChatMember;
 
-final readonly class BotProcessHandler implements BotProcessHandlerContract
+trait User
 {
-    public function __construct(
-        private Bot $bot,
-        private TelegramClient $client,
-        private BaseBotRepositoryContract $repository,
-    ) {
-    }
-
-    public function linkingUserToBot(User $user): void
-    {
-        ! $this->repository->bot()->participant()->existsBy($this->bot, $user) &&
-        $this->repository->bot()->participant()->attach($this->bot, $user);
-    }
-
-    public function processingUser(User $user): void
-    {
-        $user->status === UserStatusEnum::NEW &&
-        $this->repository->user()->changeStatusToActive($user);
-        // TODO: Process the received user data
-    }
-
     public function processingTeam(Team $team): void
     {
         // TODO: Process the received chat data

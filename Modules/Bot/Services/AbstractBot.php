@@ -13,6 +13,7 @@ use Modules\Bot\Entities\Bot\Bot;
 use Modules\Bot\Repositories\BotRepository;
 use Modules\Bot\Services\Action\BotActions;
 use Modules\Bot\Services\Command\BotCommandHandler;
+use Modules\Bot\Services\Process\BotProcessHandler;
 use Telegram\Bot\Api as TelegramClient;
 
 abstract class AbstractBot
