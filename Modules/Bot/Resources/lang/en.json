@@ -9,6 +9,7 @@
   "bot.user.hasProblem": "During the work, an error occurred... Temporarily, access is suspended. I will fix everything as soon as possible and give you access again :)",
   "bot.user.blocked": "Your account has been blocked from accessing me",
   "bot.user.closed": "User is closed",
+  "bot.user.isNotThisTeam": "You are not a member of this chat",
   "bot.team.init": "Chat is new",
   "bot.team.processing": "Chat is processing",
   "bot.team.suspended": "Chat is suspended",
