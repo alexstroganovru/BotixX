@@ -13,7 +13,7 @@ abstract class BaseModel extends Model
 
     protected $guarded = ['uuid'];
 
-    protected $hidden = ['uuid', 'pivot'];
+    protected $hidden = ['uuid', 'pivot', 'laravel_through_key', 'deleted_at'];
 
     protected $casts = [
         'created_at' => 'datetime:d.m.Y H:i',
