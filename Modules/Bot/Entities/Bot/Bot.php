@@ -17,8 +17,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Cache;
 use Modules\Bot\Contracts\Service\BotConfigContract;
 use Modules\Bot\Database\factories\BotFactory;
-use Modules\Bot\Entities\Traits\Statuses;
-use Modules\Bot\Entities\Traits\Types;
+use Modules\Bot\Entities\Traits;
 use Modules\Bot\Enums\Bot\BotProviderEnum;
 use Modules\User\Entities\User\User;
 
@@ -29,8 +28,8 @@ class Bot extends BaseModel implements HasLog
     use HasUser;
     use Slug;
     use SoftDeletes;
-    use Statuses;
-    use Types;
+    use Traits\Statuses;
+    use Traits\Types;
 
     public const CACHE_SETTING_TIME = (60 * 15);
 
