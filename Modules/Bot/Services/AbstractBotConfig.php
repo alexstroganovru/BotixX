@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\Bot\Services\Config;
+namespace Modules\Bot\Services;
 
 use Modules\Bot\Contracts\Service\BotConfigContract;
 

@@ -8,9 +8,9 @@ use Modules\ArtBot\Commands\Base\StartCommand;
 use Modules\ArtBot\Commands\Chats\ChatsCommand;
 use Modules\Bot\Entities\Bot\Bot;
 use Modules\Bot\Enums\Bot\BotTypeEnum;
-use Modules\Bot\Services\Config\AbstractBotConfigForTelegram;
+use Modules\Bot\Services\Provider\Telegram\AbstractTelegramConfig;
 
-final class ArtBotConfig extends AbstractBotConfigForTelegram
+final class ArtBotConfig extends AbstractTelegramConfig
 {
     protected array $default_commands = [
         StartCommand::class,
