@@ -11,7 +11,7 @@ use Modules\Bot\Contracts\Service\BotFactoryContract;
 use Modules\Bot\Entities\Bot\Bot;
 use Modules\Bot\Enums\Bot\BotProviderEnum;
 use Modules\Bot\Enums\Bot\BotTypeEnum;
-use Modules\Bot\Exceptions\BotNotInitProviderException;
+use Modules\Bot\Exceptions\BotNotInitProvider;
 use Modules\BotixxBot\Contracts\Repository\BotixxBotRepositoryContract;
 use Modules\BotixxBot\Services\BotixxBot;
 use Modules\DefaultBot\Contracts\Repository\DefaultBotRepositoryContract;
@@ -32,7 +32,7 @@ final class BotFactory implements BotFactoryContract
     {
         return match ($this->bot->provider) {
             BotProviderEnum::TELEGRAM => $this->byTelegram(),
-            default => throw new BotNotInitProviderException(),
+            default => throw new BotNotInitProvider(),
         };
     }
 

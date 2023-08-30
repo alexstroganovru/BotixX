@@ -12,6 +12,6 @@ final class TeamParticipantRemoved extends BotException implements ToTelegramExc
 {
     public function getMessageToTelegram(): DefaultMessage
     {
-        return new DefaultMessage(text: 'bot.team.participant.removed');
+        return new DefaultMessage(text: 'bot.chat.member.removed');
     }
 }

@@ -4,148 +4,21 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Services\Command;
 
-use Modules\Bot\Contracts\Repository\BaseBotRepositoryContract;
-use Modules\Bot\Contracts\Service\BotCommandHandlerContract;
-use Modules\Bot\Entities\Bot\Bot;
-use Modules\Bot\Exceptions\Service\Bot\Team\TeamBlocked;
-use Modules\Bot\Exceptions\Service\Bot\Team\TeamClosed;
-use Modules\Bot\Exceptions\Service\Bot\Team\TeamHasProblem;
-use Modules\Bot\Exceptions\Service\Bot\Team\TeamIsNew;
-use Modules\Bot\Exceptions\Service\Bot\Team\TeamIsProcessing;
-use Modules\Bot\Exceptions\Service\Bot\Team\TeamStatusNotInit;
-use Modules\Bot\Exceptions\Service\Bot\Team\TeamStopped;
-use Modules\Bot\Exceptions\Service\Bot\Team\TeamSuspended;
-use Modules\Bot\Exceptions\Service\Bot\TeamParticipant\TeamParticipantBanned;
-use Modules\Bot\Exceptions\Service\Bot\TeamParticipant\TeamParticipantDemoted;
-use Modules\Bot\Exceptions\Service\Bot\TeamParticipant\TeamParticipantMuted;
-use Modules\Bot\Exceptions\Service\Bot\TeamParticipant\TeamParticipantRemoved;
-use Modules\Bot\Exceptions\Service\Bot\TeamParticipant\TeamParticipantStatusNotInit;
-use Modules\Bot\Exceptions\Service\Bot\User\UserBlocked;
-use Modules\Bot\Exceptions\Service\Bot\User\UserClosed;
-use Modules\Bot\Exceptions\Service\Bot\User\UserHasProblem;
-use Modules\Bot\Exceptions\Service\Bot\User\UserIsNew;
-use Modules\Bot\Exceptions\Service\Bot\User\UserIsNotThisTeam;
-use Modules\Bot\Exceptions\Service\Bot\User\UserIsProcessing;
-use Modules\Bot\Exceptions\Service\Bot\User\UserStatusNotInit;
-use Modules\Bot\Exceptions\Service\Bot\User\UserStopped;
-use Modules\Bot\Exceptions\Service\Bot\User\UserSuspended;
-use Modules\Bot\Services\Command\Traits\HasCommandData;
-use Modules\Bot\Services\Command\Traits\HasLanguage;
-use Modules\User\Entities\User\User;
-use Modules\User\Enums\User\UserStatusEnum;
-use Modules\UserTeam\Entities\Team\Team;
-use Modules\UserTeam\Enums\Team\Participant\TeamParticipantStatusEnum;
-use Modules\UserTeam\Enums\Team\TeamStatusEnum;
-use Modules\UserTeam\Enums\Team\TeamTypeEnum;
-use Telegram\Bot\Api as TelegramClient;
+use Modules\Bot\Contracts\Service\Command\BotCommandHandlerContract;
+use Modules\Bot\Contracts\Service\Command\InitBotCommandHandlerContract;
+use Modules\Bot\Contracts\Service\Command\StartBotCommandHandlerContract;
 
-final class BotCommandHandler implements BotCommandHandlerContract
+class BotCommandHandler implements BotCommandHandlerContract
 {
-    use HasCommandData;
-    use HasLanguage;
+    use Traits\CommandHandler;
 
-    private User $user;
-
-    private Team $team;
-
-    public function __construct(
-        private readonly Bot $bot,
-        private readonly TelegramClient $client,
-        private readonly BaseBotRepositoryContract $repository,
-    ) {
+    public function init(): InitBotCommandHandlerContract
+    {
+        return new InitBotCommandHandler($this->getBot(), $this->provider(), $this->repository());
     }
 
-    public function setTeam(Team $team): self
+    public function start(): StartBotCommandHandlerContract
     {
-        $this->team = $team;
-
-        return $this;
-    }
-
-    public function getTeam(): Team
-    {
-        return $this->team;
-    }
-
-    public function setUser(User $user, bool $isAutoCheck = true): self
-    {
-        ($isAutoCheck && ! $this->repository->team()->participant()->existsByUser($this->team, $user)) &&
-        throw new UserIsNotThisTeam();
-
-        $this->user = $user;
-
-        auth()->login($user);
-
-        return $this;
-    }
-
-    public function getUser(): User
-    {
-        return $this->user;
-    }
-
-    // ---
-
-    protected function checkAccess(): void
-    {
-        $this->checkAccessByUser();
-        $this->checkAccessByTeam();
-        $this->checkAccessByTeamParticipant();
-    }
-
-    private function checkAccessByUser(): void
-    {
-        if ($this->user->status === UserStatusEnum::ACTIVE || (
-            $this->user->status === UserStatusEnum::NEW &&
-            $this->team->data->type !== TeamTypeEnum::PRIVATE
-        )) {
-            return;
-        }
-
-        match ($this->user->status) {
-            UserStatusEnum::NEW => throw new UserIsNew(),
-            UserStatusEnum::QUEUE,
-            UserStatusEnum::PROCESSING => throw new UserIsProcessing(),
-            UserStatusEnum::PAUSED => throw new UserSuspended(),
-            UserStatusEnum::STOPPED => throw new UserStopped(),
-            UserStatusEnum::FAILED => throw new UserHasProblem(),
-            UserStatusEnum::BLOCKED => throw new UserBlocked(),
-            UserStatusEnum::CLOSED => throw new UserClosed(),
-            default => throw new UserStatusNotInit(),
-        };
-    }
-
-    private function checkAccessByTeam(): void
-    {
-        if ($this->team->status === TeamStatusEnum::ACTIVE) {
-            return;
-        }
-
-        match ($this->team->status) {
-            TeamStatusEnum::NEW => throw new TeamIsNew(),
-            TeamStatusEnum::QUEUE,
-            TeamStatusEnum::PROCESSING => throw new TeamIsProcessing(),
-            TeamStatusEnum::PAUSED => throw new TeamSuspended(),
-            TeamStatusEnum::STOPPED => throw new TeamStopped(),
-            TeamStatusEnum::FAILED => throw new TeamHasProblem(),
-            TeamStatusEnum::BLOCKED => throw new TeamBlocked(),
-            TeamStatusEnum::CLOSED => throw new TeamClosed(),
-            default => throw new TeamStatusNotInit(),
-        };
-    }
-
-    private function checkAccessByTeamParticipant(): void
-    {
-        if ($this->team->participant->status === TeamParticipantStatusEnum::ACTIVE) {
-            return;
-        }
-
-        match ($this->team->participant->status) {
-            TeamParticipantStatusEnum::MUTED => throw new TeamParticipantMuted(),
-            TeamParticipantStatusEnum::DEMOTED => throw new TeamParticipantDemoted(),
-            TeamParticipantStatusEnum::BANNED => throw new TeamParticipantBanned(),
-            TeamParticipantStatusEnum::REMOVED => throw new TeamParticipantRemoved(),
-            default => throw new TeamParticipantStatusNotInit(),
-        };
+        return new StartBotCommandHandler($this->getBot(), $this->provider(), $this->repository());
     }
 }

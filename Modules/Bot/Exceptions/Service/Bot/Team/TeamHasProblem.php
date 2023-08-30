@@ -12,6 +12,6 @@ final class TeamHasProblem extends BotException implements ToTelegramException
 {
     public function getMessageToTelegram(): DefaultMessage
     {
-        return new DefaultMessage(text: 'bot.team.hasProblem');
+        return new DefaultMessage(text: 'bot.chat.hasProblem');
     }
 }

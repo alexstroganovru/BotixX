@@ -7,6 +7,7 @@ namespace Modules\Bot\Commands\Traits;
 use Modules\Bot\Data\Command\ButtonData;
 use Modules\Bot\Data\Command\KeyboardConfig;
 use Modules\Bot\Enums\Message\KeyboardTypeEnum;
+use Telegram\Bot\Helpers\Emojify;
 use Telegram\Bot\Keyboard\Button as TelegramButton;
 use Telegram\Bot\Keyboard\Keyboard as TelegramKeyboard;
 
@@ -14,14 +15,27 @@ trait Keyboard
 {
     public function keyboard(array $buttons, KeyboardConfig $config = new KeyboardConfig()): TelegramKeyboard
     {
-        return $this->generateKeyboard($buttons, $config);
+        $keyboard = $this->emptyKeyboard($config);
+
+        if (! array_is_list($buttons)) {
+            $keyboard->row([$this->makeKeyboardButton($buttons)]);
+
+            return $keyboard;
+        }
+
+        foreach (array_filter($buttons) as $row) {
+            array_is_list($row) ? $keyboard->row($this->makeKeyboardRow($row)) :
+                $keyboard->row([$this->makeKeyboardButton($row)]);
+        }
+
+        return $keyboard;
     }
 
     public function emptyKeyboard(KeyboardConfig $config): TelegramKeyboard
     {
         $keyboard = TelegramKeyboard::make();
 
-        $config->type->addListToTheText() && $keyboard->inline();
+        $config->type->addListToInline() && $keyboard->inline();
 
         $keyboard->setResizeKeyboard($config->resizeKeyboard);
         $keyboard->setOneTimeKeyboard($config->isOneTime);
@@ -68,10 +82,27 @@ trait Keyboard
 
     protected function generateKeyboardList(array $buttons): array
     {
-        return array_map(
-            fn (string|array|ButtonData $button): ButtonData => $this->generateButtonData($button),
-            array_filter($buttons)
-        );
+        $listButtons = [];
+
+        if (! array_is_list($buttons)) {
+            $listButtons[] = $this->generateButtonData($buttons);
+
+            return $listButtons;
+        }
+
+        foreach (array_filter($buttons) as $row) {
+            if (array_is_list($row)) {
+                foreach ($row as $item) {
+                    $listButtons[] = $this->generateButtonData($item);
+                }
+
+                continue;
+            }
+
+            $listButtons[] = $this->generateButtonData($row);
+        }
+
+        return $listButtons;
     }
 
     protected function generateButtonData(string|array|ButtonData $data): ButtonData
@@ -82,25 +113,28 @@ trait Keyboard
 
         is_string($data) && $data = ['text' => $data];
 
-        return ButtonData::from(array_merge($data, ['text' => __($data['text'])]));
+        return $this->replaceButtonData(ButtonData::from($data));
     }
 
-    private function generateKeyboard(array $buttons, KeyboardConfig $config): TelegramKeyboard
+    protected function replaceButtonData(ButtonData $data): ButtonData
     {
-        $keyboard = $this->emptyKeyboard($config);
+        $replace = $this->getReplaceButtons();
 
-        if (! array_is_list($buttons)) {
-            $keyboard->row([$this->makeKeyboardButton($buttons)]);
+        $data->text = Emojify::text(__($data->text, $replace));
 
-            return $keyboard;
+        if (! empty($replace)) {
+            $withStaples = $this->getReplaceButtonsWithStaples();
+            $withStaplesKeys = array_keys($withStaples);
+            $withStaplesValues = array_values($withStaples);
+
+            $data->url && $data->url =
+                str_replace($withStaplesKeys, $withStaplesValues, $data->url);
+
+            $data->callback_data && $data->callback_data =
+                str_replace($withStaplesKeys, $withStaplesValues, $data->callback_data);
         }
 
-        foreach (array_filter($buttons) as $row) {
-            array_is_list($row) ? $keyboard->row($this->makeKeyboardRow($row)) :
-                $keyboard->row([$this->makeKeyboardButton($row)]);
-        }
-
-        return $keyboard;
+        return $data;
     }
 
     private function makeKeyboardRow(array $row): array

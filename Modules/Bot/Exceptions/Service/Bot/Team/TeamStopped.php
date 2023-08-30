@@ -12,6 +12,6 @@ final class TeamStopped extends BotException implements ToTelegramException
 {
     public function getMessageToTelegram(): DefaultMessage
     {
-        return new DefaultMessage(text: 'bot.team.stopped');
+        return new DefaultMessage(text: 'bot.chat.stopped');
     }
 }

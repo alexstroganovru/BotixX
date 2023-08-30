@@ -12,6 +12,6 @@ final class TeamParticipantBanned extends BotException implements ToTelegramExce
 {
     public function getMessageToTelegram(): DefaultMessage
     {
-        return new DefaultMessage(text: 'bot.team.participant.banned');
+        return new DefaultMessage(text: 'bot.chat.member.banned');
     }
 }

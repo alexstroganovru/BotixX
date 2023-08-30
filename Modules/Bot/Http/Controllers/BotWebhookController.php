@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Http\Controllers;
 
+use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use KootLabs\TelegramBotDialogs\Storages\Store as TelegramDialogsStore;
 use Modules\Bot\Contracts\Repository\BotRepositoryContract;
-use Modules\Bot\Contracts\Service\BotWebhookContract;
+use Modules\Bot\Contracts\Service\Provider\Action\BotWebhookActionContract;
 use Modules\Bot\Services\BotManager;
 use Throwable;
 
@@ -14,13 +16,16 @@ final class BotWebhookController extends Controller
 {
     public function __construct(
         private readonly BotRepositoryContract $repository,
+        private readonly TelegramDialogsStore $store,
     ) {
     }
 
     public function webhook(string $token): string
     {
         try {
-            $this->getBotWebhookByToken($token)->handle();
+            $this->getBotWebhookByToken($token)
+                ->setDialogStore($this->store)
+                ->handle();
 
             return 'ok';
         } catch (Throwable $e) {
@@ -51,10 +56,10 @@ final class BotWebhookController extends Controller
         }
     }
 
-    private function getBotWebhookByToken(string $token): BotWebhookContract
+    private function getBotWebhookByToken(string $token): BotWebhookActionContract
     {
         $bot = $this->repository->findByToken($token);
 
-        return BotManager::bot($bot)->webhook();
+        return BotManager::bot($bot)->provider()->webhook();
     }
 }

@@ -12,6 +12,6 @@ final class TeamIsProcessing extends BotException implements ToTelegramException
 {
     public function getMessageToTelegram(): DefaultMessage
     {
-        return new DefaultMessage(text: 'bot.team.processing');
+        return new DefaultMessage(text: 'bot.chat.processing');
     }
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Bot\Messages;
 
 use Modules\Bot\Contracts\Message\KeyboardMessageContract;
+use Telegram\Bot\Helpers\Emojify;
 
 abstract class AbstractTextMessageWithMenu extends AbstractTextMessage implements KeyboardMessageContract
 {
@@ -12,17 +13,12 @@ abstract class AbstractTextMessageWithMenu extends AbstractTextMessage implement
 
     public function getText(): string
     {
-        if (empty($this->getButtons()) || ! $this->getKeyboardConfig()->type->addListToTheText()) {
-            return $this->text;
-        }
+        return $this->addMenuOnText($this->text);
+    }
 
-        $menuList = $this->getButtonsToText();
-
-        if (str_contains($this->text, $this->replaceList)) {
-            return str_replace($this->replaceList, $menuList, $this->text);
-        }
-
-        return $this->text."\r\n"."\r\n".$menuList;
+    public function getTextToLanguage(): string
+    {
+        return $this->addMenuOnText(Emojify::text(__($this->text, $this->getReplace())));
     }
 
     public function toArray(): array
@@ -31,5 +27,20 @@ abstract class AbstractTextMessageWithMenu extends AbstractTextMessage implement
             'text' => $this->getTextToLanguage(),
             'reply_markup' => $this->getKeyboard(),
         ];
+    }
+
+    private function addMenuOnText(string $text): string
+    {
+        if (empty($this->getButtons()) || ! $this->getKeyboardConfig()->type->addListToText()) {
+            return $text;
+        }
+
+        $menuList = $this->getButtonsToText();
+
+        if (str_contains($text, $this->getReplaceList())) {
+            return str_replace($this->getReplaceList(), $menuList, $text);
+        }
+
+        return $text."\r\n"."\r\n".$menuList;
     }
 }

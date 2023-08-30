@@ -12,6 +12,6 @@ final class TeamParticipantMuted extends BotException implements ToTelegramExcep
 {
     public function getMessageToTelegram(): DefaultMessage
     {
-        return new DefaultMessage(text: 'bot.team.participant.muted');
+        return new DefaultMessage(text: 'bot.chat.member.muted');
     }
 }

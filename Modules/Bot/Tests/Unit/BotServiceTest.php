@@ -2,7 +2,7 @@
 
 use Modules\Bot\Services\BotManager;
 
-uses(Modules\User\Tests\TestCase::class);
+uses(Modules\Bot\Tests\TestCase::class);
 
 uses()->group('module-bot', 'services');
 

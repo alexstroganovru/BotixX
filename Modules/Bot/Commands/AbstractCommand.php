@@ -4,8 +4,13 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Commands;
 
+use App\Data\BaseData;
+use Illuminate\Validation\ValidationException;
 use Modules\Bot\Commands\Traits\ChatActions;
 use Modules\Bot\Commands\Traits\ChatMessages;
+use Modules\Bot\Commands\Traits\Dialog;
+use Modules\Bot\Commands\Traits\HasAccess;
+use Modules\Bot\Commands\Traits\HasLanguage;
 use Modules\Bot\Contracts\Command\CommandContract;
 use Modules\Bot\Contracts\Command\CommandForChannel;
 use Modules\Bot\Contracts\Command\CommandForGroup;
@@ -15,8 +20,12 @@ use Modules\Bot\Contracts\Message\MessageContract;
 use Modules\Bot\Contracts\Repository\BotRepositoryContract;
 use Modules\Bot\Contracts\Service\BotContract;
 use Modules\Bot\Messages\Alert\FatalErrorAlert;
+use Modules\Bot\Messages\Alert\MethodNotFoundAlert;
+use Modules\Bot\Messages\Alert\ValidationErrorAlert;
 use Modules\Bot\Messages\Base\DefaultMessage;
 use Modules\Bot\Services\BotManager;
+use Modules\User\Entities\User\User;
+use Modules\UserTeam\Entities\Team\Team;
 use Modules\UserTeam\Enums\Team\TeamTypeEnum;
 use Telegram\Bot\Commands\Command;
 use Telegram\Bot\Objects\Chat as TelegramChat;
@@ -28,10 +37,17 @@ abstract class AbstractCommand extends Command implements CommandContract
 {
     use ChatActions;
     use ChatMessages;
-
-    protected bool $removeReplyMessage = false;
+    use Dialog;
+    use HasAccess;
+    use HasLanguage;
 
     protected BotContract $botService;
+
+    protected User $user;
+
+    protected Team $team;
+
+    protected bool $removeReplyMessage = false;
 
     public function handle(): void
     {
@@ -54,14 +70,18 @@ abstract class AbstractCommand extends Command implements CommandContract
     {
         $this->botService = $this->makeBotService();
 
-        $commandService = $this->botService->commandHandler();
+        [$this->team, $this->user] = $this->botService->commandHandler()->init()->authorization($this->getUpdate());
 
-        method_exists($commandService, 'init') && $commandService->init($this->getUpdate());
+        $language = $this->team->data->language ?? $this->user->language ?? $this->bot->language ?? null;
+
+        method_exists($this, 'setLanguage') && $language && $this->setLanguage($language);
+
+        method_exists($this, 'checkAccess') && $this->checkAccess();
     }
 
     public function runHandle(): void
     {
-        $type = TeamTypeEnum::fromTelegramChatType($this->getChat()->type);
+        $type = $this->team->data->type;
 
         if ($this instanceof CommandForPrivate && $type === TeamTypeEnum::PRIVATE) {
             $this->runToPrivate();
@@ -79,7 +99,8 @@ abstract class AbstractCommand extends Command implements CommandContract
             return;
         }
 
-        $this->run();
+        method_exists($this, 'runDialog') &&
+        $this->hasDialog() ? $this->runDialog() : $this->run();
     }
 
     public function afterHandle(): void
@@ -91,19 +112,22 @@ abstract class AbstractCommand extends Command implements CommandContract
     {
         is_string($throwable) && $throwable = new DefaultMessage(text: $throwable);
 
+        $throwable instanceof ToTelegramException && $throwable = $throwable->getMessageToTelegram();
+
         if ($throwable instanceof MessageContract) {
+            $throwable instanceof MethodNotFoundAlert && $this->removeReplyMessage = false;
             $this->sendMessage($throwable);
+            return;
+        }
+
+        if ($throwable instanceof ValidationException) {
+            $this->sendMessage((new ValidationErrorAlert())->setErrors($throwable->errors()));
             return;
         }
 
         $classMethodName = 'handle'.class_basename($throwable);
         if (method_exists(self::class, $classMethodName)) {
             $this->{$classMethodName}();
-            return;
-        }
-
-        if ($throwable instanceof ToTelegramException) {
-            $this->sendMessage($throwable->getMessageToTelegram());
             return;
         }
 

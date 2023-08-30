@@ -13,13 +13,18 @@ enum KeyboardTypeEnum: int
 
     case TEXT = 3;
 
-    public function addListToTheText(): bool
+    public function addListToText(): bool
     {
-        return ! in_array($this->value, [self::HYBRID, self::TEXT], true);
+        return in_array($this, [self::HYBRID, self::TEXT], true);
     }
 
-    public function addListToTheKeyboard(): bool
+    public function addListToInline(): bool
     {
-        return ! in_array($this->value, [self::HYBRID, self::INLINE, self::APP], true);
+        return in_array($this, [self::HYBRID, self::INLINE], true);
+    }
+
+    public function addListToKeyboard(): bool
+    {
+        return in_array($this, [self::HYBRID, self::INLINE, self::APP], true);
     }
 }

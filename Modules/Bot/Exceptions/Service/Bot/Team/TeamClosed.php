@@ -12,6 +12,6 @@ final class TeamClosed extends BotException implements ToTelegramException
 {
     public function getMessageToTelegram(): DefaultMessage
     {
-        return new DefaultMessage(text: 'bot.team.closed');
+        return new DefaultMessage(text: 'bot.chat.closed');
     }
 }

@@ -68,7 +68,7 @@ readonly class BotRepository extends BaseRepository implements BotRepositoryCont
     {
         return [
             HelpCommand::class,
-            'dev',
+            DevCommand::class,
         ];
     }
 

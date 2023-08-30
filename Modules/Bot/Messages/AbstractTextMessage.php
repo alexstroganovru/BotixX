@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Bot\Messages;
 
 use Modules\Bot\Contracts\Message\TextMessageContract;
+use Telegram\Bot\Helpers\Emojify;
 
 abstract class AbstractTextMessage extends AbstractMessage implements TextMessageContract
 {
@@ -33,7 +34,7 @@ abstract class AbstractTextMessage extends AbstractMessage implements TextMessag
 
     public function getTextToLanguage(): string
     {
-        return __($this->getText(), $this->getReplace());
+        return Emojify::text(__($this->getText(), $this->getReplace()));
     }
 
     public function getReplace(): array

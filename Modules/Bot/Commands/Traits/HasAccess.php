@@ -1,0 +1,97 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Modules\Bot\Commands\Traits;
+
+use Modules\Bot\Exceptions\Service\Bot\Team\TeamBlocked;
+use Modules\Bot\Exceptions\Service\Bot\Team\TeamClosed;
+use Modules\Bot\Exceptions\Service\Bot\Team\TeamHasProblem;
+use Modules\Bot\Exceptions\Service\Bot\Team\TeamIsNew;
+use Modules\Bot\Exceptions\Service\Bot\Team\TeamIsProcessing;
+use Modules\Bot\Exceptions\Service\Bot\Team\TeamStatusNotInit;
+use Modules\Bot\Exceptions\Service\Bot\Team\TeamStopped;
+use Modules\Bot\Exceptions\Service\Bot\Team\TeamSuspended;
+use Modules\Bot\Exceptions\Service\Bot\TeamParticipant\TeamParticipantBanned;
+use Modules\Bot\Exceptions\Service\Bot\TeamParticipant\TeamParticipantDemoted;
+use Modules\Bot\Exceptions\Service\Bot\TeamParticipant\TeamParticipantMuted;
+use Modules\Bot\Exceptions\Service\Bot\TeamParticipant\TeamParticipantRemoved;
+use Modules\Bot\Exceptions\Service\Bot\TeamParticipant\TeamParticipantStatusNotInit;
+use Modules\Bot\Exceptions\Service\Bot\User\UserBlocked;
+use Modules\Bot\Exceptions\Service\Bot\User\UserClosed;
+use Modules\Bot\Exceptions\Service\Bot\User\UserHasProblem;
+use Modules\Bot\Exceptions\Service\Bot\User\UserIsNew;
+use Modules\Bot\Exceptions\Service\Bot\User\UserIsProcessing;
+use Modules\Bot\Exceptions\Service\Bot\User\UserStatusNotInit;
+use Modules\Bot\Exceptions\Service\Bot\User\UserStopped;
+use Modules\Bot\Exceptions\Service\Bot\User\UserSuspended;
+use Modules\User\Enums\User\UserStatusEnum;
+use Modules\UserTeam\Enums\Team\Participant\TeamParticipantStatusEnum;
+use Modules\UserTeam\Enums\Team\TeamStatusEnum;
+use Modules\UserTeam\Enums\Team\TeamTypeEnum;
+
+trait HasAccess
+{
+    protected function checkAccess(): void
+    {
+        $this->checkAccessByUser();
+        $this->checkAccessByTeam();
+        $this->checkAccessByTeamParticipant();
+    }
+
+    private function checkAccessByUser(): void
+    {
+        if ($this->user->status === UserStatusEnum::ACTIVE || (
+            $this->user->status === UserStatusEnum::NEW &&
+            $this->team->data->type !== TeamTypeEnum::PRIVATE
+        )) {
+            return;
+        }
+
+        match ($this->user->status) {
+            UserStatusEnum::NEW => throw new UserIsNew(),
+            UserStatusEnum::QUEUE,
+            UserStatusEnum::PROCESSING => throw new UserIsProcessing(),
+            UserStatusEnum::PAUSED => throw new UserSuspended(),
+            UserStatusEnum::STOPPED => throw new UserStopped(),
+            UserStatusEnum::FAILED => throw new UserHasProblem(),
+            UserStatusEnum::BLOCKED => throw new UserBlocked(),
+            UserStatusEnum::CLOSED => throw new UserClosed(),
+            default => throw new UserStatusNotInit(),
+        };
+    }
+
+    private function checkAccessByTeam(): void
+    {
+        if ($this->team->status === TeamStatusEnum::ACTIVE) {
+            return;
+        }
+
+        match ($this->team->status) {
+            TeamStatusEnum::NEW => throw new TeamIsNew(),
+            TeamStatusEnum::QUEUE,
+            TeamStatusEnum::PROCESSING => throw new TeamIsProcessing(),
+            TeamStatusEnum::PAUSED => throw new TeamSuspended(),
+            TeamStatusEnum::STOPPED => throw new TeamStopped(),
+            TeamStatusEnum::FAILED => throw new TeamHasProblem(),
+            TeamStatusEnum::BLOCKED => throw new TeamBlocked(),
+            TeamStatusEnum::CLOSED => throw new TeamClosed(),
+            default => throw new TeamStatusNotInit(),
+        };
+    }
+
+    private function checkAccessByTeamParticipant(): void
+    {
+        if ($this->team->participant->status === TeamParticipantStatusEnum::ACTIVE) {
+            return;
+        }
+
+        match ($this->team->participant->status) {
+            TeamParticipantStatusEnum::MUTED => throw new TeamParticipantMuted(),
+            TeamParticipantStatusEnum::DEMOTED => throw new TeamParticipantDemoted(),
+            TeamParticipantStatusEnum::BANNED => throw new TeamParticipantBanned(),
+            TeamParticipantStatusEnum::REMOVED => throw new TeamParticipantRemoved(),
+            default => throw new TeamParticipantStatusNotInit(),
+        };
+    }
+}

@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Modules\Bot\Commands\Traits;
 
 use Modules\Bot\Contracts\Message\MessageContract;
-use Modules\Bot\Jobs\Bot\Messaging\DeleteMessageToBot;
-use Modules\Bot\Jobs\Bot\Messaging\ForwardMessageToBot;
-use Modules\Bot\Jobs\Bot\Messaging\ReplyMessageToBot;
-use Modules\Bot\Jobs\Bot\Messaging\SendMessageToBot;
+use Modules\Bot\Jobs\Messaging\DeleteMessageToBot;
+use Modules\Bot\Jobs\Messaging\ForwardMessageToBot;
+use Modules\Bot\Jobs\Messaging\ReplyMessageToBot;
+use Modules\Bot\Jobs\Messaging\SendMessageToBot;
 use Modules\Bot\Messages\Base\DefaultMessage;
 use Modules\Services\ExtServices\Messages\Telegram\Data\Message\DeleteMessageRequest;
 use Modules\Services\ExtServices\Messages\Telegram\Data\Message\ForwardMessageRequest;
@@ -20,7 +20,7 @@ trait ChatMessages
     public function sendMessage(string|MessageContract $message): void
     {
         SendMessageToBot::dispatch(
-            $this->botService->getBotEntity(),
+            $this->botService->getBot(),
             SendMessageRequest::from($this->getPrepareMessageData($message))
         );
     }
@@ -28,7 +28,7 @@ trait ChatMessages
     public function replyMessage(string|MessageContract $message): void
     {
         ReplyMessageToBot::dispatch(
-            $this->botService->getBotEntity(),
+            $this->botService->getBot(),
             ReplyMessageRequest::from(array_merge([
                 'reply_to_message_id' => $this->getMessage()->messageId,
             ], $this->getPrepareMessageData($message)))
@@ -38,7 +38,7 @@ trait ChatMessages
     public function forwardMessage(int $fromChatId): void
     {
         ForwardMessageToBot::dispatch(
-            $this->botService->getBotEntity(),
+            $this->botService->getBot(),
             ForwardMessageRequest::from([
                 'chat_id' => $this->getChat()->id,
                 'from_chat_id' => $fromChatId,
@@ -50,7 +50,7 @@ trait ChatMessages
     public function deleteMessage(int $messageId = null): void
     {
         DeleteMessageToBot::dispatch(
-            $this->botService->getBotEntity(),
+            $this->botService->getBot(),
             DeleteMessageRequest::from([
                 'chat_id' => $this->getChat()->id,
                 'message_id' => $messageId ?: $this->getMessage()->messageId,
