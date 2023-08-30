@@ -3,9 +3,14 @@
 use Modules\Bot\Repositories\BotRepository;
 
 return [
-    'bots' => [],
+    'bots' => [
+        'default' => [
+            'token' => env('TELEGRAM_DEFAULT_BOT_TOKEN'),
+            'webhook_url' => sprintf('%s/telegram/%s', env('APP_URL'), env('TELEGRAM_DEFAULT_BOT_TOKEN')),
+        ],
+    ],
 
-    'default' => '',
+    'default' => 'default',
 
     'async_requests' => env('TELEGRAM_ASYNC_REQUESTS', false),
 
