@@ -216,14 +216,14 @@ it('Detach the user to the team', function (): void {
     expect($team->participantList)->toBeEmpty();
 });
 
-function createTeamWithParticipant(User $user = null): Team
+function createTeamWithParticipant(User $user = null, TeamParticipantRoleEnum $role = null): Team
 {
     $team = Team::factory()->has(TeamData::factory(), 'data')->create(makeTeam());
 
     if ($user !== null) {
         $roles = TeamParticipantRoleEnum::cases();
         $team->participant()->create([
-            'role' => $roles[array_rand($roles)],
+            'role' => $role ?? $roles[array_rand($roles)],
             'user_id' => $user->getKey(),
         ]);
     }
