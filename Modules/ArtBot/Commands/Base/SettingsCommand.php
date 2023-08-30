@@ -30,7 +30,7 @@ class SettingsCommand extends AbstractCommand implements CommandForGroup, Comman
     {
         $this->typing();
 
-        match ($this->botService->commandHandler()->getTeam()->participant->getRole()) {
+        match ($this->team->participant->getRole()) {
             TeamParticipantRoleEnum::OWNER => $this->runToGroupOwner(),
             TeamParticipantRoleEnum::ADMIN => $this->runToGroupAdmin(),
             default => $this->runToGroupDefault(),

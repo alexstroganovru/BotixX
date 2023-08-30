@@ -1,11 +1,17 @@
 {
   "artBot.start.group.text": "Hello this is group chat",
   "artBot.start.private.text": "Hello this is private chat",
-  "artBot.start.private.buttons.chats": "\uD83D\uDCAC  Show all my chats",
-  "artBot.start.private.buttons.help": "ℹ\uFE0F  Needed help",
-  "artBot.start.private.buttons.settings": "⚙\uFE0F  Settings",
-  "artBot.chats.list.text": "Список чатов",
-  "artBot.chats.list.text.alert.isEmpty": "Список чатов пуст",
-  "artBot.chats.personal": "Ваш личный чат",
+  "artBot.start.private.buttons.chats": ":speech_balloon: Show all my chats",
+  "artBot.start.private.buttons.help": ":house: Needed help",
+  "artBot.start.private.buttons.settings": ":gear: Settings",
+  "artBot.chats.list.text": "List of chats",
+  "artBot.chats.list.text.alert.isEmpty": "List of chats is empty",
+  "artBot.chats.element.text": ":speech_balloon: You have chosen chat  - :title",
+  "artBot.chats.element.buttons.services.addNew": ":heavy_plus_sign: Add new service",
+  "artBot.chats.element.buttons.services.list": ":file_folder: Show connected services",
+  "artBot.chats.element.buttons.statistics": ":bar_chart: Statistics",
+  "artBot.chats.element.buttons.settings": ":hammer_and_wrench: Settings",
+  "artBot.chats.element.text.alert.notFound": ":no_entry: Chat not found",
+  "artBot.chats.personal": "Your personal chat",
   "artBot.settings.list.text": "Settings"
 }

@@ -12,7 +12,7 @@ use Modules\Bot\Enums\Message\KeyboardTypeEnum;
 use Modules\UserTeam\Entities\Team\Team;
 use Modules\UserTeam\Enums\Team\TeamTypeEnum;
 
-final class ListChatsMessage extends AbstractArtBotListMessage
+final class ChatListMessage extends AbstractArtBotListMessage
 {
     public function __construct(
         public Collection $list,
