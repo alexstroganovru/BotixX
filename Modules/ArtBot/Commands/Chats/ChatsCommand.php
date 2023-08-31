@@ -34,8 +34,12 @@ class ChatsCommand extends AbstractCommand implements CommandForPrivate
 
         $arguments = GetChatsRequest::validateAndCreate($this->getArguments());
 
-        empty($arguments->slug) ? $this->getChatListMessage() :
+        if (! empty($arguments->slug)) {
             $this->getChatMessage(GetChatRequest::from($arguments));
+            return;
+        }
+
+        $this->getChatListMessage();
     }
 
     private function getChatListMessage(): void
