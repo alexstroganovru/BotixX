@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\ArtBot\Services;
 
-use Modules\ArtBot\Commands\Base\StartCommand;
-use Modules\ArtBot\Commands\Chats\ChatsCommand;
+use Modules\ArtBot\Commands\ChatsCommand;
+use Modules\ArtBot\Commands\StartCommand;
 use Modules\Bot\Entities\Bot\Bot;
 use Modules\Bot\Enums\Bot\BotTypeEnum;
 use Modules\Bot\Services\Provider\Telegram\AbstractTelegramConfig;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ArtBot\Commands\Chats;
+namespace Modules\ArtBot\Commands;
 
 use Modules\ArtBot\Contracts\Service\Command\ChatsArtBotCommandHandlerContract;
 use Modules\ArtBot\Data\Chats\GetChatRequest;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ArtBot\Commands\Base;
+namespace Modules\ArtBot\Commands;
 
 use Modules\ArtBot\Messages\Start\StartGroupMessage;
 use Modules\ArtBot\Messages\Start\StartPrivateMessage;
