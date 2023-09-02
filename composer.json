@@ -25,6 +25,7 @@
     "require": {
         "php": "^8.2",
         "alexstroganovru/laravel-mid-journey": "*",
+        "alexstroganovru/telegram-bot-dialogs": "*",
         "guzzlehttp/guzzle": "^7.2",
         "illuminate/notifications": "*",
         "irazasyed/telegram-bot-sdk": "^3.13",
