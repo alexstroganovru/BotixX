@@ -25,7 +25,7 @@ class TeamParticipant extends BaseModel
 
     protected $guarded = ['uuid', 'team_id', 'user_id'];
 
-    protected $hidden = ['uuid', 'team_id', 'pivot'];
+    protected $hidden = ['team_id', 'pivot'];
 
     protected $casts = [
         'role' => TeamParticipantRoleEnum::class,
