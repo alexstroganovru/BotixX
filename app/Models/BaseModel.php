@@ -10,6 +10,7 @@ use Staudenmeir\EloquentHasManyDeep\HasRelationships;
 
 abstract class BaseModel extends Model
 {
+    use HasRelationships;
     use Uuid;
 
     protected $guarded = ['uuid'];

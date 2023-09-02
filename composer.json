@@ -41,8 +41,8 @@
         "spatie/laravel-data": "^3.7",
         "spatie/laravel-typescript-transformer": "^2.3",
         "spatie/typescript-transformer": "^2.2",
-        "symfony/http-client": "^6.3",
-        "alexstroganovru/telegram-bot-dialogs": "*"
+        "staudenmeir/eloquent-has-many-deep": "^1.18",
+        "symfony/http-client": "^6.3"
     },
     "require-dev": {
         "barryvdh/laravel-ide-helper": "^2.13",
