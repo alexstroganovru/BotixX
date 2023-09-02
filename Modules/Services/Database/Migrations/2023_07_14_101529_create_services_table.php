@@ -101,10 +101,21 @@ return new class() extends Migration
 
             $table->timestamp('created_at')->useCurrent();
         });
+
+        Schema::create('service_bindings', static function (Blueprint $table): void {
+            $table->foreignIdFor(ServiceSetting::class, 'setting_id')
+                ->constrained('service_settings', 'uuid')
+                ->cascadeOnDelete();
+
+            $table->uuidMorphs('ownerable');
+
+            $table->timestamp('created_at')->useCurrent();
+        });
     }
 
     public function down(): void
     {
+        Schema::dropIfExists('service_bindings');
         Schema::dropIfExists('service_logs');
         Schema::dropIfExists('service_setting_statuses');
         Schema::dropIfExists('service_statuses');
