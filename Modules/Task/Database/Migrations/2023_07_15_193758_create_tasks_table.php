@@ -26,8 +26,6 @@ return new class extends Migration
                 ->constrained('service_settings', 'uuid')
                 ->nullOnDelete();
 
-            $table->nullableUuidMorphs('ownerable');
-
             $table->foreignIdFor(User::class, 'user_id')->nullable()
                 ->constrained('users', 'uuid')
                 ->nullOnDelete();
@@ -58,6 +56,22 @@ return new class extends Migration
             $table->timestamp('created_at')->useCurrent();
         });
 
+        Schema::create('task_statuses', static function (Blueprint $table): void {
+            $table->uuid();
+
+            $table->foreignIdFor(Task::class, 'task_id')
+                ->constrained('tasks', 'uuid')
+                ->cascadeOnDelete();
+
+            $table->foreignIdFor(User::class, 'user_id')->nullable()
+                ->constrained('users', 'uuid')
+                ->nullOnDelete();
+
+            $table->smallInteger('status');
+
+            $table->timestamp('created_at')->useCurrent();
+        });
+
         Schema::create('task_logs', static function (Blueprint $table): void {
             $table->uuid();
 
@@ -76,18 +90,12 @@ return new class extends Migration
             $table->timestamp('created_at')->useCurrent();
         });
 
-        Schema::create('task_statuses', static function (Blueprint $table): void {
-            $table->uuid();
-
+        Schema::create('task_bindings', static function (Blueprint $table): void {
             $table->foreignIdFor(Task::class, 'task_id')
                 ->constrained('tasks', 'uuid')
                 ->cascadeOnDelete();
 
-            $table->foreignIdFor(User::class, 'user_id')->nullable()
-                ->constrained('users', 'uuid')
-                ->nullOnDelete();
-
-            $table->smallInteger('status');
+            $table->uuidMorphs('ownerable');
 
             $table->timestamp('created_at')->useCurrent();
         });
@@ -95,6 +103,7 @@ return new class extends Migration
 
     public function down(): void
     {
+        Schema::dropIfExists('task_bindings');
         Schema::dropIfExists('task_logs');
         Schema::dropIfExists('task_statuses');
         Schema::dropIfExists('task_data');

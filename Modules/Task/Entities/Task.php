@@ -13,7 +13,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Modules\Services\Entities\Service;
 use Modules\Services\Entities\ServiceSetting;
 use Modules\Task\Database\factories\TaskFactory;
@@ -30,7 +29,7 @@ class Task extends BaseModel implements HasLog
 
     protected $fillable = ['service_id', 'setting_id'];
 
-    protected $hidden = ['ownerable_id', 'ownerable_type', 'service_id', 'setting_id', 'pivot'];
+    protected $hidden = ['service_id', 'setting_id', 'pivot'];
 
     public function dataList(): HasMany
     {
@@ -40,11 +39,6 @@ class Task extends BaseModel implements HasLog
     public function data(): HasOne
     {
         return $this->dataList()->one();
-    }
-
-    public function ownerable(): MorphTo
-    {
-        return $this->morphTo();
     }
 
     public function service(): BelongsTo
