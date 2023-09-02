@@ -5,26 +5,26 @@ declare(strict_types=1);
 namespace Modules\Services\Entities;
 
 use App\Models\BaseModel;
+use App\Models\Traits\Delete;
 use App\Models\Traits\HasUser;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Cache;
 use Modules\Services\Contracts\Data\Service\ServiceConfigDataContract;
 use Modules\Services\Database\factories\ServiceSettingFactory;
 
 class ServiceSetting extends BaseModel
 {
+    use Delete;
     use HasFactory;
     use HasUser;
-    use SoftDeletes;
     use Traits\StatusesSetting;
 
     public const CACHE_SETTING_TIME = (60 * 15);
 
     protected $fillable = ['config'];
 
-    protected $hidden = ['uuid', 'service_id', 'config', 'pivot'];
+    protected $hidden = ['service_id', 'config', 'pivot'];
 
     protected $casts = [
         'config' => 'json',

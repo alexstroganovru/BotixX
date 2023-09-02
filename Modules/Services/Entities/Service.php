@@ -6,12 +6,12 @@ namespace Modules\Services\Entities;
 
 use App\Contracts\Model\HasLog;
 use App\Models\BaseModel;
+use App\Models\Traits\Delete;
 use App\Models\Traits\HasAlias;
 use App\Models\Traits\HasUser;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Cache;
 use Modules\Services\Contracts\Data\Service\CreateServiceSettingRequestContract;
 use Modules\Services\Database\factories\ServiceFactory;
@@ -20,10 +20,10 @@ use Modules\Task\Entities\Task;
 
 class Service extends BaseModel implements HasLog
 {
+    use Delete;
     use HasAlias;
     use HasFactory;
     use HasUser;
-    use SoftDeletes;
     use Traits\Statuses;
 
     public const CACHE_SETTING_TIME = (60 * 15);
@@ -32,7 +32,7 @@ class Service extends BaseModel implements HasLog
 
     protected $fillable = ['provider', 'token'];
 
-    protected $hidden = ['service_id', 'task_id'];
+    protected $hidden = ['service_id', 'task_id', 'laravel_through_key'];
 
     protected $casts = [
         'provider' => ServiceProviderEnum::class,
