@@ -10,7 +10,7 @@ use Modules\UserTeam\Enums\Team\TeamStatusEnum;
 
 uses(Modules\User\Tests\TestCase::class);
 
-uses()->group('module-bot', 'artbot', 'services', 'testNow');
+uses()->group('module-bot', 'artbot', 'services');
 
 beforeEach(function (): void {
     $this->botEntity = createArtBot();
