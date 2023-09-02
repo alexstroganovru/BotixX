@@ -30,6 +30,7 @@ class Team extends BaseModel implements HasLog
     use Traits\Participants;
     use Traits\Roles;
     use Traits\Statuses;
+    use UsedService;
     use UsedTask;
 
     public const MORPH_ALIAS = 'team';
