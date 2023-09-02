@@ -18,9 +18,13 @@ return new class() extends Migration
         Schema::create('teams', static function (Blueprint $table): void {
             $table->uuid()->primary();
 
-            $table->foreignIdFor(User::class, 'user_id')->nullable()->constrained('users', 'uuid')->nullOnDelete();
+            $table->foreignIdFor(User::class, 'user_id')->nullable()
+                ->constrained('users', 'uuid')
+                ->nullOnDelete();
 
             $table->smallInteger('status')->default(TeamStatusEnum::NEW->value);
+
+            $table->string('slug', 10)->unique();
 
             $table->smallInteger('provider');
             $table->string('provider_id')->nullable();
