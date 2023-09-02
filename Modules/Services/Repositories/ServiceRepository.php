@@ -6,6 +6,7 @@ namespace Modules\Services\Repositories;
 
 use App\Repositories\BaseRepository;
 use DB;
+use Illuminate\Database\Eloquent\Model;
 use Modules\Services\Contracts\Data\Service\AddServiceLogRequestContract;
 use Modules\Services\Contracts\Data\Service\CreateServiceRequestContract;
 use Modules\Services\Contracts\Data\Service\CreateServiceWithSettingRequestContract;
@@ -21,6 +22,7 @@ use Modules\Services\Entities\ServiceLog;
 use Modules\Services\Exceptions\Model\ServiceNotCreated;
 use Modules\Services\Exceptions\Model\ServiceNotFound;
 use Modules\Services\Repositories\Traits\HasStatus as HasStatusTrait;
+use Modules\UserTeam\Entities\Team\Team;
 use Throwable;
 
 readonly class ServiceRepository extends BaseRepository implements HasStatus, ServiceRepositoryContract
@@ -121,13 +123,43 @@ readonly class ServiceRepository extends BaseRepository implements HasStatus, Se
             return DB::transaction(function () use ($request): Service {
                 $service = $this->create(CreateServiceRequest::from($request));
 
-                $this->setting()->create($service, CreateServiceSettingRequest::from($request));
+                $setting = $this->setting()->create($service, CreateServiceSettingRequest::from($request));
+
+                $service->load(['setting' => static fn ($query) => $query->whereKey($setting)]);
 
                 return $service;
             });
         } catch (Throwable) {
             throw new ServiceNotCreated();
         }
+    }
+
+    public function createWithSettingFor(
+        Model $model,
+        array|CreateServiceWithSettingRequestContract $request
+    ): Service {
+        try {
+            return DB::transaction(function () use ($model, $request): Service {
+                $service = $this->create(CreateServiceRequest::from($request));
+                $setting = $this->setting()->create($service, CreateServiceSettingRequest::from($request));
+
+                $model->serviceSettingList()->attach($setting, ['ownerable_type' => $model->getMorphClass()]);
+
+                $service->load(['setting' => static fn ($query) => $query->whereKey($setting)]);
+
+                return $service;
+            });
+        } catch (Throwable $e) {
+            report($e);
+            throw new ServiceNotCreated();
+        }
+    }
+
+    public function createWithSettingForTeam(
+        Team $team,
+        array|CreateServiceWithSettingRequestContract $request
+    ): Service {
+        return $this->createWithSettingFor($team, $request);
     }
 
     public function addLog(Service $service, array|AddServiceLogRequestContract $request): ?ServiceLog

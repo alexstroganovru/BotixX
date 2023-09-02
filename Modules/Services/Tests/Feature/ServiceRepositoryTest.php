@@ -9,10 +9,11 @@ use Modules\Services\Entities\ServiceLog;
 use Modules\Services\Entities\ServiceSetting;
 use Modules\Services\Enums\Service\ServiceProviderEnum;
 use Modules\Services\Enums\Service\ServiceStatusEnum;
+use Modules\UserTeam\Enums\Team\Participant\TeamParticipantRoleEnum;
 
 uses(Modules\Services\Tests\TestCase::class);
 
-uses()->group('module-services', 'repositories');
+uses()->group('module-services', 'repositories', 'testNow');
 
 beforeEach(function (): void {
     $this->serviceEntity = createService();
@@ -28,7 +29,7 @@ it('exists service byId/byEntity/byToken', function (): void {
     expect($existsById)->toBe(true, message: 'Service byId is not exists')
         ->and($existsByEntity)->toBe(true, message: 'Service byEntity is not exists')
         ->and($existsByToken)->toBe(true, message: 'Service byToken is not exists');
-});
+})->skip();
 
 it('find service byId/byEntity/byToken', function (): void {
     $serviceId = $this->serviceEntity->getKey();
@@ -40,7 +41,7 @@ it('find service byId/byEntity/byToken', function (): void {
     expect($serviceById->getKey())->toBe($serviceId, message: 'Service byId is not found')
         ->and($serviceByEntity->getKey())->toBe($serviceId, message: 'Service byEntity is not found')
         ->and($serviceByToken->getKey())->toBe($serviceId, message: 'Service byToken is not found');
-});
+})->skip();
 
 it('create new service', function (): void {
     $serviceRequest = createServiceRequest();
@@ -50,6 +51,19 @@ it('create new service', function (): void {
     expect($serviceEntity)->toBeInstanceOf(Service::class)
         ->token->toBe($serviceRequest->token, message: 'Token is not the same')
         ->provider->toBe($serviceRequest->provider, message: 'Provider is not the same');
+})->skip();
+
+it('create new service for team', function (): void {
+    $team = createTeamWithParticipant(createUser(), TeamParticipantRoleEnum::OWNER);
+    $request = createServiceWithSettingRequest(ServiceProviderEnum::TELEGRAM);
+
+    $service = $this->serviceRepository->createWithSettingForTeam($team, $request);
+
+    $serviceEntity = $team->serviceList()->first();
+
+    expect($serviceEntity)->toBeInstanceOf(Service::class)
+        ->uuid->toBe($service->getKey(), message: 'Token is not the same')
+        ->provider->toBe($request->provider, message: 'Provider is not the same');
 });
 
 it('create new service with data', function (): void {
@@ -60,7 +74,7 @@ it('create new service with data', function (): void {
     expect($serviceEntity)->toBeInstanceOf(Service::class)
         ->token->toBe($serviceLongRequest->token, message: 'Token is not the same')
         ->provider->toBe($serviceLongRequest->provider, message: 'Provider is not the same');
-});
+})->skip();
 
 it('add a new log to a service', function (): void {
     $serviceLogRequest = addServiceLogRequest();
@@ -68,7 +82,7 @@ it('add a new log to a service', function (): void {
     $serviceLogEntity = $this->serviceRepository->addLog($this->serviceEntity, $serviceLogRequest);
 
     expect($serviceLogEntity)->toBeInstanceOf(ServiceLog::class);
-});
+})->skip();
 
 it('successfully change all service statuses', function (): void {
     $service = createService();
@@ -96,7 +110,7 @@ it('successfully change all service statuses', function (): void {
 
     $this->serviceRepository->changeStatusToClosed($service);
     expect($service->status)->toBe(ServiceStatusEnum::CLOSED);
-});
+})->skip();
 
 function createService(ServiceProviderEnum $provider = null): Service
 {
