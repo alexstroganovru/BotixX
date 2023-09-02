@@ -47,6 +47,11 @@ trait Uuid
         return $first ? $search->firstOrFail() : $search;
     }
 
+    public function initializeUuid(): void
+    {
+        $this->hidden[] = $this->getKeyName();
+    }
+
     protected static function bootUuid(): void
     {
         static::saving(static function (self $model): void {
