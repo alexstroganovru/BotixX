@@ -6,6 +6,7 @@ namespace Modules\Task\Entities;
 
 use App\Contracts\Model\HasLog;
 use App\Models\BaseModel;
+use App\Models\Traits\Delete;
 use App\Models\Traits\HasAlias;
 use App\Models\Traits\HasUser;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,24 +14,23 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Services\Entities\Service;
 use Modules\Services\Entities\ServiceSetting;
 use Modules\Task\Database\factories\TaskFactory;
 
 class Task extends BaseModel implements HasLog
 {
+    use Delete;
     use HasAlias;
     use HasFactory;
     use HasUser;
-    use SoftDeletes;
     use Traits\Statuses;
 
     public const MORPH_ALIAS = 'task';
 
     protected $fillable = ['service_id', 'setting_id'];
 
-    protected $hidden = ['uuid', 'ownerable_id', 'ownerable_type', 'service_id', 'setting_id', 'pivot'];
+    protected $hidden = ['ownerable_id', 'ownerable_type', 'service_id', 'setting_id', 'pivot'];
 
     public function dataList(): HasMany
     {

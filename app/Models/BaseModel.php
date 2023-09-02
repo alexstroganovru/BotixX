@@ -6,6 +6,7 @@ namespace App\Models;
 
 use App\Models\Traits\Uuid;
 use Illuminate\Database\Eloquent\Model;
+use Staudenmeir\EloquentHasManyDeep\HasRelationships;
 
 abstract class BaseModel extends Model
 {
@@ -13,7 +14,7 @@ abstract class BaseModel extends Model
 
     protected $guarded = ['uuid'];
 
-    protected $hidden = ['uuid', 'pivot', 'laravel_through_key', 'deleted_at'];
+    protected $hidden = ['uuid', 'pivot', 'laravel_through_key'];
 
     protected $casts = [
         'created_at' => 'datetime:d.m.Y H:i',

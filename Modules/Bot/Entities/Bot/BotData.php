@@ -20,7 +20,7 @@ class BotData extends BaseModel
 
     protected $guarded = ['uuid', 'bot_id', 'user_id'];
 
-    protected $hidden = ['uuid', 'bot_id', 'user_id', 'pivot'];
+    protected $hidden = ['bot_id', 'user_id', 'pivot'];
 
     protected $casts = [
         'config' => 'json',

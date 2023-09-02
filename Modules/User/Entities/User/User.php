@@ -2,6 +2,7 @@
 
 namespace Modules\User\Entities\User;
 
+use App\Models\Traits\Delete;
 use App\Models\Traits\HasAlias;
 use App\Models\Traits\Uuid;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -9,7 +10,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasOneThrough;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -24,11 +24,11 @@ use Modules\UserTeam\Enums\Team\Participant\TeamParticipantRoleEnum;
 
 class User extends Authenticatable
 {
+    use Delete;
     use HasAlias;
     use HasApiTokens;
     use HasFactory;
     use Notifiable;
-    use SoftDeletes;
     use Traits\Statuses;
     use Uuid;
 
@@ -42,12 +42,7 @@ class User extends Authenticatable
         'password',
     ];
 
-    protected $hidden = [
-        'uuid',
-        'pivot',
-        'password',
-        'remember_token',
-    ];
+    protected $hidden = ['pivot', 'password', 'remember_token'];
 
     protected $casts = [
         'password' => 'hashed',

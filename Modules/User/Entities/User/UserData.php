@@ -28,7 +28,7 @@ class UserData extends BaseModel
 
     protected $guarded = ['uuid', 'owner_id', 'user_id'];
 
-    protected $hidden = ['uuid', 'owner_id', 'user_id', 'pivot'];
+    protected $hidden = ['owner_id', 'user_id', 'pivot'];
 
     protected static function newFactory(): UserDataFactory
     {

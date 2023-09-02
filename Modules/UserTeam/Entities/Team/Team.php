@@ -6,13 +6,14 @@ namespace Modules\UserTeam\Entities\Team;
 
 use App\Contracts\Model\HasLog;
 use App\Models\BaseModel;
+use App\Models\Traits\Delete;
 use App\Models\Traits\HasAlias;
 use App\Models\Traits\HasUser;
 use App\Models\Traits\Slug;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\SoftDeletes;
+use Modules\Services\Entities\Traits\UsedService;
 use Modules\Task\Entities\Traits\UsedTask;
 use Modules\UserTeam\Database\factories\TeamDataFactory;
 use Modules\UserTeam\Database\factories\TeamFactory;
@@ -21,11 +22,11 @@ use Modules\UserTeam\Enums\Team\TeamProviderEnum;
 
 class Team extends BaseModel implements HasLog
 {
+    use Delete;
     use HasAlias;
     use HasFactory;
     use HasUser;
     use Slug;
-    use SoftDeletes;
     use Traits\Participants;
     use Traits\Roles;
     use Traits\Statuses;

@@ -35,7 +35,7 @@ class TeamData extends BaseModel
 
     protected $guarded = ['uuid', 'team_id', 'user_id', 'type'];
 
-    protected $hidden = ['uuid', 'config', 'team_id', 'user_id', 'pivot'];
+    protected $hidden = ['config', 'team_id', 'user_id', 'pivot'];
 
     protected $casts = [
         'type' => TeamTypeEnum::class,

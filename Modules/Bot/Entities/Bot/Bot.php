@@ -6,6 +6,7 @@ namespace Modules\Bot\Entities\Bot;
 
 use App\Contracts\Model\HasLog;
 use App\Models\BaseModel;
+use App\Models\Traits\Delete;
 use App\Models\Traits\HasAlias;
 use App\Models\Traits\HasUser;
 use App\Models\Traits\Slug;
@@ -13,7 +14,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Cache;
 use Modules\Bot\Contracts\Service\BotConfigContract;
 use Modules\Bot\Database\factories\BotFactory;
@@ -23,11 +23,11 @@ use Modules\User\Entities\User\User;
 
 class Bot extends BaseModel implements HasLog
 {
+    use Delete;
     use HasAlias;
     use HasFactory;
     use HasUser;
     use Slug;
-    use SoftDeletes;
     use Traits\Statuses;
     use Traits\Types;
 
@@ -39,7 +39,7 @@ class Bot extends BaseModel implements HasLog
 
     protected $guarded = ['uuid', 'user_id', 'slug', 'type', 'provider'];
 
-    protected $hidden = ['uuid', 'user_id', 'pivot'];
+    protected $hidden = ['user_id', 'pivot'];
 
     protected $casts = [
         'provider' => BotProviderEnum::class,
