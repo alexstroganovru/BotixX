@@ -72,6 +72,12 @@ readonly class BotRepository extends BaseRepository implements BotRepositoryCont
         ];
     }
 
+    public static function getCallbackCommandList(): array
+    {
+        return [
+        ];
+    }
+
     public static function getGroupCommandList(): array
     {
         return [

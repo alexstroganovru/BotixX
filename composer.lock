@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "12b960415d86b15873b4176538fa6c2f",
+    "content-hash": "d4abfa1a6dea9c8c2cbc7d2e2ca3d83a",
     "packages": [
         {
             "name": "alexstroganovru/client-mid-journey",
@@ -130,17 +130,82 @@
             "time": "2023-07-06T21:53:31+07:00"
         },
         {
+            "name": "alexstroganovru/telegram-bot-callback-commands",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/alexstroganovru/telegram-bot-callback-commands.git",
+                "reference": "e4bfe969594ec5cb9bbc7ef0ce574e12bbb15269"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/alexstroganovru/telegram-bot-callback-commands/zipball/e4bfe969594ec5cb9bbc7ef0ce574e12bbb15269",
+                "reference": "e4bfe969594ec5cb9bbc7ef0ce574e12bbb15269",
+                "shasum": ""
+            },
+            "require": {
+                "illuminate/support": "^6.0 || ^7.0 || ^8.0 || ^9.0 || ^10.0",
+                "irazasyed/telegram-bot-sdk": "^3.1",
+                "php": ">=8.0"
+            },
+            "require-dev": {
+                "pestphp/pest": "^2.17",
+                "pestphp/pest-plugin-faker": "^2.0",
+                "phpunit/phpunit": "^9.5 || ^10.0"
+            },
+            "default-branch": true,
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "AlexStroganovRu\\TelegramBotCallbackCommands\\Laravel\\CallbackCommandsServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "AlexStroganovRu\\TelegramBotCallbackCommands\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "AlexStroganovRu\\TelegramBotCallbackCommands\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "./vendor/bin/pest"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Telegram Bot API PHP SDK extension that allows to implement processing callback data in bots",
+            "homepage": "https://github.com/alexstroganovru/telegram-bot-callback-commands",
+            "keywords": [
+                "laravel",
+                "telegram",
+                "telegram-callback",
+                "telegram-callback-command",
+                "telegram-callback-data"
+            ],
+            "support": {
+                "source": "https://github.com/alexstroganovru/telegram-bot-callback-commands/tree/master"
+            },
+            "time": "2023-09-10T08:46:14+00:00"
+        },
+        {
             "name": "alexstroganovru/telegram-bot-dialogs",
             "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "https://github.com/alexstroganovru/telegram-bot-dialogs.git",
-                "reference": "1d747a4b7114c2c37b9173da51e8eff3ffdb594a"
+                "reference": "2e3de43a89f59851c8ba7b41440c214c1c1cd0c2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/alexstroganovru/telegram-bot-dialogs/zipball/1d747a4b7114c2c37b9173da51e8eff3ffdb594a",
-                "reference": "1d747a4b7114c2c37b9173da51e8eff3ffdb594a",
+                "url": "https://api.github.com/repos/alexstroganovru/telegram-bot-dialogs/zipball/2e3de43a89f59851c8ba7b41440c214c1c1cd0c2",
+                "reference": "2e3de43a89f59851c8ba7b41440c214c1c1cd0c2",
                 "shasum": ""
             },
             "require": {
@@ -157,18 +222,18 @@
             "extra": {
                 "laravel": {
                     "providers": [
-                        "KootLabs\\TelegramBotDialogs\\Laravel\\DialogsServiceProvider"
+                        "AlexStroganovRu\\TelegramBotDialogs\\Laravel\\DialogsServiceProvider"
                     ]
                 }
             },
             "autoload": {
                 "psr-4": {
-                    "KootLabs\\TelegramBotDialogs\\": "src/"
+                    "AlexStroganovRu\\TelegramBotDialogs\\": "src/"
                 }
             },
             "autoload-dev": {
                 "psr-4": {
-                    "KootLabs\\TelegramBotDialogs\\Tests\\": "tests/"
+                    "AlexStroganovRu\\TelegramBotDialogs\\Tests\\": "tests/"
                 }
             },
             "scripts": {
@@ -189,7 +254,7 @@
             "support": {
                 "source": "https://github.com/alexstroganovru/telegram-bot-dialogs/tree/master"
             },
-            "time": "2023-08-29T14:34:52+00:00"
+            "time": "2023-09-04T09:11:02+00:00"
         },
         {
             "name": "brick/math",

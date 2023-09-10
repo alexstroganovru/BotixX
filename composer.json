@@ -25,6 +25,7 @@
     "require": {
         "php": "^8.2",
         "alexstroganovru/laravel-mid-journey": "*",
+        "alexstroganovru/telegram-bot-callback-commands": "*",
         "alexstroganovru/telegram-bot-dialogs": "*",
         "guzzlehttp/guzzle": "^7.2",
         "illuminate/notifications": "*",
@@ -74,6 +75,10 @@
         {
             "type": "vcs",
             "url": "https://github.com/alexstroganovru/telegram-bot-dialogs"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/alexstroganovru/telegram-bot-callback-commands"
         }
     ],
     "autoload": {

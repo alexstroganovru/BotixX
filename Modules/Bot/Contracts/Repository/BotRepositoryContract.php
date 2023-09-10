@@ -26,6 +26,8 @@ interface BotRepositoryContract
 
     public static function getCommandList(): array;
 
+    public static function getCallbackCommandList(): array;
+
     public static function getGroupCommandList(): array;
 
     public static function getGroupCommand(string $command, bool $cache = true): ?array;

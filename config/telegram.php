@@ -21,6 +21,7 @@ return [
     'resolve_command_dependencies' => true,
 
     'commands' => BotRepository::getCommandList(),
+    'callback_commands' => BotRepository::getCallbackCommandList(),
     'command_groups' => BotRepository::getGroupCommandList(),
     'shared_commands' => BotRepository::getSharedCommandList(),
 ];
