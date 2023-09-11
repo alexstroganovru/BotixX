@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Modules\ArtBot\Dialogs\Chats;
 
-use Modules\Bot\Dialogs\AbstractDialog;
+use Modules\ArtBot\Dialogs\AbstractArtBotDialog;
 
-final class ChatSettingsDialog extends AbstractDialog
+final class ChatSettingsDialog extends AbstractArtBotDialog
 {
     public function run(): void
     {
