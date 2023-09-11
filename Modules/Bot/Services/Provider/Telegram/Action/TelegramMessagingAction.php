@@ -20,11 +20,20 @@ use Modules\Services\ExtServices\Messages\Telegram\Data\Message\SendPhotoRequest
 use Modules\Services\ExtServices\Messages\Telegram\Data\Message\SendStickerRequest;
 use Modules\Services\ExtServices\Messages\Telegram\Data\Message\SendVideoRequest;
 use Modules\Services\ExtServices\Messages\Telegram\Data\Message\SendVoiceRequest;
+use Telegram\Bot\Actions;
 use Telegram\Bot\Objects\Message as TelegramMessage;
 
 final readonly class TelegramMessagingAction implements BotMessagingActionContract
 {
     use TelegramAction;
+
+    public function actionSendMessage(int|string $chat_id): void
+    {
+        $this->client->sendChatAction([
+            'chat_id' => $chat_id,
+            'action' => Actions::TYPING,
+        ]);
+    }
 
     public function sendMessage(SendMessageRequestContract $request): TelegramMessage
     {

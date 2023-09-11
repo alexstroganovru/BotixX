@@ -6,4 +6,5 @@ namespace Modules\Bot\Contracts\Dialog;
 
 interface DialogContract
 {
+    public function run(): void;
 }

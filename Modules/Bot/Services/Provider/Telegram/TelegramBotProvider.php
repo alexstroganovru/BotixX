@@ -69,7 +69,7 @@ final readonly class TelegramBotProvider implements BotProviderContract
 
     private function makeCommandsData(): array
     {
-        $defaultCommands = array_merge(BotRepository::getCommandList(), $this->bot->config->commands ?? []);
+        $defaultCommands = array_merge(BotRepository::getCommandList(), $this->bot->config->commands);
 
         $commands = [];
 

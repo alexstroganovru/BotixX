@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Messages\Traits;
 
-use Modules\Bot\Commands\Traits\Keyboard;
+use Modules\Bot\Commands\Traits\HasKeyboard;
 use Modules\Bot\Data\Command\ButtonData;
 use Modules\Bot\Data\Command\KeyboardConfig;
 use Telegram\Bot\Helpers\Emojify;
@@ -13,7 +13,7 @@ use Throwable;
 
 trait HasMenu
 {
-    use Keyboard;
+    use HasKeyboard;
 
     public array $buttons = [];
 

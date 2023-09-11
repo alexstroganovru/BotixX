@@ -11,7 +11,7 @@ use Telegram\Bot\Helpers\Emojify;
 use Telegram\Bot\Keyboard\Button as TelegramButton;
 use Telegram\Bot\Keyboard\Keyboard as TelegramKeyboard;
 
-trait Keyboard
+trait HasKeyboard
 {
     public function keyboard(array $buttons, KeyboardConfig $config = new KeyboardConfig()): TelegramKeyboard
     {

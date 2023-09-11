@@ -4,8 +4,9 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Services\Provider\Telegram\Action;
 
-use KootLabs\TelegramBotDialogs\DialogManager;
-use KootLabs\TelegramBotDialogs\Storages\Store as TelegramDialogStore;
+use AlexStroganovRu\TelegramBotCallbackCommands\CallbackCommandsManager;
+use AlexStroganovRu\TelegramBotDialogs\DialogManager;
+use AlexStroganovRu\TelegramBotDialogs\Storages\Store as TelegramDialogStore;
 use Modules\Bot\Contracts\Service\Provider\Action\BotWebhookActionContract;
 use Modules\Bot\Data\WebhookInfoData;
 use Modules\Bot\Jobs\AddLogToBot;
@@ -22,6 +23,10 @@ final readonly class TelegramWebhookAction implements BotWebhookActionContract
         $update = $this->client->commandsHandler(webhook: true);
 
         AddLogToBot::dispatch($this->bot, $update->toArray());
+
+        $update->isType('callback_query') &&
+        ! empty($this->bot->config->callback_commands) &&
+        $this->makeCallbackCommandsManager()->callbackCommandsHandler($update);
 
         ! empty($this->dialogService) &&
         $this->dialogService->exists($update) &&
@@ -54,6 +59,11 @@ final readonly class TelegramWebhookAction implements BotWebhookActionContract
 
     private function makeDialogManager(TelegramDialogStore $store): DialogManager
     {
-        return new DialogManager($this->client, $store);
+        return new DialogManager($this->client, store: $store);
+    }
+
+    private function makeCallbackCommandsManager(): CallbackCommandsManager
+    {
+        return new CallbackCommandsManager($this->client, commands: $this->bot->config->callback_commands);
     }
 }

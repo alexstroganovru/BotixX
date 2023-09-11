@@ -13,6 +13,8 @@ use Telegram\Bot\Objects\Message as TelegramMessage;
 
 interface BotMessagingActionContract
 {
+    public function actionSendMessage(int|string $chat_id): void;
+
     public function sendMessage(SendMessageRequestContract $request): TelegramMessage;
 
     public function replyMessage(ReplyMessageRequestContract $request): TelegramMessage;

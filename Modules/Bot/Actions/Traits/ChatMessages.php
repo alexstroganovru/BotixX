@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\Bot\Commands\Traits;
+namespace Modules\Bot\Actions\Traits;
 
 use Modules\Bot\Contracts\Message\MessageContract;
 use Modules\Bot\Jobs\Messaging\DeleteMessageToBot;
@@ -17,6 +17,14 @@ use Modules\Services\ExtServices\Messages\Telegram\Data\Message\SendMessageReque
 
 trait ChatMessages
 {
+    public function typing(): self
+    {
+        $this->botService->commandHandler()->provider()->messaging()
+            ->actionSendMessage($this->getChat()->id);
+
+        return $this;
+    }
+
     public function sendMessage(string|MessageContract $message): void
     {
         SendMessageToBot::dispatch(

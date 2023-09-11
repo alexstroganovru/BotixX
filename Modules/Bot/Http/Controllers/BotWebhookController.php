@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Http\Controllers;
 
+use AlexStroganovRu\TelegramBotDialogs\Storages\Store as TelegramDialogsStore;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use KootLabs\TelegramBotDialogs\Storages\Store as TelegramDialogsStore;
 use Modules\Bot\Contracts\Repository\BotRepositoryContract;
 use Modules\Bot\Contracts\Service\Provider\Action\BotWebhookActionContract;
 use Modules\Bot\Services\BotManager;

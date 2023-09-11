@@ -16,7 +16,7 @@ class BotData extends BaseModel
     use HasFactory;
     use HasUser;
 
-    protected $fillable = ['token', 'title', 'description', 'config', 'commands'];
+    protected $fillable = ['token', 'title', 'description', 'config', 'commands', 'callback_commands'];
 
     protected $guarded = ['uuid', 'bot_id', 'user_id'];
 

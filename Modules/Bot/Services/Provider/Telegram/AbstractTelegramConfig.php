@@ -12,14 +12,18 @@ abstract class AbstractTelegramConfig extends AbstractBotConfig
 {
     protected array $default_commands = [];
 
+    protected array $default_callback_commands = [];
+
     public function __construct(
         public readonly string $token,
         public array $commands = [],
+        public array $callback_commands = [],
         public string $webhook_url = '',
     ) {
         empty($this->webhook_url) && $this->webhook_url = $this->generateWebhookUrl();
 
         $this->commands = array_merge($this->default_commands, $this->commands);
+        $this->callback_commands = array_merge($this->default_callback_commands, $this->callback_commands);
     }
 
     public function getProvider(): BotProviderEnum

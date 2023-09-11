@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Commands\Traits;
 
-use KootLabs\TelegramBotDialogs\Dialog as TelegramDialog;
-use KootLabs\TelegramBotDialogs\Laravel\Facades\Dialogs;
+use AlexStroganovRu\TelegramBotDialogs\Dialog as TelegramDialog;
+use AlexStroganovRu\TelegramBotDialogs\Laravel\Facades\Dialogs;
 
-trait Dialog
+trait HasDialog
 {
     protected string $dialog;
 

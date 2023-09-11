@@ -78,6 +78,11 @@ readonly class BotRepository extends BaseRepository implements BotRepositoryCont
         ];
     }
 
+    public static function getCallbackCommandCommand(string $command): ?array
+    {
+        return self::getCallbackCommandList()[$command] ?? null;
+    }
+
     public static function getGroupCommandList(): array
     {
         return [
@@ -99,11 +104,9 @@ readonly class BotRepository extends BaseRepository implements BotRepositoryCont
         ];
     }
 
-    public static function getGroupCommand(string $command, bool $cache = true): ?array
+    public static function getGroupCommand(string $command): ?array
     {
-        $groupCommands = $cache ? config('telegram.command_groups') : self::getGroupCommandList();
-
-        return $groupCommands[$command] ?? null;
+        return self::getGroupCommandList()[$command] ?? null;
     }
 
     public static function getSharedCommandList(): array
@@ -113,11 +116,9 @@ readonly class BotRepository extends BaseRepository implements BotRepositoryCont
         ];
     }
 
-    public static function getSharedCommand(string $command, bool $cache = true): ?string
+    public static function getSharedCommand(string $command): ?string
     {
-        $sharedCommands = $cache ? config('telegram.shared_commands') : self::getSharedCommandList();
-
-        return $sharedCommands[$command] ?? null;
+        return self::getSharedCommandList()[$command] ?? null;
     }
 
     // ---

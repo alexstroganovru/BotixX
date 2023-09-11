@@ -64,6 +64,7 @@ return new class extends Migration
             $table->string('token')->nullable();
             $table->jsonb('config')->nullable();
             $table->jsonb('commands')->nullable();
+            $table->jsonb('callback_commands')->nullable();
 
             $table->timestamp('created_at')->useCurrent();
         });

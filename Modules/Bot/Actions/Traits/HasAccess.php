@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\Bot\Commands\Traits;
+namespace Modules\Bot\Actions\Traits;
 
 use Modules\Bot\Exceptions\Service\Bot\Team\TeamBlocked;
 use Modules\Bot\Exceptions\Service\Bot\Team\TeamClosed;
