@@ -11,12 +11,12 @@ use Modules\ArtBot\Dialogs\Chats\AddNewServiceDialog;
 use Modules\ArtBot\Dialogs\Chats\ChatServiceListDialog;
 use Modules\ArtBot\Dialogs\Chats\ChatSettingsDialog;
 use Modules\ArtBot\Enums\Command\ChatsMethodEnum;
+use Modules\ArtBot\Exceptions\Command\ChatMethodNotFound;
 use Modules\ArtBot\Messages\Alert\Chat\ChatStatisticNotImplementedAlert;
 use Modules\ArtBot\Messages\Chats\ChatListMessage;
 use Modules\ArtBot\Messages\Chats\ChatMessage;
 use Modules\Bot\Commands\AbstractCommand;
 use Modules\Bot\Contracts\Command\CommandForPrivate;
-use Modules\Bot\Messages\Alert\MethodNotFoundAlert;
 
 class ChatsCommand extends AbstractCommand implements CommandForPrivate
 {
@@ -75,7 +75,7 @@ class ChatsCommand extends AbstractCommand implements CommandForPrivate
             ChatsMethodEnum::ALL_SERVICES => $this->openDialog(dialog: ChatServiceListDialog::class),
             ChatsMethodEnum::STATISTIC => $this->sendMessage(new ChatStatisticNotImplementedAlert()),
             ChatsMethodEnum::SETTING => $this->openDialog(dialog: ChatSettingsDialog::class),
-            default => $this->errorHandle(new MethodNotFoundAlert()),
+            default => throw new ChatMethodNotFound(),
         };
     }
 }
