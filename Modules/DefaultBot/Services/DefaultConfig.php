@@ -14,7 +14,8 @@ final class DefaultConfig extends AbstractTelegramConfig
     {
         return new self(
             token: $bot->data->token,
-            commands: $bot->data->commands ?? []
+            commands: $bot->data->commands ?? [],
+            callback_commands: $bot->data->callback_commands ?? []
         );
     }
 
