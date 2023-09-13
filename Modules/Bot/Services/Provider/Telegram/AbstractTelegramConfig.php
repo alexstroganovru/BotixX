@@ -38,6 +38,11 @@ abstract class AbstractTelegramConfig extends AbstractBotConfig
         return $this->commands;
     }
 
+    public function callbackCommands(): array
+    {
+        return $this->callback_commands;
+    }
+
     public function toArray(): array
     {
         return [

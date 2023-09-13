@@ -18,5 +18,7 @@ interface BotConfigContract
 
     public function commands(): array;
 
+    public function callbackCommands(): array;
+
     public function toArray(): array;
 }
