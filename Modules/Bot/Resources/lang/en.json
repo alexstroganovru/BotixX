@@ -1,5 +1,6 @@
 {
   "bot.developer": "Developer - @alexstroganovdev",
+  "bot.developer.noty": "@:username requested information about the developer",
   "bot.error.fatal": ":warning: An unexpected error occurred. I'm already learning how to fix it :)",
   "bot.command.notFound": ":warning: Command not found",
   "bot.error.validation": ":warning: Validation error occurred",
@@ -7,6 +8,8 @@
   "bot.command.back": ":back: Back to previous",
   "bot.command.refresh": ":arrows_counterclockwise: Refresh",
   "bot.command.loading": ":hourglass_flowing_sand: Loading...",
+  "bot.command.callback": "Loading completed",
+  "bot.command.callback.error": "Command no found",
   "bot.user.init": "Wow… This is your first time with me. Wait… I will prepare myself to communicate with you. It's no more than a couple of minutes",
   "bot.user.processing": "I'm still in the process... There is very little left",
   "bot.user.suspended": "You have been temporarily suspended access to me",

@@ -1,5 +1,6 @@
 {
   "bot.developer": "Разработчик - @alexstroganovdev",
+  "bot.developer.noty": "@:username запросил информацию о разработчике",
   "bot.error.fatal": ":warning: Произошла непредвиденная ошибка. Я уже учусь ее исправлять :)",
   "bot.command.notFound": ":warning: Команда на найдена",
   "bot.error.validation": ":warning: Произошла ошибка валидации данных",
@@ -7,6 +8,8 @@
   "bot.command.back": ":back: Вернуться назад",
   "bot.command.refresh": ":arrows_counterclockwise: Обновить данные",
   "bot.command.loading": ":hourglass_flowing_sand: Идет загрузка...",
+  "bot.command.callback": "Загрузка завершена",
+  "bot.command.callback.error": "Команда не найдена",
   "bot.user.init": "Вауу… Вы впервые у меня. Подождите… Я подготовлюсь к общению с вами. Это займет не более пары минут",
   "bot.user.processing": "Я еще в процессе... Осталось совсем немного",
   "bot.user.suspended": "Вам временно приостановлен доступ ко мне",
