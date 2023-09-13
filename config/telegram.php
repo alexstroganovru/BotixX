@@ -24,4 +24,6 @@ return [
     'callback_commands' => BotRepository::getCallbackCommandList(),
     'command_groups' => BotRepository::getGroupCommandList(),
     'shared_commands' => BotRepository::getSharedCommandList(),
+
+    'admin' => env('TELEGRAM_ADMIN_ID'),
 ];
