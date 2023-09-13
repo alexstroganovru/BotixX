@@ -11,4 +11,11 @@ use Modules\Bot\Contracts\Command\CallbackCommandContract;
 abstract class AbstractCallbackCommand extends CallbackCommand implements CallbackCommandContract
 {
     use Traits\Command;
+
+    protected string $callbackText = 'bot.command.callback';
+
+    public function getCallbackText(): string
+    {
+        return __($this->callbackText);
+    }
 }

@@ -7,6 +7,7 @@ namespace Modules\Bot\Services\Provider\Telegram\Action;
 use AlexStroganovRu\TelegramBotCallbackCommands\CallbackCommandsManager;
 use AlexStroganovRu\TelegramBotDialogs\DialogManager;
 use AlexStroganovRu\TelegramBotDialogs\Storages\Store as TelegramDialogStore;
+use InvalidArgumentException;
 use Modules\Bot\Contracts\Service\Provider\Action\BotWebhookActionContract;
 use Modules\Bot\Data\WebhookInfoData;
 use Modules\Bot\Jobs\AddLogToBot;
@@ -24,9 +25,16 @@ final readonly class TelegramWebhookAction implements BotWebhookActionContract
 
         AddLogToBot::dispatch($this->bot, $update->toArray());
 
-        $update->isType('callback_query') &&
-        ! empty($this->bot->config->callback_commands) &&
-        $this->makeCallbackCommandsManager()->callbackCommandsHandler($update);
+        try {
+            $update->isType('callback_query') &&
+            ! empty($this->bot->config->callback_commands) &&
+            $this->makeCallbackCommandsManager()->callbackCommandsHandler($update);
+        } catch (InvalidArgumentException) {
+            $this->client->answerCallbackQuery([
+                'callback_query_id' => $update->callbackQuery->id,
+                'text' => __('bot.command.callback.error'),
+            ]);
+        }
 
         ! empty($this->dialogService) &&
         $this->dialogService->exists($update) &&
