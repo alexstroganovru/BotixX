@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\ArtBot\Commands;
 
-use Modules\ArtBot\Contracts\Service\Command\ChatsArtBotCommandHandlerContract;
 use Modules\ArtBot\Data\Chats\GetChatRequest;
 use Modules\ArtBot\Data\Chats\GetChatsRequest;
 use Modules\ArtBot\Dialogs\Chats\AddNewServiceDialog;
@@ -44,18 +43,14 @@ class ChatsCommand extends AbstractCommand implements CommandForPrivate
 
     private function getChatListMessage(): void
     {
-        /** @var ChatsArtBotCommandHandlerContract $chatsService */
-        $chatsService = $this->botService->commandHandler()->chats();
+        $chats = $this->botService->commandHandler()->chats()->getChats($this->user);
 
-        $this->sendMessage(new ChatListMessage(list: $chatsService->getChats($this->user)));
+        $this->sendMessage(new ChatListMessage(list: $chats));
     }
 
     private function getChatMessage(GetChatRequest $request): void
     {
-        /** @var ChatsArtBotCommandHandlerContract $chatsService */
-        $chatsService = $this->botService->commandHandler()->chats();
-
-        $chat = $chatsService->getChat($this->user, $request);
+        $chat = $this->botService->commandHandler()->chats()->getChat($this->user, $request);
 
         if ($request->method) {
             $this->getChatMessageMethod($request->method);
