@@ -18,6 +18,7 @@ use Modules\Bot\Commands\AI\OpenAi\GPT\v4\OpenAiGpt4Command;
 use Modules\Bot\Commands\AI\OpenAi\GPT\v4\OpenAiGpt4InitCommand;
 use Modules\Bot\Commands\Base\DevCommand;
 use Modules\Bot\Commands\Base\HelpCommand;
+use Modules\Bot\Commands\Base\StopCommand;
 use Modules\Bot\Contracts\Data\Entity\Bot\AddBotLogRequestContract;
 use Modules\Bot\Contracts\Data\Entity\Bot\CreateBotRequestContract;
 use Modules\Bot\Contracts\Data\Entity\Bot\CreateBotWithDataRequestContract;
@@ -69,6 +70,7 @@ readonly class BotRepository extends BaseRepository implements BotRepositoryCont
         return [
             HelpCommand::class,
             DevCommand::class,
+            StopCommand::class,
         ];
     }
 

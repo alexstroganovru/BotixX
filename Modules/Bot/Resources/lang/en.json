@@ -34,5 +34,7 @@
   "bot.chat.validation.slug.regex": "You sent the wrong chat identification",
   "bot.chat.validation.slug.max": "The identifier cannot be more than 5 characters",
   "bot.chat.validation.method.in": "Command not found",
+  "bot.stop.dialog": "The dialog is stopped",
+  "bot.stop.autoService": "Automatic actions stopped",
   "bot.help.index": "You have opened a page for help information's"
 }

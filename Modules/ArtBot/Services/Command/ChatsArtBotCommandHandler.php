@@ -9,15 +9,13 @@ use Modules\ArtBot\Contracts\Service\Command\ChatsArtBotCommandHandlerContract;
 use Modules\ArtBot\Data\Chats\GetChatRequest;
 use Modules\ArtBot\Exceptions\Command\ChatNotFound;
 use Modules\ArtBot\Exceptions\Command\ChatsListIsEmpty;
-use Modules\Bot\Services\Command\Traits;
+use Modules\Bot\Services\Command\ChatsBotCommandHandler;
 use Modules\User\Entities\User\User;
 use Modules\User\Exceptions\Model\User\Team\UserOwnTeamNotFound;
 use Modules\UserTeam\Entities\Team\Team;
 
-final class ChatsArtBotCommandHandler implements ChatsArtBotCommandHandlerContract
+final class ChatsArtBotCommandHandler extends ChatsBotCommandHandler implements ChatsArtBotCommandHandlerContract
 {
-    use Traits\CommandHandler;
-
     public function getChat(User $user, GetChatRequest $request): Team
     {
         try {

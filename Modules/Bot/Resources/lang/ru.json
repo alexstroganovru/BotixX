@@ -34,5 +34,7 @@
   "bot.chat.validation.slug.regex": "Вы указали не верное идентификатор чата",
   "bot.chat.validation.slug.max": "Идентификатор не может быть более 5 символов",
   "bot.chat.validation.method.in": "Команда не найдена",
+  "bot.stop.dialog": "Диалог остановлен",
+  "bot.stop.autoService": "Автоматические действия остановлены",
   "bot.help.index": "Вы открыли страницу с информацией о помощи"
 }
