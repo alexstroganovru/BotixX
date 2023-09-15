@@ -1,17 +1,21 @@
 {
+  "artBot.user.alert.notInitBot": "Start a 1 on 1 dialogue with me",
   "artBot.start.group.text": "Hello this is group chat",
   "artBot.start.private.text": "Hello this is private chat",
   "artBot.start.private.buttons.chats": ":speech_balloon: Show all my chats",
   "artBot.start.private.buttons.help": ":house: Needed help",
   "artBot.start.private.buttons.settings": ":gear: Settings",
   "artBot.chats.list.text": "List of chats",
-  "artBot.chats.list.text.alert.isEmpty": "List of chats is empty",
+  "artBot.chats.list.alert.isEmpty": "List of chats is empty",
   "artBot.chats.element.text": ":speech_balloon: You have chosen chat  - :title",
   "artBot.chats.element.buttons.services.addNew": ":heavy_plus_sign: Add new service",
   "artBot.chats.element.buttons.services.list": ":file_folder: Show connected services",
   "artBot.chats.element.buttons.statistics": ":bar_chart: Statistics",
   "artBot.chats.element.buttons.settings": ":hammer_and_wrench: Settings",
-  "artBot.chats.element.text.alert.notFound": ":no_entry: Chat not found",
+  "artBot.chats.element.alert.notFound": ":no_entry: Chat not found",
+  "artBot.chats.member.alert.notOwner": "You are not owner of this chat",
+  "artBot.chats.statistic.alert.notImplemented": ":no_entry: Chat statistics in development",
+  "artBot.chats.settings.sendToPrivateChat": "The settings of this chat have been sent to the 1 on 1 chat",
   "artBot.chats.personal": "Your personal chat",
   "artBot.settings.list.text": "Settings"
 }

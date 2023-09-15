@@ -1,17 +1,21 @@
 {
+  "artBot.user.alert.notInitBot": "Начните диалог 1 на 1 со мной.",
   "artBot.start.group.text": "Привет это групповой чат",
   "artBot.start.private.text": "Привет это приватный чат",
   "artBot.start.private.buttons.chats": ":speech_balloon: Покажи все мои чаты",
   "artBot.start.private.buttons.help": ":house: Нужна помощь",
   "artBot.start.private.buttons.settings": ":gear: Настройки",
   "artBot.chats.list.text": "Список чатов",
-  "artBot.chats.list.text.alert.isEmpty": "Список чатов пуст",
+  "artBot.chats.list.alert.isEmpty": "Список чатов пуст",
   "artBot.chats.element.text": ":speech_balloon: Вы выбрали чат - :title",
   "artBot.chats.element.buttons.services.addNew": ":heavy_plus_sign: Добавить сервис",
   "artBot.chats.element.buttons.services.list": ":file_folder: Показать подключенные сервисы",
   "artBot.chats.element.buttons.statistics": ":bar_chart: Статистика",
   "artBot.chats.element.buttons.settings": ":hammer_and_wrench: Настройки",
-  "artBot.chats.element.text.alert.notFound": ":no_entry: Чат не найден",
+  "artBot.chats.element.alert.notFound": ":no_entry: Чат не найден",
+  "artBot.chats.member.alert.notOwner": "Вы не являетесь владельцем чата",
+  "artBot.chats.statistic.alert.notImplemented": ":no_entry: Статистика чата в разработке",
+  "artBot.chats.settings.sendToPrivateChat": "В чат 1 на 1 отправлены настройки этого чата",
   "artBot.chats.personal": "Ваш личный чат",
   "artBot.settings.list.text": "Настройки"
 }
