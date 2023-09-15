@@ -4,51 +4,49 @@ declare(strict_types=1);
 
 namespace Modules\ArtBot\Commands;
 
+use Modules\ArtBot\Contracts\Service\Command\SettingsArtBotCommandHandlerContract;
+use Modules\ArtBot\Exceptions\Command\ChatNotFound;
+use Modules\ArtBot\Messages\Alert\Bot\ArtBotParticipantNotInitializeAlert;
 use Modules\ArtBot\Messages\Settings\ListSettingsMessage;
+use Modules\ArtBot\Messages\Settings\SendSettingsToPrivateChatMessage;
 use Modules\Bot\Commands\AbstractCommand;
-use Modules\Bot\Contracts\Command\CommandForGroup;
-use Modules\Bot\Contracts\Command\CommandForPrivate;
-use Modules\Bot\Messages\Base\DefaultMessage;
-use Modules\UserTeam\Enums\Team\Participant\TeamParticipantRoleEnum;
+use Modules\Bot\Exceptions\Command\BotParticipantNotFound;
+use Modules\Bot\Messages\Alert\FatalErrorAlert;
+use Modules\UserTeam\Enums\Team\TeamTypeEnum;
 
-class SettingsCommand extends AbstractCommand implements CommandForGroup, CommandForPrivate
+class SettingsCommand extends AbstractCommand
 {
     protected string $name = 'settings';
 
-    protected array $aliases = ['config'];
-
-    protected string $description = 'Shows user settings';
+    protected string $description = 'Shows chat settings';
 
     protected bool $removeReplyMessage = true;
 
-    public function runToPrivate(): void
-    {
-        $this->typing()->sendMessage(new ListSettingsMessage());
-    }
-
-    public function runToGroup(): void
+    public function run(): void
     {
         $this->typing();
 
-        match ($this->team->participant->getRole()) {
-            TeamParticipantRoleEnum::OWNER => $this->runToGroupOwner(),
-            TeamParticipantRoleEnum::ADMIN => $this->runToGroupAdmin(),
-            default => $this->runToGroupDefault(),
-        };
-    }
+        /** @var SettingsArtBotCommandHandlerContract $settingHandler */
+        $settingHandler = $this->botService->commandHandler()->settings();
 
-    private function runToGroupOwner(): void
-    {
-        $this->sendMessage(new DefaultMessage(text: 'You owner of team'));
-    }
+        try {
+            $settingHandler->getSettings($this->team, $this->user);
 
-    private function runToGroupAdmin(): void
-    {
-        $this->sendMessage(new DefaultMessage(text: 'You admin of team'));
-    }
+            $message = new ListSettingsMessage();
 
-    private function runToGroupDefault(): void
-    {
-        $this->sendMessage(new DefaultMessage(text: 'You user of team'));
+            match ($this->team->data->type) {
+                TeamTypeEnum::PRIVATE => $this->sendMessage($message),
+                TeamTypeEnum::GROUP => function () use ($message): void {
+                    $this->replyMessage(new SendSettingsToPrivateChatMessage());
+                    $this->sendMessageToChat($this->getAuthor()->id, $message);
+                },
+            };
+        } catch (ChatNotFound) {
+            $this->sendMessage(new FatalErrorAlert());
+        } catch (BotParticipantNotFound) {
+            $this->removeReplyMessage = false;
+
+            $this->sendMessage(new ArtBotParticipantNotInitializeAlert());
+        }
     }
 }
