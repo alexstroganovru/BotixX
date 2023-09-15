@@ -6,9 +6,9 @@ namespace Modules\Bot\Services\Command;
 
 use AlexStroganovRu\TelegramBotDialogs\Laravel\Stores\RedisStoreAdapter;
 use AlexStroganovRu\TelegramBotDialogs\Storages\Store as DialogStore;
-use Modules\ArtBot\Exceptions\Command\ChatAutoServiceOnNotFound;
-use Modules\ArtBot\Exceptions\Command\ChatDialogOnNotFound;
 use Modules\Bot\Contracts\Service\Command\ChatsBotCommandHandlerContract;
+use Modules\Bot\Exceptions\Command\Stop\ChatAutoServiceOnNotFound;
+use Modules\Bot\Exceptions\Command\Stop\ChatDialogOnNotFound;
 use Modules\UserTeam\Entities\Team\Team;
 
 class ChatsBotCommandHandler implements ChatsBotCommandHandlerContract

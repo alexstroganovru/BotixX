@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ArtBot\Exceptions\Command;
+namespace Modules\Bot\Exceptions\Command\Stop;
 
 use Modules\Bot\Exceptions\BotException;
 

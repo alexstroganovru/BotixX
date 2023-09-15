@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Commands\Base;
 
-use Modules\ArtBot\Exceptions\Command\ChatAutoServiceOnNotFound;
-use Modules\ArtBot\Exceptions\Command\ChatDialogOnNotFound;
 use Modules\Bot\Commands\AbstractCommand;
+use Modules\Bot\Exceptions\Command\Stop\ChatAutoServiceOnNotFound;
+use Modules\Bot\Exceptions\Command\Stop\ChatDialogOnNotFound;
 use Modules\Bot\Messages\Base\Stop\StopAutoServiceMessage;
 use Modules\Bot\Messages\Base\Stop\StopDialogMessage;
 
