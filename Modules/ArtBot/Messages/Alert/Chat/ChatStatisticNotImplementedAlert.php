@@ -9,7 +9,7 @@ use Modules\ArtBot\Messages\AbstractArtBotAlertMessage;
 final class ChatStatisticNotImplementedAlert extends AbstractArtBotAlertMessage
 {
     public function __construct(
-        public string $text = 'artBot.chats.element.text.alert.notFound',
+        public string $text = 'artBot.chats.statistic.alert.notImplemented',
     ) {
     }
 }

@@ -8,7 +8,7 @@ use Illuminate\Support\Collection;
 use Modules\ArtBot\Contracts\Service\Command\ChatsArtBotCommandHandlerContract;
 use Modules\ArtBot\Data\Chats\GetChatRequest;
 use Modules\ArtBot\Exceptions\Command\ChatNotFound;
-use Modules\ArtBot\Exceptions\Command\ChatsListIsEmpty;
+use Modules\ArtBot\Exceptions\Command\Chats\ChatsListIsEmpty;
 use Modules\Bot\Services\Command\ChatsBotCommandHandler;
 use Modules\User\Entities\User\User;
 use Modules\User\Exceptions\Model\User\Team\UserOwnTeamNotFound;

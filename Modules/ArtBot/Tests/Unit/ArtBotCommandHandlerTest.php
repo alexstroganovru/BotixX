@@ -2,7 +2,7 @@
 
 use Modules\ArtBot\Contracts\Service\Command\ChatsArtBotCommandHandlerContract;
 use Modules\ArtBot\Data\Chats\GetChatRequest;
-use Modules\ArtBot\Exceptions\Command\ChatsListIsEmpty;
+use Modules\ArtBot\Exceptions\Command\Chats\ChatsListIsEmpty;
 use Modules\Bot\Services\BotManager;
 use Modules\User\Enums\User\UserStatusEnum;
 use Modules\UserTeam\Enums\Team\Participant\TeamParticipantRoleEnum;

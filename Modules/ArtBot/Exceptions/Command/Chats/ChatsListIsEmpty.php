@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\ArtBot\Exceptions\Command;
+namespace Modules\ArtBot\Exceptions\Command\Chats;
 
 use Modules\ArtBot\Messages\Alert\Chat\ChatListEmptyAlert;
 use Modules\Bot\Contracts\Exception\ToTelegramException;

@@ -9,7 +9,7 @@ use Modules\ArtBot\Messages\AbstractArtBotAlertMessage;
 final class ChatListEmptyAlert extends AbstractArtBotAlertMessage
 {
     public function __construct(
-        public string $text = 'artBot.chats.list.text.alert.isEmpty',
+        public string $text = 'artBot.chats.list.alert.isEmpty',
     ) {
     }
 }
