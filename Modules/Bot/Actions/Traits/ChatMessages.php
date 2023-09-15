@@ -33,6 +33,17 @@ trait ChatMessages
         );
     }
 
+    public function sendMessageToChat(int $chatId, string|MessageContract $message): void
+    {
+        SendMessageToBot::dispatch(
+            $this->botService->getBot(),
+            SendMessageRequest::from([
+                'chat_id' => $chatId,
+                ...$message->toArray(),
+            ])
+        );
+    }
+
     public function replyMessage(string|MessageContract $message): void
     {
         ReplyMessageToBot::dispatch(
