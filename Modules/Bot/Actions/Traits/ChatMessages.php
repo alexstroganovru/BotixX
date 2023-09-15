@@ -9,7 +9,7 @@ use Modules\Bot\Jobs\Messaging\DeleteMessageToBot;
 use Modules\Bot\Jobs\Messaging\ForwardMessageToBot;
 use Modules\Bot\Jobs\Messaging\ReplyMessageToBot;
 use Modules\Bot\Jobs\Messaging\SendMessageToBot;
-use Modules\Bot\Messages\Base\DefaultMessage;
+use Modules\Bot\Messages\Base\Default\DefaultMessage;
 use Modules\Services\ExtServices\Messages\Telegram\Data\Message\DeleteMessageRequest;
 use Modules\Services\ExtServices\Messages\Telegram\Data\Message\ForwardMessageRequest;
 use Modules\Services\ExtServices\Messages\Telegram\Data\Message\ReplyMessageRequest;

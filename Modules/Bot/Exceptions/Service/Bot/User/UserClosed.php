@@ -6,7 +6,7 @@ namespace Modules\Bot\Exceptions\Service\Bot\User;
 
 use Modules\Bot\Contracts\Exception\ToTelegramException;
 use Modules\Bot\Exceptions\BotException;
-use Modules\Bot\Messages\Base\DefaultMessage;
+use Modules\Bot\Messages\Base\Default\DefaultMessage;
 
 final class UserClosed extends BotException implements ToTelegramException
 {

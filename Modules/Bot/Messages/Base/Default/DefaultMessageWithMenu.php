@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\Bot\Messages\Base;
+namespace Modules\Bot\Messages\Base\Default;
 
 use Modules\Bot\Data\Command\KeyboardConfig;
-use Modules\Bot\Messages\AbstractTextMessage;
+use Modules\Bot\Messages\AbstractTextMessageWithMenu;
 
-class DefaultMessage extends AbstractTextMessage
+class DefaultMessageWithMenu extends AbstractTextMessageWithMenu
 {
     public function __construct(
         public string $text,

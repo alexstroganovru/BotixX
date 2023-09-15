@@ -6,7 +6,7 @@ namespace Modules\Bot\Exceptions\Service\Bot\TeamParticipant;
 
 use Modules\Bot\Contracts\Exception\ToTelegramException;
 use Modules\Bot\Exceptions\BotException;
-use Modules\Bot\Messages\Base\DefaultMessage;
+use Modules\Bot\Messages\Base\Default\DefaultMessage;
 
 final class TeamParticipantBanned extends BotException implements ToTelegramException
 {

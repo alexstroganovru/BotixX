@@ -12,7 +12,7 @@ use Modules\Bot\Contracts\Service\BotContract;
 use Modules\Bot\Messages\Alert\FatalErrorAlert;
 use Modules\Bot\Messages\Alert\MethodNotFoundAlert;
 use Modules\Bot\Messages\Alert\ValidationErrorAlert;
-use Modules\Bot\Messages\Base\DefaultMessage;
+use Modules\Bot\Messages\Base\Default\DefaultMessage;
 use Modules\Bot\Services\BotManager;
 use Modules\User\Entities\User\User;
 use Modules\UserTeam\Entities\Team\Team;
