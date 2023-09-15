@@ -46,7 +46,7 @@ class SettingsCommand extends AbstractCommand
         } catch (BotParticipantNotFound) {
             $this->removeReplyMessage = false;
 
-            $this->sendMessage(new ArtBotParticipantNotInitializeAlert());
+            $this->replyMessage(new ArtBotParticipantNotInitializeAlert());
         }
     }
 }
