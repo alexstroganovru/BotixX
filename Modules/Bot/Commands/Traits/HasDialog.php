@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace Modules\Bot\Commands\Traits;
 
-use AlexStroganovRu\TelegramBotDialogs\Dialog as TelegramDialog;
-use AlexStroganovRu\TelegramBotDialogs\Laravel\Facades\Dialogs;
+use Modules\Bot\Contracts\Dialog\DialogContract;
+use Modules\Bot\Jobs\Dialoging\OpenDialogToBot;
+use Modules\Services\ExtServices\Messages\Telegram\Data\Dialog\OpenDialogRequest;
 
 trait HasDialog
 {
+    /** @param  class-string<DialogContract>  $dialog */
     protected string $dialog;
 
     public function hasDialog(): bool
@@ -33,15 +35,11 @@ trait HasDialog
         $this->typing()->openDialog($this->dialog);
     }
 
-    public function createDialog(string $classname, int $chat_id = null): TelegramDialog
+    public function openDialog(string $dialog): void
     {
-        return new $classname($chat_id ?? $this->getChat()->id, $this->getTelegram());
-    }
-
-    public function openDialog(string|TelegramDialog $dialog): void
-    {
-        is_string($dialog) && $dialog = $this->createDialog($dialog);
-
-        Dialogs::setBot($this->getTelegram())->activate($dialog);
+        OpenDialogToBot::dispatch(
+            $this->botService->getBot(),
+            OpenDialogRequest::from(['chat_id' => $this->getChat()->id, 'dialog' => $dialog])
+        );
     }
 }
