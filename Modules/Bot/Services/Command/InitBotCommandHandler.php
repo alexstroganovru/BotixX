@@ -118,7 +118,8 @@ class InitBotCommandHandler implements InitBotCommandHandlerContract
     private function findOrCreateUser(TelegramCommandData $commandData): User
     {
         /** @var TelegramUser $user */
-        $user = $commandData->getMessage()->from;
+        $user = $commandData->isType('callback_query') ?
+            $commandData->callbackQuery->from : $commandData->getMessage()->from;
 
         try {
             return $this->repository()->user()->findByTelegram($user->id);

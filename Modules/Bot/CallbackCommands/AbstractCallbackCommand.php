@@ -7,6 +7,7 @@ namespace Modules\Bot\CallbackCommands;
 use AlexStroganovRu\TelegramBotCallbackCommands\CallbackCommand;
 use Modules\Bot\Actions\Traits;
 use Modules\Bot\Contracts\Command\CallbackCommandContract;
+use Telegram\Bot\Objects\User as TelegramAuthor;
 
 abstract class AbstractCallbackCommand extends CallbackCommand implements CallbackCommandContract
 {
@@ -17,5 +18,10 @@ abstract class AbstractCallbackCommand extends CallbackCommand implements Callba
     public function getCallbackText(): string
     {
         return __($this->callbackText);
+    }
+
+    protected function getAuthor(): TelegramAuthor
+    {
+        return $this->getUpdate()->callbackQuery->from;
     }
 }
