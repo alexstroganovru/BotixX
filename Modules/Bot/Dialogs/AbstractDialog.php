@@ -9,7 +9,6 @@ use AlexStroganovRu\TelegramBotDialogs\Exceptions\UnexpectedUpdateType;
 use Illuminate\Validation\ValidationException;
 use Modules\Bot\Actions\Traits\Action;
 use Modules\Bot\Contracts\Dialog\DialogContract;
-use Telegram\Bot\Api as TelegramClient;
 use Telegram\Bot\Objects\Update as TelegramCommandData;
 use Throwable;
 
@@ -17,17 +16,7 @@ abstract class AbstractDialog extends Dialog implements DialogContract
 {
     use Action;
 
-    protected array $steps = ['run'];
-
     protected TelegramCommandData $update;
-
-    public function __construct(int $chatId, TelegramClient $bot = null)
-    {
-        parent::__construct($chatId, $bot);
-
-        reset($this->steps) !== 'run' &&
-        $this->steps = ['run', ...$this->steps];
-    }
 
     public function getUpdate(): TelegramCommandData
     {
